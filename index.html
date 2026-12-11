@@ -1342,7 +1342,7 @@
     <div class="brand">
       <div class="logo">集</div>
       <div class="brand-name">集集智创台</div>
-      <button class="admin-entry" id="adminEntry" title="积分管理后台（新标签页打开）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>管理后台</span></button>
+      <button class="admin-entry" id="adminEntry" title="积分管理后台（新标签页打开）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>管理后台</span></button><button class="admin-entry" id="mobileEntry" title="移动端（新标签页打开）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="2" width="14" height="20" rx="2" ry="2"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg><span>移动端</span></button>
     </div>
     <div class="top-center">
       <button class="seg-btn active" id="tabImage" data-mode="image">
@@ -7275,9 +7275,14 @@ bindInviteCopy(document.getElementById('invCopyUrl'),function(){var el=document.
   tick();setInterval(tick,1000);
 })();
 
-/* 左上角「管理后台」：独立系统，新标签页打开（同源 localStorage 共享配置） */
+/* 左上角「管理后台」「移动端」：均为独立系统，新标签页打开（后台与创作台同源 localStorage 共享配置） */
+var ADMIN_URL='https://vivicyoo.github.io/daji-ai-platform-Admin-Panel-/';
+var MOBILE_URL='https://vivicyoo.github.io/daji-ai-phone/creation-hub/index.html';
 document.getElementById('adminEntry').addEventListener('click',function(){
-  window.open('https://vivicyoo.github.io/daji-admin/','_blank','noopener');
+  window.open(ADMIN_URL,'_blank','noopener');
+});
+document.getElementById('mobileEntry').addEventListener('click',function(){
+  window.open(MOBILE_URL,'_blank','noopener');
 });
 /* 创作台打开时若后台在另一标签页改了配置，实时同步到计费 */
 window.addEventListener('storage',function(e){
