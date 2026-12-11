@@ -943,6 +943,12 @@
   .bg-sec-name.req::before{content:'*';color:var(--red);font-weight:700;line-height:1;}
   .bg-sec-head .tr-sw{margin-left:auto;}
   .bg-sec-sub{font-size:12px;color:var(--gray-400);line-height:1.55;margin:-4px 0 11px;}
+  /* 图例：按钮组下方只显示当前选中项的一句说明；悬停按钮时弹出说明 */
+  .bg-sec-sub.hint-line{display:flex;align-items:flex-start;gap:6px;margin:9px 0 0;color:var(--gray-500);}
+  .bg-sec-sub.hint-line svg{width:13px;height:13px;flex:none;margin-top:2px;color:var(--gray-400);}
+  .opt-chips+.bg-sec-sub.hint-line{margin-top:9px;}
+  #wbTip{position:fixed;z-index:99999;max-width:240px;padding:7px 10px;border-radius:8px;background:rgba(28,28,40,.94);color:#fff;font-size:12px;line-height:1.5;pointer-events:none;opacity:0;transform:translateY(3px);transition:opacity .12s,transform .12s;}
+  #wbTip.show{opacity:1;transform:none;}
 
   /* upload dropzone */
   .bg-drop{border:1px solid var(--gray-200);border-radius:12px;background:#fbfbfc;padding:14px 16px 16px;cursor:pointer;transition:border-color .18s,background .18s;}
@@ -2302,11 +2308,11 @@
             <div class="bg-sec-head">
               <span class="bg-sec-name req">标注方式</span>
             </div>
-            <div class="bg-sec-sub" id="rulerModeHint">智能生成：按标尺类型与实测数值由 AI 自动标注；手绘标尺：在右侧画布手动添加标尺线与刻度文字</div>
             <div class="opt-chips single-group" id="rulerModeGroup">
-              <button class="opt-chip on" type="button">智能生成</button>
-              <button class="opt-chip" type="button">手绘标尺</button>
+              <button class="opt-chip on" type="button" data-tip="AI 按所选标尺类型与数值，自动在图上标注尺寸">智能生成</button>
+              <button class="opt-chip" type="button" data-tip="在右侧画布拖拽添加标尺线，手动标注尺寸">手绘标尺</button>
             </div>
+            <div class="bg-sec-sub hint-line" id="rulerModeHint">AI 按所选标尺类型与数值，自动在图上标注尺寸</div>
           </div>
           <div id="rulerAiCfg">
           <div class="bg-sec">
@@ -2317,15 +2323,15 @@
               <textarea class="vp-ta" id="rulerText" rows="2" placeholder="如「这款收纳箱长 32 厘米、宽 18、高 24，加上轮子再高 3 厘米，整体适合床底收纳」"></textarea>
               <button class="rt-auto" id="rulerAutoBtn" type="button"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg>自动识别</button>
             </div>
-            <div class="bg-sec-sub" id="rulerHint" style="margin-top:11px">长 × 宽 × 高：立体商品；长 × 宽：平面商品；高度 / 厚度：单边尺寸或薄型商品；直径 / 周长：圆形商品；重量：仅标注重量；长 × 宽 × 高 + 重量：完整规格</div>
-            <div class="opt-chips single-group" id="rulerTypes">
-              <button class="opt-chip on" type="button">长 × 宽 × 高</button>
-              <button class="opt-chip" type="button">长 × 宽</button>
-              <button class="opt-chip" type="button">高度 / 厚度</button>
-              <button class="opt-chip" type="button">直径 / 周长</button>
-              <button class="opt-chip" type="button">重量</button>
-              <button class="opt-chip" type="button">长 × 宽 × 高 + 重量</button>
+            <div class="opt-chips single-group" id="rulerTypes" style="margin-top:11px">
+              <button class="opt-chip on" type="button" data-tip="立体商品：标注长、宽、高三个尺寸">长 × 宽 × 高</button>
+              <button class="opt-chip" type="button" data-tip="平面商品：标注长和宽两个尺寸">长 × 宽</button>
+              <button class="opt-chip" type="button" data-tip="单边尺寸或薄型商品：只标注高度或厚度">高度 / 厚度</button>
+              <button class="opt-chip" type="button" data-tip="圆形商品：标注直径或周长">直径 / 周长</button>
+              <button class="opt-chip" type="button" data-tip="只标注重量，不标注尺寸">重量</button>
+              <button class="opt-chip" type="button" data-tip="完整规格：尺寸和重量都标注">长 × 宽 × 高 + 重量</button>
             </div>
+            <div class="bg-sec-sub hint-line" id="rulerHint">立体商品：标注长、宽、高三个尺寸</div>
           </div>
 
           <!-- 参数数值（随标尺类型变化） -->
@@ -2333,7 +2339,7 @@
             <div class="bg-sec-head">
               <span class="bg-sec-name">参数数值<small style="color:var(--gray-400);font-weight:500">（选填）</small></span>
             </div>
-            <div class="bg-sec-sub">按实物测量填写，AI 会把数值直接标在图上对应位置；留空则由 AI 按商品比例估算</div>
+            <div class="bg-sec-sub">可留空，留空则由 AI 按商品比例估算</div>
             <div class="rn-row" id="rulerNums"></div>
             <div class="rn-unit">
               <span class="rn-unit-lb">尺寸单位</span>
@@ -6593,7 +6599,7 @@ function closeUploadMenu(){if(upMenuEl)upMenuEl.classList.remove('open');upMenuC
         c.addEventListener('click',function(){
           g.querySelectorAll('.opt-chip').forEach(function(x){x.classList.remove('on');});
           c.classList.add('on');
-          if(rulerGroup&&g===rulerGroup){renderRulerNums();}
+          if(rulerGroup&&g===rulerGroup){renderRulerNums();if(typeof updateRulerHint==='function'){updateRulerHint();}}
           if(platGroup&&g===platGroup){
             var ph=document.getElementById('suitePlatHint');
             if(ph&&SUITE_PLAT_HINTS[c.textContent.trim()]){ph.textContent=SUITE_PLAT_HINTS[c.textContent.trim()];}
@@ -7011,7 +7017,7 @@ function closeUploadMenu(){if(upMenuEl)upMenuEl.classList.remove('open');upMenuC
         if(handCard)handCard.style.display=hand?'':'none';
         var foot=page.querySelector('.bg-foot');
         if(foot)foot.style.display=hand?'none':'flex';
-        if(modeHint){modeHint.textContent=hand?'在右侧画布按住拖拽添加标尺线与刻度文字，点击保存生成 1 张标尺图（6 积分）并同步到任务列表 / 历史记录':'智能生成：按标尺类型与实测数值由 AI 自动标注；手绘标尺：在右侧画布手动添加标尺线与刻度文字';}
+        if(modeHint){var mc=page.querySelector('#rulerModeGroup .opt-chip.on');var mt=(mc&&mc.getAttribute('data-tip'))||(hand?'在右侧画布拖拽添加标尺线，手动标注尺寸':'AI 按所选标尺类型与数值，自动在图上标注尺寸');modeHint.innerHTML=(typeof HINT_ICON==='string'?HINT_ICON:'')+'<span>'+mt+'</span>';}
         if(hand){syncHandState();handRender();}
       }
       function syncHandHistory(n,amt){
@@ -7274,6 +7280,38 @@ bindInviteCopy(document.getElementById('invCopyUrl'),function(){var el=document.
     }
   }
   tick();setInterval(tick,1000);
+})();
+
+/* 图例说明：带 data-tip 的按钮悬停 / 键盘聚焦时弹出说明；按钮组下方的说明行跟随当前选中项 */
+var HINT_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="11" x2="12" y2="16"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>';
+function updateRulerHint(){
+  var g=document.getElementById('rulerTypes'),el=document.getElementById('rulerHint');
+  var on=g?g.querySelector('.opt-chip.on'):null;
+  if(el&&on&&on.getAttribute('data-tip')){el.innerHTML=HINT_ICON+'<span>'+on.getAttribute('data-tip')+'</span>';}
+}
+(function(){
+  var mh=document.getElementById('rulerModeHint');
+  if(mh&&mh.textContent){mh.innerHTML=HINT_ICON+'<span>'+mh.textContent+'</span>';}
+  updateRulerHint();
+  var tip=document.createElement('div');tip.id='wbTip';document.body.appendChild(tip);
+  var cur=null;
+  function show(el){
+    var t=el.getAttribute('data-tip');if(!t){return;}
+    cur=el;tip.textContent=t;tip.classList.add('show');
+    var r=el.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight;
+    tip.style.left=Math.max(8,Math.min(r.left+(r.width-w)/2,window.innerWidth-w-8))+'px';
+    tip.style.top=(r.top>h+14)?((r.top-h-8)+'px'):'';
+    tip.style.bottom=(r.top>h+14)?'':((window.innerHeight-r.bottom-8)+'px');
+  }
+  function hide(){cur=null;tip.classList.remove('show');}
+  document.addEventListener('mouseover',function(e){
+    var el=e.target&&e.target.closest?e.target.closest('[data-tip]'):null;
+    if(el){if(el!==cur){show(el);}}else if(cur){hide();}
+  });
+  document.addEventListener('mouseleave',hide);
+  document.addEventListener('focusin',function(e){var el=e.target&&e.target.closest?e.target.closest('[data-tip]'):null;if(el){show(el);}});
+  document.addEventListener('focusout',function(){if(cur){hide();}});
+  window.addEventListener('scroll',function(){if(cur){hide();}},true);
 })();
 
 /* 用户 ID：原型无登录体系，按浏览器生成并持久化；写入每条积分流水，供管理后台按用户筛选 */
