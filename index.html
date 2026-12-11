@@ -3819,6 +3819,7 @@ function loadAdmCfg(){
     if(Array.isArray(raw.packs)){
       d.packs.forEach(function(p,i){
         var r=raw.packs[i]; if(!r){return;}
+        if(typeof r.tag==='string'&&r.tag.trim()){p.tag=r.tag.trim().slice(0,12);} /* 套餐名称可由管理后台配置 */
         ['price','credits','gift'].forEach(function(f){ if(r[f]!=null){p[f]=+r[f];} });
       });
     }
@@ -7273,6 +7274,33 @@ bindInviteCopy(document.getElementById('invCopyUrl'),function(){var el=document.
     }
   }
   tick();setInterval(tick,1000);
+})();
+
+/* 用户 ID：原型无登录体系，按浏览器生成并持久化；写入每条积分流水，供管理后台按用户筛选 */
+var UID_KEY='wb_uid_v1';
+function getUid(){
+  var u='';try{u=localStorage.getItem(UID_KEY)||'';}catch(e){}
+  if(!u){
+    u='U'+Math.random().toString(16).slice(2,10).toUpperCase();
+    while(u.length<9){u+='0';}
+    try{localStorage.setItem(UID_KEY,u);}catch(e){}
+  }
+  return u;
+}
+function stampUid(){
+  var n=0;
+  creditLog.forEach(function(e){if(e&&!e.uid){e.uid=getUid();n++;}});
+  return n;
+}
+(function(){
+  var rawLog=logCredit;
+  logCredit=function(type,v,name,detail){
+    var r=rawLog.apply(this,arguments);
+    stampUid();saveCreditLog();
+    return r;
+  };
+  /* 历史流水（生成用户 ID 之前写入的）补上本机用户 ID */
+  if(stampUid()){saveCreditLog();}
 })();
 
 /* 左上角「管理后台」「移动端」：均为独立系统，新标签页打开（后台与创作台同源 localStorage 共享配置） */
