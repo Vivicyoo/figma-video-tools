@@ -1190,60 +1190,6 @@
   .admin-entry:hover{border-color:var(--purple);color:var(--purple);background:var(--purple-50);}
   .admin-entry svg{width:14px;height:14px;}
   .admin-entry.active{background:var(--purple);border-color:var(--purple);color:#fff;}
-  #adminView{background:#f4f5f9;}
-  .adm-shell{display:flex;flex:1;min-height:0;max-width:1320px;width:100%;margin:0 auto;}
-  .adm-side{width:190px;flex:none;background:#fff;border-right:1px solid var(--gray-200);padding:20px 12px;box-sizing:border-box;overflow-y:auto;}
-  .adm-side-t{font-size:11px;font-weight:700;color:var(--gray-400);letter-spacing:.6px;padding:0 10px;margin:0 0 10px;}
-  .adm-nav{display:flex;flex-direction:column;gap:3px;}
-  .adm-nav button{display:flex;align-items:center;gap:9px;height:38px;padding:0 11px;border:none;background:transparent;border-radius:9px;font-size:13px;font-weight:600;color:var(--gray-600);cursor:pointer;font-family:inherit;text-align:left;transition:.14s;}
-  .adm-nav button svg{width:16px;height:16px;flex:none;opacity:.7;}
-  .adm-nav button:hover{background:var(--gray-100);}
-  .adm-nav button.on{background:var(--purple-50);color:var(--purple);}
-  .adm-nav button.on svg{opacity:1;}
-  .adm-side-foot{margin-top:18px;padding-top:14px;border-top:1px solid var(--gray-100);}
-  .adm-main{flex:1;min-width:0;overflow-y:auto;padding:22px 26px 48px;box-sizing:border-box;}
-  .adm-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:20px;}
-  .adm-head h2{font-size:21px;font-weight:800;color:var(--ink);margin:0;}
-  .adm-head p{font-size:12.5px;color:var(--gray-500);margin:5px 0 0;}
-  .adm-actions{display:flex;gap:8px;flex:none;}
-  .adm-btn{height:34px;padding:0 15px;border-radius:9px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;border:1px solid var(--gray-200);background:#fff;color:var(--gray-600);transition:.14s;}
-  .adm-btn:hover{background:var(--gray-100);}
-  .adm-btn.primary{background:var(--purple);border-color:var(--purple);color:#fff;}
-  .adm-btn.primary:hover{background:#6d28d9;}
-  .adm-card{background:#fff;border:1px solid var(--gray-200);border-radius:14px;box-shadow:0 1px 3px rgba(17,24,39,.04);margin-bottom:16px;overflow:hidden;}
-  .adm-card-h{padding:14px 18px;border-bottom:1px solid var(--gray-100);font-size:14px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:8px;}
-  .adm-card-h small{font-size:11.5px;color:var(--gray-400);font-weight:500;}
-  .adm-card-b{padding:16px 18px;}
-  .adm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;}
-  .adm-fld{display:flex;flex-direction:column;gap:6px;}
-  .adm-fld label{font-size:12.5px;color:var(--gray-600);font-weight:600;}
-  .adm-fld label small{color:var(--gray-400);font-weight:400;}
-  .adm-fld input{height:36px;padding:0 11px;border:1px solid var(--gray-200);border-radius:8px;font-size:13px;color:var(--ink);font-family:inherit;outline:none;box-sizing:border-box;transition:border-color .12s;}
-  .adm-fld input:focus{border-color:var(--purple);}
-  .adm-fld input.changed{border-color:#f59e0b;background:#fffbeb;}
-  .adm-table{width:100%;border-collapse:collapse;font-size:12.5px;}
-  .adm-table th,.adm-table td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--gray-100);font-variant-numeric:tabular-nums;}
-  .adm-table th{color:var(--gray-500);font-weight:600;font-size:11.5px;background:var(--gray-50);}
-  .adm-table td{color:var(--ink);}
-  .adm-table tr:last-child td{border-bottom:none;}
-  .adm-table .num{font-weight:700;}
-  .adm-table input{width:100px;height:32px;padding:0 9px;border:1px solid var(--gray-200);border-radius:7px;font-size:12.5px;color:var(--ink);font-family:inherit;outline:none;box-sizing:border-box;transition:border-color .12s;}
-  .adm-table input:focus{border-color:var(--purple);}
-  .adm-stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px;}
-  .adm-stat{background:#fff;border:1px solid var(--gray-200);border-radius:12px;padding:15px 16px;}
-  .adm-stat .k{font-size:11.5px;color:var(--gray-500);font-weight:600;}
-  .adm-stat .v{font-size:25px;font-weight:800;color:var(--ink);margin-top:6px;font-variant-numeric:tabular-nums;letter-spacing:-.5px;}
-  .adm-stat .v.purple{color:var(--purple);}
-  .adm-stat .v.green{color:var(--green);}
-  .adm-stat .v.orange{color:#d97706;}
-  .adm-hint{font-size:12px;color:var(--gray-500);background:var(--purple-50);border:1px solid #ece8ff;border-radius:9px;padding:10px 13px;line-height:1.6;margin-bottom:16px;}
-  .adm-empty{text-align:center;color:var(--gray-400);padding:36px 0;font-size:13px;}
-  .adm-tag{display:inline-block;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--gray-100);color:var(--gray-600);}
-  .adm-tag.plus{background:#ecfdf5;color:#059669;}
-  .adm-tag.minus{background:#fef2f2;color:#dc2626;}
-  .adm-tag.gift{background:#fffbeb;color:#d97706;}
-  .adm-tag.refund{background:#eff6ff;color:#2563eb;}
-
   /* ================= Recharge Full Page ================= */
   #rechargeView,.sub-view{display:none;flex:1;min-width:0;flex-direction:column;overflow-y:auto;background:#f7f7fb;}
   .rec-sub-title{font-size:20px;font-weight:800;color:var(--ink);margin:4px 0 16px;}
@@ -1396,7 +1342,7 @@
     <div class="brand">
       <div class="logo">集</div>
       <div class="brand-name">集集智创台</div>
-      <button class="admin-entry" id="adminEntry" title="积分管理后台"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>管理后台</span></button>
+      <button class="admin-entry" id="adminEntry" title="积分管理后台（新标签页打开）"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>管理后台</span></button>
     </div>
     <div class="top-center">
       <button class="seg-btn active" id="tabImage" data-mode="image">
@@ -3252,27 +3198,6 @@
       </div>
     </div>
 
-    <!-- ===== 后台管理（积分配置） ===== -->
-    <div id="adminView" class="sub-view" style="display:none">
-      <div class="adm-shell">
-        <aside class="adm-side">
-          <div class="adm-side-t">积分管理</div>
-          <nav class="adm-nav" id="admNav">
-            <button data-adm="video" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2" y="4" width="14" height="16" rx="2"/><path d="M16 9l6-3v12l-6-3"/></svg>视频定价</button>
-            <button data-adm="image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>图片定价</button>
-            <button data-adm="packs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 8l9-5 9 5-9 5-9-5z"/><path d="M3 8v8l9 5 9-5V8"/></svg>充值套餐</button>
-            <button data-adm="global"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg>全局参数</button>
-            <button data-adm="records"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>发放记录</button>
-            <button data-adm="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>消耗统计</button>
-          </nav>
-          <div class="adm-side-foot">
-            <button class="adm-btn" id="admBack" style="width:100%">← 返回前台</button>
-          </div>
-        </aside>
-        <main class="adm-main" id="admMain"></main>
-      </div>
-    </div>
-
   </div>
 </div>
 
@@ -3571,21 +3496,18 @@ var videoView=document.getElementById('videoView');
 var historyBtn=document.getElementById('openHistory');
 var rechargeView=document.getElementById('rechargeView');
 var LAST_MODE_BEFORE_RECHARGE='image';
-var LAST_MODE_BEFORE_ADMIN='image';
 function setMode(mode){
   var img=mode==='image';
   var vid=mode==='video';
-  var adm=(mode==='admin');
   var rec=(mode==='recharge'||mode==='orders'||mode==='rules');
-  var hideTabs=rec||adm;
+  var hideTabs=rec;
   if(rec&&currentMode!=='recharge'&&currentMode!=='orders'&&currentMode!=='rules')LAST_MODE_BEFORE_RECHARGE=currentMode||'image';
-  if(adm&&currentMode!=='admin')LAST_MODE_BEFORE_ADMIN=(currentMode&&currentMode!=='admin')?currentMode:'image';
   currentMode=mode;
   tabImage.classList.toggle('active',img);
   tabVideo.classList.toggle('active',vid);
   tabImage.style.display=hideTabs?'none':'';
   tabVideo.style.display=hideTabs?'none':'';
-  /* 充值中心 / 充值记录 / 计费规则 / 后台管理：导航栏不显示「生图历史 / 视频历史」入口 */
+  /* 充值中心 / 充值记录 / 计费规则：导航栏不显示「生图历史 / 视频历史」入口 */
   if(historyBtn)historyBtn.style.display=hideTabs?'none':'';
   imageView.style.display=img?'flex':'none';
   videoView.style.display=vid?'flex':'none';
@@ -3594,11 +3516,6 @@ function setMode(mode){
   if(ordersV)ordersV.style.display=mode==='orders'?'flex':'none';
   var rulesV=document.getElementById('rulesView');
   if(rulesV)rulesV.style.display=mode==='rules'?'flex':'none';
-  var admV=document.getElementById('adminView');
-  if(admV)admV.style.display=adm?'flex':'none';
-  var admBtn=document.getElementById('adminEntry');
-  if(admBtn)admBtn.classList.toggle('active',adm);
-  if(adm&&typeof renderAdmin==='function')renderAdmin();
   if(mode==='orders'){ORD_FILTER='all';}
   if(mode==='orders'&&typeof renderOrdersPage==='function')renderOrdersPage();
   if(mode==='rules'&&typeof renderRulesPage==='function')renderRulesPage();
@@ -7358,216 +7275,18 @@ bindInviteCopy(document.getElementById('invCopyUrl'),function(){var el=document.
   tick();setInterval(tick,1000);
 })();
 
-/* ================= 积分管理后台 · 视图与控制 ================= */
-var ADM_TAB='video';
-var ADM_TAB_META={
-  video:['视频定价','各视频场景基础分、时长 / 分辨率加价与功能项加分'],
-  image:['图片定价','各图片工具单张单价与一键生图类型加价'],
-  packs:['充值套餐','套餐售价、到账积分与赠送积分'],
-  global:['全局参数','首充加赠、每日签到与邀请返利比例'],
-  records:['发放记录','积分发放流水：充值到账 / 加赠 / 返利 / 退款'],
-  stats:['消耗统计','按工具聚合的积分消耗']
-};
-function admGetVal(path){
-  var parts=String(path).split('.'),o=ADM_CFG;
-  for(var i=0;i<parts.length-1;i++){o=o[parts[i]];if(!o){return 0;}}
-  return o[parts[parts.length-1]];
-}
-function admSetVal(path,val){
-  var parts=String(path).split('.'),o=ADM_CFG;
-  for(var i=0;i<parts.length-1;i++){o=o[parts[i]];if(!o){return;}}
-  o[parts[parts.length-1]]=val===''?0:(+val||0);
-}
-function admInput(path,label,hint){
-  var v=admGetVal(path);
-  return '<div class="adm-fld"><label>'+label+(hint?' <small>'+hint+'</small>':'')+'</label>'+
-    '<input type="number" min="0" step="1" inputmode="numeric" data-path="'+path+'" value="'+v+'"></div>';
-}
-function admCard(title,sub,body){
-  return '<div class="adm-card"><div class="adm-card-h">'+title+(sub?'<small>'+sub+'</small>':'')+'</div><div class="adm-card-b">'+body+'</div></div>';
-}
-function admGrid(inner){return '<div class="adm-grid">'+inner+'</div>';}
-function admCollect(){
-  document.querySelectorAll('#admMain input[data-path]').forEach(function(inp){
-    admSetVal(inp.getAttribute('data-path'),inp.value);
-  });
-}
-function admSave(){
-  admCollect();
-  try{localStorage.setItem(ADM_CFG_KEY,JSON.stringify(ADM_CFG));}catch(e){}
-  syncCfgToRuntime();
-  showToast('配置已保存，前台计费已按新价格生效');
-  renderAdmin();
-}
-function admReset(){
-  localStorage.removeItem(ADM_CFG_KEY);
-  var d=cloneAdm(ADM_DEFAULTS);
-  ['base','dur','res','feat'].forEach(function(g){
-    Object.keys(ADM_CFG.video[g]).forEach(function(k){ADM_CFG.video[g][k]=d.video[g][k];});
-  });
-  Object.keys(ADM_CFG.image).forEach(function(k){ADM_CFG.image[k]=d.image[k];});
-  ADM_CFG.oneclickAdd=d.oneclickAdd;
-  ADM_CFG.packs.forEach(function(p,i){
-    p.price=d.packs[i].price;p.credits=d.packs[i].credits;p.gift=d.packs[i].gift;
-  });
-  Object.keys(ADM_CFG.global).forEach(function(k){ADM_CFG.global[k]=d.global[k];});
-  syncCfgToRuntime();
-  showToast('已恢复默认配置');
-  renderAdmin();
-}
-function fmtAdmTime(t){
-  if(!t){return '—';}
-  var d=new Date(t);
-  if(isNaN(d.getTime())){return String(t);}
-  var p=function(n){return ('0'+n).slice(-2);};
-  return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes());
-}
-var ADM_LOG_TAG={plus:['plus','充值到账'],gift:['gift','赠送 / 签到'],refund:['refund','失败返还'],minus:['minus','创作消耗']};
-function admVideoTab(){
-  var h='';
-  h+=admCard('场景基础分','单条视频的基础积分',admGrid(
-    admInput('video.base.promo','产品宣传视频')+
-    admInput('video.base.dh','数字人口播')+
-    admInput('video.base.koubo','真人口播视频')+
-    admInput('video.base.translate','视频翻译')+
-    admInput('video.base.frame','首尾帧生视频')
-  ));
-  h+=admCard('时长加价','在基础分上叠加',admGrid(
-    admInput('video.dur.5','5 秒')+admInput('video.dur.10','10 秒')+
-    admInput('video.dur.15','15 秒')+admInput('video.dur.30','30 秒')
-  ));
-  h+=admCard('分辨率加价','在基础分上叠加',admGrid(
-    admInput('video.res.720p','720P')+admInput('video.res.1080p','1080P')
-  ));
-  h+=admCard('功能项加分','勾选功能项后叠加',admGrid(
-    admInput('video.feat.genSub','数字人口播 · 生成字幕')+
-    admInput('video.feat.customBg','真人口播 · 自定义背景')+
-    admInput('video.feat.lip','视频翻译 · 口型翻译')+
-    admInput('video.feat.burnSub','视频翻译 · 添加字幕')+
-    admInput('video.feat.keepBgm','视频翻译 · 保留原始背景音')
-  ));
-  return h;
-}
-function admImageTab(){
-  var names=[['bg','AI换背景'],['whitebg','白底图'],['watermark','去水印'],['erase','局部消除'],
-    ['oneclick','一键生图'],['sellpoint','AI卖点图'],['tryon','试穿试用'],['scene','一键试用'],
-    ['recolor','商品换色'],['detail','AI细节图'],['ruler','AI商品标尺图'],['itrans','图片翻译'],['suite','电商套图']];
-  var h='';
-  h+=admCard('单张单价','每个工具每张图的积分单价',admGrid(names.map(function(n){
-    return admInput('image.'+n[0],n[1]);
-  }).join('')));
-  h+=admCard('一键生图类型加价','每多选 1 个生成类型，每张额外加的积分',
-    admGrid(admInput('oneclickAdd','每个额外类型')));
-  return h;
-}
-function admPacksTab(){
-  var rows=ADM_CFG.packs.map(function(p,i){
-    var real=(+p.credits||0)+(+p.gift||0);
-    var unit=real>0?((+p.price||0)/real).toFixed(3):'—';
-    return '<tr>'+
-      '<td><b>'+p.tag+'</b>'+(p.hot?' <span class="adm-tag gift">推荐</span>':'')+'</td>'+
-      '<td><input type="number" min="0" step="1" data-path="packs.'+i+'.price" value="'+p.price+'"></td>'+
-      '<td><input type="number" min="0" step="1" data-path="packs.'+i+'.credits" value="'+p.credits+'"></td>'+
-      '<td><input type="number" min="0" step="1" data-path="packs.'+i+'.gift" value="'+p.gift+'"></td>'+
-      '<td class="num">'+real.toLocaleString()+' 积分</td>'+
-      '<td>¥'+unit+' / 积分</td>'+
-    '</tr>';
-  }).join('');
-  return admCard('套餐配置','售价 / 到账积分 / 赠送积分（实得与折合单价实时计算）',
-    '<table class="adm-table"><thead><tr><th>套餐</th><th>售价 ¥</th><th>到账积分</th><th>赠送积分</th><th>实得积分</th><th>折合单价</th></tr></thead><tbody>'+rows+'</tbody></table>');
-}
-function admGlobalTab(){
-  return admCard('全局奖励参数','改动后影响充值页文案、支付发放与签到',
-    admGrid(
-      admInput('global.firstGift','首充加赠积分','新用户首笔成功支付')+
-      admInput('global.dailyClaim','每日签到积分','每人每天可领')+
-      admInput('global.inviteStd','邀请返利 · 标准包','单位 %')+
-      admInput('global.inviteCreate','邀请返利 · 创作包','单位 %')+
-      admInput('global.inviteMax','邀请返利 · 至尊包','单位 %')
-    ));
-}
-function admRecordsTab(){
-  var log=(typeof creditLog!=='undefined'?creditLog:[]).filter(function(e){return e.type!=='minus';});
-  var total=log.reduce(function(s,e){return s+(+e.v||0);},0);
-  var stat='<div class="adm-stat-row">'+
-    '<div class="adm-stat"><div class="k">累计发放积分</div><div class="v purple">'+total.toLocaleString()+'</div></div>'+
-    '<div class="adm-stat"><div class="k">发放笔数</div><div class="v">'+log.length+'</div></div>'+
-    '<div class="adm-stat"><div class="k">当前余额</div><div class="v green">'+(typeof getBalance==='function'?getBalance():0).toLocaleString()+'</div></div>'+
-  '</div>';
-  var rows=log.map(function(e){
-    var tg=ADM_LOG_TAG[e.type]||['','其他'];
-    return '<tr><td>'+fmtAdmTime(e.t)+'</td>'+
-      '<td><span class="adm-tag '+tg[0]+'">'+tg[1]+'</span></td>'+
-      '<td class="num" style="color:'+((+e.v||0)>=0?'#059669':'#dc2626')+'">'+((+e.v||0)>=0?'+':'')+(+e.v||0)+'</td>'+
-      '<td>'+e.name+'</td><td style="color:var(--gray-500)">'+(e.detail||'—')+'</td></tr>';
-  }).join('');
-  return stat+admCard('发放流水','最近 200 条',
-    rows?'<table class="adm-table"><thead><tr><th>时间</th><th>类型</th><th>积分</th><th>说明</th><th>详情</th></tr></thead><tbody>'+rows+'</tbody></table>'
-        :'<div class="adm-empty">暂无发放记录</div>');
-}
-function admStatsTab(){
-  var minus=(typeof creditLog!=='undefined'?creditLog:[]).filter(function(e){return e.type==='minus';});
-  var map={},total=0;
-  minus.forEach(function(e){
-    var k=e.name||'其他';
-    if(!map[k]){map[k]={n:0,pts:0};}
-    map[k].n++;map[k].pts+=Math.abs(+e.v||0);total+=Math.abs(+e.v||0);
-  });
-  var list=Object.keys(map).map(function(k){return {name:k,n:map[k].n,pts:map[k].pts};})
-    .sort(function(a,b){return b.pts-a.pts;});
-  var avg=minus.length?(total/minus.length):0;
-  var stat='<div class="adm-stat-row">'+
-    '<div class="adm-stat"><div class="k">累计消耗积分</div><div class="v orange">'+total.toLocaleString()+'</div></div>'+
-    '<div class="adm-stat"><div class="k">消耗笔数</div><div class="v">'+minus.length+'</div></div>'+
-    '<div class="adm-stat"><div class="k">平均每笔</div><div class="v">'+Math.round(avg)+'</div></div>'+
-  '</div>';
-  var rows=list.map(function(r){
-    var pct=total?((r.pts/total)*100):0;
-    return '<tr><td>'+r.name+'</td><td class="num">'+r.n+'</td><td class="num">'+r.pts.toLocaleString()+'</td>'+
-      '<td>'+pct.toFixed(1)+'%</td></tr>';
-  }).join('');
-  return stat+admCard('按工具聚合','累计消耗与占比',
-    rows?'<table class="adm-table"><thead><tr><th>工具 / 场景</th><th>笔数</th><th>消耗积分</th><th>占比</th></tr></thead><tbody>'+rows+'</tbody></table>'
-        :'<div class="adm-empty">暂无消耗记录，去前台生成几次内容后再来看</div>');
-}
-function renderAdmin(){
-  var main=document.getElementById('admMain');
-  if(!main){return;}
-  var t=ADM_TAB,meta=ADM_TAB_META[t]||['后台',''];
-  var editable=(t==='video'||t==='image'||t==='packs'||t==='global');
-  var head='<div class="adm-head"><div><h2>'+meta[0]+'</h2><p>'+meta[1]+'</p></div>'+
-    (editable?'<div class="adm-actions"><button class="adm-btn" data-adm-act="reset">恢复默认</button>'+
-      '<button class="adm-btn primary" data-adm-act="save">保存配置</button></div>':'')+
-    '</div>';
-  var hint=editable?'<div class="adm-hint">改完点击「保存配置」：写入本地配置并立即同步到前台计费（视频面板、图片工具、充值套餐、规则页）。刷新页面后配置依然保留。</div>':'';
-  var body='';
-  if(t==='video'){body=admVideoTab();}
-  else if(t==='image'){body=admImageTab();}
-  else if(t==='packs'){body=admPacksTab();}
-  else if(t==='global'){body=admGlobalTab();}
-  else if(t==='records'){body=admRecordsTab();}
-  else{body=admStatsTab();}
-  main.innerHTML=head+hint+body;
-  document.querySelectorAll('#admNav button').forEach(function(b){
-    b.classList.toggle('on',b.getAttribute('data-adm')===t);
-  });
-}
-document.getElementById('admNav').addEventListener('click',function(e){
-  var b=e.target.closest('button[data-adm]');
-  if(!b){return;}
-  ADM_TAB=b.getAttribute('data-adm');
-  renderAdmin();
+/* 左上角「管理后台」：独立系统，新标签页打开（同源 localStorage 共享配置） */
+document.getElementById('adminEntry').addEventListener('click',function(){
+  window.open('https://vivicyoo.github.io/daji-admin/','_blank','noopener');
 });
-document.getElementById('admMain').addEventListener('click',function(e){
-  var b=e.target.closest('[data-adm-act]');
-  if(!b){return;}
-  var act=b.getAttribute('data-adm-act');
-  if(act==='save'){admSave();}
-  else if(act==='reset'){admReset();}
+/* 创作台打开时若后台在另一标签页改了配置，实时同步到计费 */
+window.addEventListener('storage',function(e){
+  if(e.key==ADM_CFG_KEY){
+    ADM_CFG=loadAdmCfg();
+    syncCfgToRuntime();
+    showToast('积分配置已更新，计费已同步');
+  }
 });
-document.getElementById('adminEntry').addEventListener('click',function(){setMode('admin');});
-document.getElementById('admBack').addEventListener('click',function(){setMode(LAST_MODE_BEFORE_ADMIN||'image');});
-
 /* 首屏：把已保存的配置同步到计费对象与文案 */
 syncCfgToRuntime();
 </script>
