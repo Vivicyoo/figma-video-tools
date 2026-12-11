@@ -1185,6 +1185,65 @@
     .pay-card{width:100%;}
   }
 
+  /* ================= Admin 后台管理 ================= */
+  .admin-entry{display:inline-flex;align-items:center;gap:5px;height:30px;padding:0 11px;margin-left:6px;border:1px solid var(--gray-200);border-radius:8px;background:#fff;color:var(--gray-600);font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit;transition:.14s;}
+  .admin-entry:hover{border-color:var(--purple);color:var(--purple);background:var(--purple-50);}
+  .admin-entry svg{width:14px;height:14px;}
+  .admin-entry.active{background:var(--purple);border-color:var(--purple);color:#fff;}
+  #adminView{background:#f4f5f9;}
+  .adm-shell{display:flex;flex:1;min-height:0;max-width:1320px;width:100%;margin:0 auto;}
+  .adm-side{width:190px;flex:none;background:#fff;border-right:1px solid var(--gray-200);padding:20px 12px;box-sizing:border-box;overflow-y:auto;}
+  .adm-side-t{font-size:11px;font-weight:700;color:var(--gray-400);letter-spacing:.6px;padding:0 10px;margin:0 0 10px;}
+  .adm-nav{display:flex;flex-direction:column;gap:3px;}
+  .adm-nav button{display:flex;align-items:center;gap:9px;height:38px;padding:0 11px;border:none;background:transparent;border-radius:9px;font-size:13px;font-weight:600;color:var(--gray-600);cursor:pointer;font-family:inherit;text-align:left;transition:.14s;}
+  .adm-nav button svg{width:16px;height:16px;flex:none;opacity:.7;}
+  .adm-nav button:hover{background:var(--gray-100);}
+  .adm-nav button.on{background:var(--purple-50);color:var(--purple);}
+  .adm-nav button.on svg{opacity:1;}
+  .adm-side-foot{margin-top:18px;padding-top:14px;border-top:1px solid var(--gray-100);}
+  .adm-main{flex:1;min-width:0;overflow-y:auto;padding:22px 26px 48px;box-sizing:border-box;}
+  .adm-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;margin-bottom:20px;}
+  .adm-head h2{font-size:21px;font-weight:800;color:var(--ink);margin:0;}
+  .adm-head p{font-size:12.5px;color:var(--gray-500);margin:5px 0 0;}
+  .adm-actions{display:flex;gap:8px;flex:none;}
+  .adm-btn{height:34px;padding:0 15px;border-radius:9px;font-size:12.5px;font-weight:700;cursor:pointer;font-family:inherit;border:1px solid var(--gray-200);background:#fff;color:var(--gray-600);transition:.14s;}
+  .adm-btn:hover{background:var(--gray-100);}
+  .adm-btn.primary{background:var(--purple);border-color:var(--purple);color:#fff;}
+  .adm-btn.primary:hover{background:#6d28d9;}
+  .adm-card{background:#fff;border:1px solid var(--gray-200);border-radius:14px;box-shadow:0 1px 3px rgba(17,24,39,.04);margin-bottom:16px;overflow:hidden;}
+  .adm-card-h{padding:14px 18px;border-bottom:1px solid var(--gray-100);font-size:14px;font-weight:700;color:var(--ink);display:flex;align-items:center;gap:8px;}
+  .adm-card-h small{font-size:11.5px;color:var(--gray-400);font-weight:500;}
+  .adm-card-b{padding:16px 18px;}
+  .adm-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:14px;}
+  .adm-fld{display:flex;flex-direction:column;gap:6px;}
+  .adm-fld label{font-size:12.5px;color:var(--gray-600);font-weight:600;}
+  .adm-fld label small{color:var(--gray-400);font-weight:400;}
+  .adm-fld input{height:36px;padding:0 11px;border:1px solid var(--gray-200);border-radius:8px;font-size:13px;color:var(--ink);font-family:inherit;outline:none;box-sizing:border-box;transition:border-color .12s;}
+  .adm-fld input:focus{border-color:var(--purple);}
+  .adm-fld input.changed{border-color:#f59e0b;background:#fffbeb;}
+  .adm-table{width:100%;border-collapse:collapse;font-size:12.5px;}
+  .adm-table th,.adm-table td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--gray-100);font-variant-numeric:tabular-nums;}
+  .adm-table th{color:var(--gray-500);font-weight:600;font-size:11.5px;background:var(--gray-50);}
+  .adm-table td{color:var(--ink);}
+  .adm-table tr:last-child td{border-bottom:none;}
+  .adm-table .num{font-weight:700;}
+  .adm-table input{width:100px;height:32px;padding:0 9px;border:1px solid var(--gray-200);border-radius:7px;font-size:12.5px;color:var(--ink);font-family:inherit;outline:none;box-sizing:border-box;transition:border-color .12s;}
+  .adm-table input:focus{border-color:var(--purple);}
+  .adm-stat-row{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-bottom:16px;}
+  .adm-stat{background:#fff;border:1px solid var(--gray-200);border-radius:12px;padding:15px 16px;}
+  .adm-stat .k{font-size:11.5px;color:var(--gray-500);font-weight:600;}
+  .adm-stat .v{font-size:25px;font-weight:800;color:var(--ink);margin-top:6px;font-variant-numeric:tabular-nums;letter-spacing:-.5px;}
+  .adm-stat .v.purple{color:var(--purple);}
+  .adm-stat .v.green{color:var(--green);}
+  .adm-stat .v.orange{color:#d97706;}
+  .adm-hint{font-size:12px;color:var(--gray-500);background:var(--purple-50);border:1px solid #ece8ff;border-radius:9px;padding:10px 13px;line-height:1.6;margin-bottom:16px;}
+  .adm-empty{text-align:center;color:var(--gray-400);padding:36px 0;font-size:13px;}
+  .adm-tag{display:inline-block;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:var(--gray-100);color:var(--gray-600);}
+  .adm-tag.plus{background:#ecfdf5;color:#059669;}
+  .adm-tag.minus{background:#fef2f2;color:#dc2626;}
+  .adm-tag.gift{background:#fffbeb;color:#d97706;}
+  .adm-tag.refund{background:#eff6ff;color:#2563eb;}
+
   /* ================= Recharge Full Page ================= */
   #rechargeView,.sub-view{display:none;flex:1;min-width:0;flex-direction:column;overflow-y:auto;background:#f7f7fb;}
   .rec-sub-title{font-size:20px;font-weight:800;color:var(--ink);margin:4px 0 16px;}
@@ -1337,6 +1396,7 @@
     <div class="brand">
       <div class="logo">集</div>
       <div class="brand-name">集集智创台</div>
+      <button class="admin-entry" id="adminEntry" title="积分管理后台"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg><span>管理后台</span></button>
     </div>
     <div class="top-center">
       <button class="seg-btn active" id="tabImage" data-mode="image">
@@ -3103,7 +3163,7 @@
         </div>
 
         <div class="rec-banner">
-          <span>🎁 <b>新用户福利</b> · 首充任意套餐 <b>加赠 100 积分</b>，支付后即时到账</span>
+          <span>🎁 <b>新用户福利</b> · 首充任意套餐 <b id="recBannerFirstGift">加赠 100 积分</b>，支付后即时到账</span>
           <span class="rec-banner-spacer"></span>
           <span>活动截止 <span id="recCountdownDate" class="rec-banner-date"></span> · 剩余 <span class="rec-banner-countdown" id="recCountdown">23:58:42</span></span>
         </div>
@@ -3115,7 +3175,7 @@
         <div class="rec-invite">
           <div class="rec-invite-head">
             <h3>邀请好友 · 双向奖励 <span class="tag">HOT</span></h3>
-            <p>每邀请 1 位好友首充，您最多可拿 <b>15%</b> 积分返佣</p>
+            <p>每邀请 1 位好友首充，您最多可拿 <b id="invMaxRate">15%</b> 积分返佣</p>
           </div>
           <div class="rec-invite-stats">
             <div class="rec-invite-stat"><b id="invStatCount">12</b><span>已邀请好友</span></div>
@@ -3138,7 +3198,7 @@
             <h4>📋 奖励规则</h4>
             <ul>
               <li>好友通过您的链接注册 → 双方各得 <b>50 积分</b> 新人礼包</li>
-              <li>好友首充任意套餐 → 您再得其实得积分的 <b>8%</b>（标准）/ <b>12%</b>（创作）/ <b>15%</b>（至尊）</li>
+              <li id="invRateLine">好友首充任意套餐 → 您再得其实得积分的 <b>8%</b>（标准）/ <b>12%</b>（创作）/ <b>15%</b>（至尊）</li>
               <li>每累计邀请 <b>3 位付费好友</b> → 额外奖励 <b>200 积分</b> 阶梯奖</li>
               <li>奖励积分与充值积分权益一致，长期有效，可直接用于全站 AI 创作</li>
             </ul>
@@ -3189,6 +3249,27 @@
         <button class="rec-page-back" data-back><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>返回</button>
         <div class="rec-sub-title">计费规则<small>各场景积分消耗、加分项与充值套餐说明</small></div>
         <div id="rulesPageBody"></div>
+      </div>
+    </div>
+
+    <!-- ===== 后台管理（积分配置） ===== -->
+    <div id="adminView" class="sub-view" style="display:none">
+      <div class="adm-shell">
+        <aside class="adm-side">
+          <div class="adm-side-t">积分管理</div>
+          <nav class="adm-nav" id="admNav">
+            <button data-adm="video" class="on"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="2" y="4" width="14" height="16" rx="2"/><path d="M16 9l6-3v12l-6-3"/></svg>视频定价</button>
+            <button data-adm="image"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg>图片定价</button>
+            <button data-adm="packs"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M3 8l9-5 9 5-9 5-9-5z"/><path d="M3 8v8l9 5 9-5V8"/></svg>充值套餐</button>
+            <button data-adm="global"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.9 4.9l2.1 2.1M17 17l2.1 2.1M19.1 4.9L17 7M7 17l-2.1 2.1"/></svg>全局参数</button>
+            <button data-adm="records"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 4h16v16H4z"/><path d="M8 9h8M8 13h8M8 17h5"/></svg>发放记录</button>
+            <button data-adm="stats"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>消耗统计</button>
+          </nav>
+          <div class="adm-side-foot">
+            <button class="adm-btn" id="admBack" style="width:100%">← 返回前台</button>
+          </div>
+        </aside>
+        <main class="adm-main" id="admMain"></main>
       </div>
     </div>
 
@@ -3490,18 +3571,22 @@ var videoView=document.getElementById('videoView');
 var historyBtn=document.getElementById('openHistory');
 var rechargeView=document.getElementById('rechargeView');
 var LAST_MODE_BEFORE_RECHARGE='image';
+var LAST_MODE_BEFORE_ADMIN='image';
 function setMode(mode){
   var img=mode==='image';
   var vid=mode==='video';
+  var adm=(mode==='admin');
   var rec=(mode==='recharge'||mode==='orders'||mode==='rules');
+  var hideTabs=rec||adm;
   if(rec&&currentMode!=='recharge'&&currentMode!=='orders'&&currentMode!=='rules')LAST_MODE_BEFORE_RECHARGE=currentMode||'image';
+  if(adm&&currentMode!=='admin')LAST_MODE_BEFORE_ADMIN=(currentMode&&currentMode!=='admin')?currentMode:'image';
   currentMode=mode;
   tabImage.classList.toggle('active',img);
   tabVideo.classList.toggle('active',vid);
-  tabImage.style.display=rec?'none':'';
-  tabVideo.style.display=rec?'none':'';
-  /* 充值中心 / 充值记录 / 计费规则页：导航栏不显示「生图历史 / 视频历史」入口 */
-  if(historyBtn)historyBtn.style.display=rec?'none':'';
+  tabImage.style.display=hideTabs?'none':'';
+  tabVideo.style.display=hideTabs?'none':'';
+  /* 充值中心 / 充值记录 / 计费规则 / 后台管理：导航栏不显示「生图历史 / 视频历史」入口 */
+  if(historyBtn)historyBtn.style.display=hideTabs?'none':'';
   imageView.style.display=img?'flex':'none';
   videoView.style.display=vid?'flex':'none';
   if(rechargeView)rechargeView.style.display=mode==='recharge'?'flex':'none';
@@ -3509,6 +3594,11 @@ function setMode(mode){
   if(ordersV)ordersV.style.display=mode==='orders'?'flex':'none';
   var rulesV=document.getElementById('rulesView');
   if(rulesV)rulesV.style.display=mode==='rules'?'flex':'none';
+  var admV=document.getElementById('adminView');
+  if(admV)admV.style.display=adm?'flex':'none';
+  var admBtn=document.getElementById('adminEntry');
+  if(admBtn)admBtn.classList.toggle('active',adm);
+  if(adm&&typeof renderAdmin==='function')renderAdmin();
   if(mode==='orders'){ORD_FILTER='all';}
   if(mode==='orders'&&typeof renderOrdersPage==='function')renderOrdersPage();
   if(mode==='rules'&&typeof renderRulesPage==='function')renderRulesPage();
@@ -3774,6 +3864,53 @@ document.querySelectorAll('#videoView .rail-item').forEach(function(b){
  * 单条视频积分 = 场景基础分 + 时长加价 + 分辨率加价 + 功能项加分
  * 多语言场景（视频翻译）：每种语言生成 1 条同规格视频，按语言数量倍数计费
  */
+/* ================= 积分管理后台 · 配置层 ================= */
+/* 配置唯一来源：ADM_DEFAULTS（默认）+ localStorage wb_admin_cfg_v1（覆盖）
+ * 保存后 syncCfgToRuntime() 原地写回下列运行时对象，前台计费立即按新值计算 */
+var ADM_CFG_KEY='wb_admin_cfg_v1';
+var ADM_DEFAULTS={
+  video:{
+    base:{promo:25,dh:20,koubo:20,translate:15,frame:20},
+    dur:{5:0,10:20,15:40,30:60},
+    res:{'720p':0,'1080p':10},
+    feat:{genSub:5,customBg:5,lip:5,burnSub:5,keepBgm:0}
+  },
+  image:{bg:8,whitebg:6,watermark:5,erase:8,oneclick:6,sellpoint:10,tryon:12,scene:10,recolor:8,detail:8,ruler:6,suite:5,itrans:5},
+  oneclickAdd:2,
+  packs:[
+    {id:'trial', tag:'体验包', price:6,   credits:60,   gift:0},
+    {id:'basic', tag:'基础包', price:32,  credits:320,  gift:0},
+    {id:'std',   tag:'标准包', price:98,  credits:1100, gift:100, hot:true},
+    {id:'create',tag:'创作包', price:198, credits:2400, gift:400},
+    {id:'max',   tag:'至尊包', price:498, credits:6200, gift:1500}
+  ],
+  global:{firstGift:100, dailyClaim:100, inviteStd:8, inviteCreate:12, inviteMax:15}
+};
+function cloneAdm(o){return JSON.parse(JSON.stringify(o));}
+function loadAdmCfg(){
+  var d=cloneAdm(ADM_DEFAULTS);
+  try{
+    var raw=JSON.parse(localStorage.getItem(ADM_CFG_KEY)||'null');
+    if(!raw||typeof raw!=='object'){return d;}
+    if(raw.video){
+      ['base','dur','res','feat'].forEach(function(g){
+        if(raw.video[g]){Object.keys(d.video[g]).forEach(function(k){ if(raw.video[g][k]!=null){d.video[g][k]=+raw.video[g][k];} });}
+      });
+    }
+    if(raw.image){Object.keys(d.image).forEach(function(k){ if(raw.image[k]!=null){d.image[k]=+raw.image[k];} });}
+    if(raw.oneclickAdd!=null){d.oneclickAdd=+raw.oneclickAdd;}
+    if(Array.isArray(raw.packs)){
+      d.packs.forEach(function(p,i){
+        var r=raw.packs[i]; if(!r){return;}
+        ['price','credits','gift'].forEach(function(f){ if(r[f]!=null){p[f]=+r[f];} });
+      });
+    }
+    if(raw.global){Object.keys(d.global).forEach(function(k){ if(raw.global[k]!=null){d.global[k]=+raw.global[k];} });}
+  }catch(e){}
+  return d;
+}
+var ADM_CFG=loadAdmCfg();
+
 var DUR_TIERS={5:0,10:20,15:40,30:60};
 var RES_TIERS={'720p':0,'1080p':10};
 var CREDITS_RULES={
@@ -3927,7 +4064,7 @@ function markClaimed(){
 }
 function claimDaily(){
   if(todayClaimed())return false;
-  var amt=100;
+  var amt=+ADM_CFG.global.dailyClaim||0;
   setBalance(getBalance()+amt);
   logCredit('gift',amt,'每日签到领取','+'+amt+' 积分');
   markClaimed();
@@ -3949,13 +4086,54 @@ function addCredits(amt,name,detail){
 }
 
 /* ================= Recharge packs & orders ================= */
-var PACKS=[
-  {id:'trial', tag:'体验包', price:6,   credits:60,   gift:0},
-  {id:'basic', tag:'基础包', price:32,  credits:320,  gift:0},
-  {id:'std',   tag:'标准包', price:98,  credits:1100, gift:100, hot:true},
-  {id:'create',tag:'创作包', price:198, credits:2400, gift:400},
-  {id:'max',   tag:'至尊包', price:498, credits:6200, gift:1500}
-];
+/* 套餐直接引用后台配置对象（同一引用）：后台改价 → PACKS 即时生效 */
+var PACKS=ADM_CFG.packs;
+/* ---- 后台配置 → 运行时计费对象：原地同步（引用不变，前台立即生效） ---- */
+function syncCfgToRuntime(){
+  var v=ADM_CFG.video;
+  Object.keys(v.base).forEach(function(k){ if(CREDITS_RULES[k]){CREDITS_RULES[k].base=+v.base[k];} });
+  Object.keys(v.dur).forEach(function(k){ DUR_TIERS[k]=+v.dur[k]; });
+  Object.keys(v.res).forEach(function(k){ RES_TIERS[k]=+v.res[k]; });
+  if(CREDITS_RULES.dh&&CREDITS_RULES.dh.feat){CREDITS_RULES.dh.feat.genSub=+v.feat.genSub;}
+  if(CREDITS_RULES.koubo&&CREDITS_RULES.koubo.feat){CREDITS_RULES.koubo.feat.customBg=+v.feat.customBg;}
+  if(CREDITS_RULES.translate&&CREDITS_RULES.translate.feat){
+    CREDITS_RULES.translate.feat.lip=+v.feat.lip;
+    CREDITS_RULES.translate.feat.burnSub=+v.feat.burnSub;
+    CREDITS_RULES.translate.feat.keepBgm=+v.feat.keepBgm;
+  }
+  /* 图片单价：IMG_PRICE 引用 ADM_CFG.image，逐项转数字兜底 */
+  Object.keys(ADM_CFG.image).forEach(function(k){ ADM_CFG.image[k]=+ADM_CFG.image[k]; });
+  /* 套餐原地写回（PACKS 与 ADM_CFG.packs 同一数组） */
+  if(PACKS&&PACKS.forEach){
+    PACKS.forEach(function(p,i){
+      var s=ADM_CFG.packs[i]; if(!s){return;}
+      p.price=+s.price; p.credits=+s.credits; p.gift=+s.gift;
+    });
+  }
+  applyCfgCopy();
+  refreshFrontPricing();
+}
+/* 静态文案联动（首充加赠 / 邀请返利） */
+function applyCfgCopy(){
+  var g=ADM_CFG.global;
+  var b=document.getElementById('recBannerFirstGift');
+  if(b){b.textContent='加赠 '+g.firstGift+' 积分';}
+  var mx=document.getElementById('invMaxRate');
+  if(mx){mx.textContent=g.inviteMax+'%';}
+  var line=document.getElementById('invRateLine');
+  if(line){line.innerHTML='好友首充任意套餐 → 您再得其实得积分的 <b>'+g.inviteStd+'%</b>（标准）/ <b>'+g.inviteCreate+'%</b>（创作）/ <b>'+g.inviteMax+'%</b>（至尊）';}
+}
+/* 保存配置后刷新前台已渲染的积分显示 */
+function refreshFrontPricing(){
+  if(typeof renderGenCredits==='function'){
+    document.querySelectorAll('#videoView .video-panel').forEach(function(p){ try{renderGenCredits(p);}catch(e){} });
+  }
+  if(window.__IMG_PTS_REFRESH__){
+    Object.keys(window.__IMG_PTS_REFRESH__).forEach(function(k){ try{window.__IMG_PTS_REFRESH__[k]();}catch(e){} });
+  }
+  if(typeof renderRechargePage==='function'){ try{renderRechargePage();}catch(e){} }
+  if(typeof renderRulesPage==='function'&&currentMode==='rules'){ try{renderRulesPage();}catch(e){} }
+}
 /* 折合单价按实得积分（含赠送）计算：0.100 → 0.100 → 0.082 → 0.071 → 0.065 */
 function packUnit(p){return p.price/(p.credits+(p.gift||0));}
 // 全屏充值页 4-5 项权益（按套餐分级；trial/basic 价格低无专属客服）
@@ -4325,7 +4503,7 @@ function openPayConfirm(p){
   var total=p.credits+(p.gift||0); /* 实得积分 = 基础分 + 赠送分（与支付到账口径一致） */
   var giftLine=p.gift>0?' <small style="color:var(--green);font-weight:600">（含赠送 +'+p.gift+'）</small>':'';
   var isFirst=getOrders().filter(function(o){return o.status==='paid';}).length===0;
-  var firstLine=isFirst?'<div style="font-size:11.5px;color:#b45309;background:#fffbeb;border:1px dashed #fcd34d;border-radius:7px;padding:6px 10px;margin:-4px 0 8px">🎁 新用户首充福利：再加赠 <b>100 积分</b>，支付成功后即时到账</div>':'';
+  var firstLine=isFirst?'<div style="font-size:11.5px;color:#b45309;background:#fffbeb;border:1px dashed #fcd34d;border-radius:7px;padding:6px 10px;margin:-4px 0 8px">🎁 新用户首充福利：再加赠 <b>'+(+ADM_CFG.global.firstGift||0)+' 积分</b>，支付成功后即时到账</div>':'';
   body.innerHTML=
     '<div class="pay-row"><span class="l">套餐</span><span class="v">'+p.tag+'</span></div>'+
     '<div class="pay-row"><span class="l">实得积分</span><span class="v">'+total.toLocaleString()+' 积分'+giftLine+'</span></div>'+
@@ -4396,7 +4574,7 @@ function openPayAgreement(p){
       '<div class="agr-meta">生效日期：2026 年 11 月 1 日 · 适用范围：集智创平台 AI 积分充值服务</div>'+
       sec('一、充值与到账',[
         '1. 用户通过充值中心购买积分套餐并完成支付后，购买积分与赠送积分即时到账，到账明细可在「积分明细」中查看。',
-        '2. 新用户首笔成功支付的订单可享首充加赠 100 积分；支付失败或未完成的订单不发放积分、不占用首充资格。'
+        '2. 新用户首笔成功支付的订单可享首充加赠 '+(+ADM_CFG.global.firstGift||0)+' 积分；支付失败或未完成的订单不发放积分、不占用首充资格。'
       ])+
       sec('二、积分使用与有效期',[
         '1. 积分用于平台全部 AI 创作功能的消耗计费，不同功能按计费规则扣除相应积分。',
@@ -4570,7 +4748,7 @@ function openCashier(p,pay){
   if(titleEl)titleEl.textContent='收银台 · '+brand.name;
   _cashOid=makeOrderId();
   var total=p.credits+(p.gift||0);
-  var firstHint=getOrders().filter(function(o){return o.status==='paid';}).length===0?' · 首充加赠 <b>+100</b>':'';
+  var firstHint=getOrders().filter(function(o){return o.status==='paid';}).length===0?' · 首充加赠 <b>+'+(+ADM_CFG.global.firstGift||0)+'</b>':'';
   body.innerHTML=
     '<div class="pay-brandbar" style="background:'+brand.color+'"></div>'+
     '<div class="pay-cash">'+
@@ -4655,9 +4833,9 @@ function paySuccess(p,pay){
   clearCashTimers();
   var id=_cashOid||makeOrderId();
   var payName=pay==='wx'?'微信':'支付宝';
-  /* 新用户首充加赠 100 积分（与充值页横幅一致）；仅统计已支付订单，失败单不占用首充资格 */
+  /* 新用户首充加赠（后台可配，默认 100，与充值页横幅一致）；仅统计已支付订单，失败单不占用首充资格 */
   var isFirst=getOrders().filter(function(o){return o.status==='paid';}).length===0;
-  var bonus=isFirst?100:0;
+  var bonus=isFirst?(+ADM_CFG.global.firstGift||0):0;
   var base=p.credits+(p.gift||0); /* 套餐基础分 + 赠送分 */
   var total=base+bonus;
   var detail=fmtMoney(p.price)+' · '+payName+(p.gift?' · 含赠 +'+p.gift:'');
@@ -4785,6 +4963,7 @@ function renderCreditRule(body){
   body=body||document.getElementById('creditsBody');
   if(!body)return;
   var ruleKeys=Object.keys(CREDITS_RULES);
+  var P=ADM_CFG.image;   /* 图片单价走后台配置，规则页与计费保持一致 */
   var LABELS={promo:'产品宣传视频',dh:'数字人口播',koubo:'真人口播视频',translate:'视频翻译',frame:'首尾帧生视频'};
   var baseRows=ruleKeys.filter(function(k){return LABELS[k];}).map(function(k){return '<tr><td>'+LABELS[k]+'</td><td><b>'+CREDITS_RULES[k].base+'</b> 积分</td></tr>';}).join('');
   // 通用加价项（所有视频场景一致）
@@ -4808,35 +4987,39 @@ function renderCreditRule(body){
     '<table><thead><tr><th>分辨率</th><th>加分</th></tr></thead><tbody>'+resRows+'</tbody></table>'+
     '<h4 style="margin-top:12px">➕ 功能项加分</h4>'+
     '<table><tbody>'+
-      '<tr><td>数字人口播 · 生成字幕</td><td>+5</td></tr>'+
-      '<tr><td>真人口播视频 · 自定义背景</td><td>+5</td></tr>'+
-      '<tr><td>视频翻译 · 口型翻译</td><td>+5</td></tr>'+
-      '<tr><td>视频翻译 · 添加字幕</td><td>+5</td></tr>'+
-      '<tr><td>视频翻译 · 保留原始背景音</td><td>+0</td></tr>'+
+      [['数字人口播 · 生成字幕',CREDITS_RULES.dh.feat.genSub],
+       ['真人口播视频 · 自定义背景',CREDITS_RULES.koubo.feat.customBg],
+       ['视频翻译 · 口型翻译',CREDITS_RULES.translate.feat.lip],
+       ['视频翻译 · 添加字幕',CREDITS_RULES.translate.feat.burnSub],
+       ['视频翻译 · 保留原始背景音',CREDITS_RULES.translate.feat.keepBgm]].map(function(r){
+        return '<tr><td>'+r[0]+'</td><td>+'+r[1]+'</td></tr>';
+      }).join('')+
     '</tbody></table>'+
     '<h4 style="margin-top:12px">🌐 多语言计费</h4>'+
     '<div class="formula">多语言场景（视频翻译）每种语言生成 1 条<b>同规格视频</b>，按语言数量 <code>倍数计费</code><br>例：单条 25 积分 × 3 种语言 = 75 积分<br>视频翻译的画面比例与输出分辨率跟随原视频，不支持修改，不额外计费</div>'+
     '<h4 style="margin-top:12px">🔁 返还与领取</h4>'+
     '<table><tbody>'+
       '<tr><td>生成失败</td><td style="color:#2563eb">积分自动原路返还</td></tr>'+
-      '<tr><td>每日签到</td><td style="color:#10b981">可领取 +100 积分</td></tr>'+
+      '<tr><td>每日签到</td><td style="color:#10b981">可领取 +'+(+ADM_CFG.global.dailyClaim||0)+' 积分</td></tr>'+
     '</tbody></table>'+
     '<h4 style="margin-top:14px">🖼 图片生成单价（按张计费）</h4>'+
     '<div class="formula">图片生成积分 = <code>单张单价</code> × <code>生成张数</code>（一键生图按生成类型加价，AI卖点图 / 图片翻译按语种数加价；商品换色 / 试穿试用 / AI商品标尺图固定单次 1 张；电商套图按套图模块数出图）</div>'+
     '<table><thead><tr><th>工具</th><th>单张单价</th></tr></thead><tbody>'+
-      '<tr><td>白底图</td><td><b>6</b> 积分</td></tr>'+
-      '<tr><td>去水印</td><td><b>5</b> 积分</td></tr>'+
-      '<tr><td>局部消除</td><td><b>8</b> 积分</td></tr>'+
-      '<tr><td>AI换背景</td><td><b>8</b> 积分</td></tr>'+
-      '<tr><td>一键生图</td><td><b>6</b> 积分 + 每多 1 个类型 <b>+2</b></td></tr>'+
-      '<tr><td>AI卖点图</td><td><b>10</b> 积分 × 文案语种数</td></tr>'+
-      '<tr><td>试穿试用</td><td><b>12</b> 积分 / 次（单次仅 1 张）</td></tr>'+
-      '<tr><td>一键试用</td><td><b>10</b> 积分</td></tr>'+
-      '<tr><td>商品换色</td><td><b>8</b> 积分 / 次（单次仅 1 张）</td></tr>'+
-      '<tr><td>AI细节图</td><td><b>8</b> 积分</td></tr>'+
-      '<tr><td>AI商品标尺图</td><td><b>6</b> 积分 / 次（单次仅 1 张）</td></tr>'+
-      '<tr><td>图片翻译</td><td><b>5</b> 积分 × 翻译语种数（每个语种 1 张）</td></tr>'+
-      '<tr><td>电商套图</td><td><b>5</b> 积分/张 × 套图模块数 × 语种数（详情页套图追加 <b>3</b> 张）</td></tr>'+
+      [['白底图','<b>'+P.whitebg+'</b> 积分'],
+       ['去水印','<b>'+P.watermark+'</b> 积分'],
+       ['局部消除','<b>'+P.erase+'</b> 积分'],
+       ['AI换背景','<b>'+P.bg+'</b> 积分'],
+       ['一键生图','<b>'+P.oneclick+'</b> 积分 + 每多 1 个类型 <b>+'+(+ADM_CFG.oneclickAdd||0)+'</b>'],
+       ['AI卖点图','<b>'+P.sellpoint+'</b> 积分 × 文案语种数'],
+       ['试穿试用','<b>'+P.tryon+'</b> 积分 / 次（单次仅 1 张）'],
+       ['一键试用','<b>'+P.scene+'</b> 积分'],
+       ['商品换色','<b>'+P.recolor+'</b> 积分 / 次（单次仅 1 张）'],
+       ['AI细节图','<b>'+P.detail+'</b> 积分'],
+       ['AI商品标尺图','<b>'+P.ruler+'</b> 积分 / 次（单次仅 1 张）'],
+       ['图片翻译','<b>'+P.itrans+'</b> 积分 × 翻译语种数（每个语种 1 张）'],
+       ['电商套图','<b>'+P.suite+'</b> 积分/张 × 套图模块数 × 语种数（详情页套图追加 <b>3</b> 张）']].map(function(r){
+        return '<tr><td>'+r[0]+'</td><td>'+r[1]+'</td></tr>';
+      }).join('')+
     '</tbody></table>'+
     '<table style="margin-top:8px"><thead><tr><th>生成张数</th><th>可选档位</th></tr></thead><tbody>'+
       '<tr><td>按张批量输出</td><td>1 张 / 2 张 / 4 张（商品换色 / 试穿试用 / AI商品标尺图固定 1 张；AI卖点图不选张数，每个语种 1 张；图片翻译按语种数出图）</td></tr>'+
@@ -5869,14 +6052,14 @@ document.querySelectorAll('#imgRail .rail-item').forEach(function(b){
   function updateCount(){ if(countEl){countEl.textContent=uploaded?1:0;} }
 
   /* ---- 生成张数与积分（单张 8 积分） ---- */
-  var BG_UNIT=8;
+  function bgUnit(){return +ADM_CFG.image.bg||0;}
   function getCnt(){
     if(!cntGroup){return 1;}
     var on=cntGroup.querySelector('.opt-chip.on');
     var n=on?parseInt(on.textContent,10):1;
     return (isNaN(n)||n<1)?1:n;
   }
-  function calcPts(){return BG_UNIT*getCnt();}
+  function calcPts(){return bgUnit()*getCnt();}
   function renderPts(){
     var amt=calcPts();
     if(ptsNum){ptsNum.textContent=amt;}
@@ -6121,8 +6304,9 @@ function closeUploadMenu(){if(upMenuEl)upMenuEl.classList.remove('open');upMenuC
 (function(){
   var TOOLS=['whitebg','watermark','erase','sellpoint','detail','tryon','scene','recolor','ruler','oneclick','suite','itrans'];
   /* 每张基础积分（复用生视频同一套余额 / 明细 / 余额不足引导体系） */
-  var IMG_PRICE={whitebg:6,watermark:5,erase:8,oneclick:6,sellpoint:10,tryon:12,scene:10,recolor:8,detail:8,ruler:6,suite:5,itrans:5};
-  var ONECLICK_TYPE_ADD=2;   /* 一键生图：每增加 1 个生成类型，每张 +2 积分 */
+  /* 单价引用后台配置对象（同一引用）：后台改价 → 计费即时生效 */
+  var IMG_PRICE=ADM_CFG.image;
+  function oneclickAdd(){return +ADM_CFG.oneclickAdd||0;}   /* 一键生图：每增加 1 个生成类型，每张加价（后台可配） */
   var IMG_NAMES={whitebg:'白底图',watermark:'去水印',erase:'局部消除',oneclick:'一键生图',sellpoint:'AI卖点图',tryon:'试穿试用',scene:'一键试用',recolor:'商品换色',detail:'AI细节图',ruler:'AI商品标尺图',suite:'电商套图',itrans:'图片翻译'};
   var THUMBS={
     whitebg:'images/upd-cushion.png',
@@ -6372,8 +6556,8 @@ function closeUploadMenu(){if(upMenuEl)upMenuEl.classList.remove('open');upMenuC
       });
     }
     function unitPts(){
-      if(key==='oneclick'){return IMG_PRICE.oneclick+(getTypes()-1)*ONECLICK_TYPE_ADD;}
-      return IMG_PRICE[key]||6;
+      if(key==='oneclick'){return IMG_PRICE.oneclick+(getTypes()-1)*oneclickAdd();}
+      return IMG_PRICE[key]!=null?IMG_PRICE[key]:6;
     }
     /* 电商套图：出图张数 = 套图模块数 +（详情页套图开启 ? 3 : 0），单张 5 积分 × 语种数 */
     function getMods(){
@@ -6403,6 +6587,10 @@ function closeUploadMenu(){if(upMenuEl)upMenuEl.classList.remove('open');upMenuC
       }
       if(langHint){langHint.innerHTML='已选 <b>'+getLangs()+'</b> 个语种 · 共出图 <b>'+getLangs()+'</b> 张';}
     }
+
+    /* 注册价格刷新器：后台保存配置后由 refreshFrontPricing() 统一调用 */
+    window.__IMG_PTS_REFRESH__=window.__IMG_PTS_REFRESH__||{};
+    window.__IMG_PTS_REFRESH__[key]=renderPts;
 
     function setCount(){
       var n=ready()?1:0;
@@ -7169,6 +7357,219 @@ bindInviteCopy(document.getElementById('invCopyUrl'),function(){var el=document.
   }
   tick();setInterval(tick,1000);
 })();
+
+/* ================= 积分管理后台 · 视图与控制 ================= */
+var ADM_TAB='video';
+var ADM_TAB_META={
+  video:['视频定价','各视频场景基础分、时长 / 分辨率加价与功能项加分'],
+  image:['图片定价','各图片工具单张单价与一键生图类型加价'],
+  packs:['充值套餐','套餐售价、到账积分与赠送积分'],
+  global:['全局参数','首充加赠、每日签到与邀请返利比例'],
+  records:['发放记录','积分发放流水：充值到账 / 加赠 / 返利 / 退款'],
+  stats:['消耗统计','按工具聚合的积分消耗']
+};
+function admGetVal(path){
+  var parts=String(path).split('.'),o=ADM_CFG;
+  for(var i=0;i<parts.length-1;i++){o=o[parts[i]];if(!o){return 0;}}
+  return o[parts[parts.length-1]];
+}
+function admSetVal(path,val){
+  var parts=String(path).split('.'),o=ADM_CFG;
+  for(var i=0;i<parts.length-1;i++){o=o[parts[i]];if(!o){return;}}
+  o[parts[parts.length-1]]=val===''?0:(+val||0);
+}
+function admInput(path,label,hint){
+  var v=admGetVal(path);
+  return '<div class="adm-fld"><label>'+label+(hint?' <small>'+hint+'</small>':'')+'</label>'+
+    '<input type="number" min="0" step="1" inputmode="numeric" data-path="'+path+'" value="'+v+'"></div>';
+}
+function admCard(title,sub,body){
+  return '<div class="adm-card"><div class="adm-card-h">'+title+(sub?'<small>'+sub+'</small>':'')+'</div><div class="adm-card-b">'+body+'</div></div>';
+}
+function admGrid(inner){return '<div class="adm-grid">'+inner+'</div>';}
+function admCollect(){
+  document.querySelectorAll('#admMain input[data-path]').forEach(function(inp){
+    admSetVal(inp.getAttribute('data-path'),inp.value);
+  });
+}
+function admSave(){
+  admCollect();
+  try{localStorage.setItem(ADM_CFG_KEY,JSON.stringify(ADM_CFG));}catch(e){}
+  syncCfgToRuntime();
+  showToast('配置已保存，前台计费已按新价格生效');
+  renderAdmin();
+}
+function admReset(){
+  localStorage.removeItem(ADM_CFG_KEY);
+  var d=cloneAdm(ADM_DEFAULTS);
+  ['base','dur','res','feat'].forEach(function(g){
+    Object.keys(ADM_CFG.video[g]).forEach(function(k){ADM_CFG.video[g][k]=d.video[g][k];});
+  });
+  Object.keys(ADM_CFG.image).forEach(function(k){ADM_CFG.image[k]=d.image[k];});
+  ADM_CFG.oneclickAdd=d.oneclickAdd;
+  ADM_CFG.packs.forEach(function(p,i){
+    p.price=d.packs[i].price;p.credits=d.packs[i].credits;p.gift=d.packs[i].gift;
+  });
+  Object.keys(ADM_CFG.global).forEach(function(k){ADM_CFG.global[k]=d.global[k];});
+  syncCfgToRuntime();
+  showToast('已恢复默认配置');
+  renderAdmin();
+}
+function fmtAdmTime(t){
+  if(!t){return '—';}
+  var d=new Date(t);
+  if(isNaN(d.getTime())){return String(t);}
+  var p=function(n){return ('0'+n).slice(-2);};
+  return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes());
+}
+var ADM_LOG_TAG={plus:['plus','充值到账'],gift:['gift','赠送 / 签到'],refund:['refund','失败返还'],minus:['minus','创作消耗']};
+function admVideoTab(){
+  var h='';
+  h+=admCard('场景基础分','单条视频的基础积分',admGrid(
+    admInput('video.base.promo','产品宣传视频')+
+    admInput('video.base.dh','数字人口播')+
+    admInput('video.base.koubo','真人口播视频')+
+    admInput('video.base.translate','视频翻译')+
+    admInput('video.base.frame','首尾帧生视频')
+  ));
+  h+=admCard('时长加价','在基础分上叠加',admGrid(
+    admInput('video.dur.5','5 秒')+admInput('video.dur.10','10 秒')+
+    admInput('video.dur.15','15 秒')+admInput('video.dur.30','30 秒')
+  ));
+  h+=admCard('分辨率加价','在基础分上叠加',admGrid(
+    admInput('video.res.720p','720P')+admInput('video.res.1080p','1080P')
+  ));
+  h+=admCard('功能项加分','勾选功能项后叠加',admGrid(
+    admInput('video.feat.genSub','数字人口播 · 生成字幕')+
+    admInput('video.feat.customBg','真人口播 · 自定义背景')+
+    admInput('video.feat.lip','视频翻译 · 口型翻译')+
+    admInput('video.feat.burnSub','视频翻译 · 添加字幕')+
+    admInput('video.feat.keepBgm','视频翻译 · 保留原始背景音')
+  ));
+  return h;
+}
+function admImageTab(){
+  var names=[['bg','AI换背景'],['whitebg','白底图'],['watermark','去水印'],['erase','局部消除'],
+    ['oneclick','一键生图'],['sellpoint','AI卖点图'],['tryon','试穿试用'],['scene','一键试用'],
+    ['recolor','商品换色'],['detail','AI细节图'],['ruler','AI商品标尺图'],['itrans','图片翻译'],['suite','电商套图']];
+  var h='';
+  h+=admCard('单张单价','每个工具每张图的积分单价',admGrid(names.map(function(n){
+    return admInput('image.'+n[0],n[1]);
+  }).join('')));
+  h+=admCard('一键生图类型加价','每多选 1 个生成类型，每张额外加的积分',
+    admGrid(admInput('oneclickAdd','每个额外类型')));
+  return h;
+}
+function admPacksTab(){
+  var rows=ADM_CFG.packs.map(function(p,i){
+    var real=(+p.credits||0)+(+p.gift||0);
+    var unit=real>0?((+p.price||0)/real).toFixed(3):'—';
+    return '<tr>'+
+      '<td><b>'+p.tag+'</b>'+(p.hot?' <span class="adm-tag gift">推荐</span>':'')+'</td>'+
+      '<td><input type="number" min="0" step="1" data-path="packs.'+i+'.price" value="'+p.price+'"></td>'+
+      '<td><input type="number" min="0" step="1" data-path="packs.'+i+'.credits" value="'+p.credits+'"></td>'+
+      '<td><input type="number" min="0" step="1" data-path="packs.'+i+'.gift" value="'+p.gift+'"></td>'+
+      '<td class="num">'+real.toLocaleString()+' 积分</td>'+
+      '<td>¥'+unit+' / 积分</td>'+
+    '</tr>';
+  }).join('');
+  return admCard('套餐配置','售价 / 到账积分 / 赠送积分（实得与折合单价实时计算）',
+    '<table class="adm-table"><thead><tr><th>套餐</th><th>售价 ¥</th><th>到账积分</th><th>赠送积分</th><th>实得积分</th><th>折合单价</th></tr></thead><tbody>'+rows+'</tbody></table>');
+}
+function admGlobalTab(){
+  return admCard('全局奖励参数','改动后影响充值页文案、支付发放与签到',
+    admGrid(
+      admInput('global.firstGift','首充加赠积分','新用户首笔成功支付')+
+      admInput('global.dailyClaim','每日签到积分','每人每天可领')+
+      admInput('global.inviteStd','邀请返利 · 标准包','单位 %')+
+      admInput('global.inviteCreate','邀请返利 · 创作包','单位 %')+
+      admInput('global.inviteMax','邀请返利 · 至尊包','单位 %')
+    ));
+}
+function admRecordsTab(){
+  var log=(typeof creditLog!=='undefined'?creditLog:[]).filter(function(e){return e.type!=='minus';});
+  var total=log.reduce(function(s,e){return s+(+e.v||0);},0);
+  var stat='<div class="adm-stat-row">'+
+    '<div class="adm-stat"><div class="k">累计发放积分</div><div class="v purple">'+total.toLocaleString()+'</div></div>'+
+    '<div class="adm-stat"><div class="k">发放笔数</div><div class="v">'+log.length+'</div></div>'+
+    '<div class="adm-stat"><div class="k">当前余额</div><div class="v green">'+(typeof getBalance==='function'?getBalance():0).toLocaleString()+'</div></div>'+
+  '</div>';
+  var rows=log.map(function(e){
+    var tg=ADM_LOG_TAG[e.type]||['','其他'];
+    return '<tr><td>'+fmtAdmTime(e.t)+'</td>'+
+      '<td><span class="adm-tag '+tg[0]+'">'+tg[1]+'</span></td>'+
+      '<td class="num" style="color:'+((+e.v||0)>=0?'#059669':'#dc2626')+'">'+((+e.v||0)>=0?'+':'')+(+e.v||0)+'</td>'+
+      '<td>'+e.name+'</td><td style="color:var(--gray-500)">'+(e.detail||'—')+'</td></tr>';
+  }).join('');
+  return stat+admCard('发放流水','最近 200 条',
+    rows?'<table class="adm-table"><thead><tr><th>时间</th><th>类型</th><th>积分</th><th>说明</th><th>详情</th></tr></thead><tbody>'+rows+'</tbody></table>'
+        :'<div class="adm-empty">暂无发放记录</div>');
+}
+function admStatsTab(){
+  var minus=(typeof creditLog!=='undefined'?creditLog:[]).filter(function(e){return e.type==='minus';});
+  var map={},total=0;
+  minus.forEach(function(e){
+    var k=e.name||'其他';
+    if(!map[k]){map[k]={n:0,pts:0};}
+    map[k].n++;map[k].pts+=Math.abs(+e.v||0);total+=Math.abs(+e.v||0);
+  });
+  var list=Object.keys(map).map(function(k){return {name:k,n:map[k].n,pts:map[k].pts};})
+    .sort(function(a,b){return b.pts-a.pts;});
+  var avg=minus.length?(total/minus.length):0;
+  var stat='<div class="adm-stat-row">'+
+    '<div class="adm-stat"><div class="k">累计消耗积分</div><div class="v orange">'+total.toLocaleString()+'</div></div>'+
+    '<div class="adm-stat"><div class="k">消耗笔数</div><div class="v">'+minus.length+'</div></div>'+
+    '<div class="adm-stat"><div class="k">平均每笔</div><div class="v">'+Math.round(avg)+'</div></div>'+
+  '</div>';
+  var rows=list.map(function(r){
+    var pct=total?((r.pts/total)*100):0;
+    return '<tr><td>'+r.name+'</td><td class="num">'+r.n+'</td><td class="num">'+r.pts.toLocaleString()+'</td>'+
+      '<td>'+pct.toFixed(1)+'%</td></tr>';
+  }).join('');
+  return stat+admCard('按工具聚合','累计消耗与占比',
+    rows?'<table class="adm-table"><thead><tr><th>工具 / 场景</th><th>笔数</th><th>消耗积分</th><th>占比</th></tr></thead><tbody>'+rows+'</tbody></table>'
+        :'<div class="adm-empty">暂无消耗记录，去前台生成几次内容后再来看</div>');
+}
+function renderAdmin(){
+  var main=document.getElementById('admMain');
+  if(!main){return;}
+  var t=ADM_TAB,meta=ADM_TAB_META[t]||['后台',''];
+  var editable=(t==='video'||t==='image'||t==='packs'||t==='global');
+  var head='<div class="adm-head"><div><h2>'+meta[0]+'</h2><p>'+meta[1]+'</p></div>'+
+    (editable?'<div class="adm-actions"><button class="adm-btn" data-adm-act="reset">恢复默认</button>'+
+      '<button class="adm-btn primary" data-adm-act="save">保存配置</button></div>':'')+
+    '</div>';
+  var hint=editable?'<div class="adm-hint">改完点击「保存配置」：写入本地配置并立即同步到前台计费（视频面板、图片工具、充值套餐、规则页）。刷新页面后配置依然保留。</div>':'';
+  var body='';
+  if(t==='video'){body=admVideoTab();}
+  else if(t==='image'){body=admImageTab();}
+  else if(t==='packs'){body=admPacksTab();}
+  else if(t==='global'){body=admGlobalTab();}
+  else if(t==='records'){body=admRecordsTab();}
+  else{body=admStatsTab();}
+  main.innerHTML=head+hint+body;
+  document.querySelectorAll('#admNav button').forEach(function(b){
+    b.classList.toggle('on',b.getAttribute('data-adm')===t);
+  });
+}
+document.getElementById('admNav').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-adm]');
+  if(!b){return;}
+  ADM_TAB=b.getAttribute('data-adm');
+  renderAdmin();
+});
+document.getElementById('admMain').addEventListener('click',function(e){
+  var b=e.target.closest('[data-adm-act]');
+  if(!b){return;}
+  var act=b.getAttribute('data-adm-act');
+  if(act==='save'){admSave();}
+  else if(act==='reset'){admReset();}
+});
+document.getElementById('adminEntry').addEventListener('click',function(){setMode('admin');});
+document.getElementById('admBack').addEventListener('click',function(){setMode(LAST_MODE_BEFORE_ADMIN||'image');});
+
+/* 首屏：把已保存的配置同步到计费对象与文案 */
+syncCfgToRuntime();
 </script>
 </body>
 </html>
