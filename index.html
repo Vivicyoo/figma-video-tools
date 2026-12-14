@@ -262,15 +262,14 @@
   .rc-swatch-x{flex:none;width:22px;height:22px;border:0;background:none;color:var(--gray-400);cursor:pointer;border-radius:6px;font-size:14px;line-height:22px;}
   .rc-swatch-x:hover{background:#f3f4f6;color:var(--gray-700);}
   .rc-swatch-empty{font-size:12px;color:var(--gray-400);padding:4px 2px;}
-  /* 自定义颜色：上=色板取色，中=RGB 输入框，下=当前 RGB 数值 */
-  .rc-custom{display:flex;flex-direction:column;align-items:stretch;gap:8px;margin-top:10px;padding:9px;border:1px dashed var(--gray-300);border-radius:10px;}
-  .rc-custom.on{border-style:solid;border-color:var(--purple);}
-  .rc-custom-top{display:flex;align-items:center;gap:8px;}
-  .rc-custom-dot{width:16px;height:16px;border-radius:50%;border:1px solid rgba(17,24,39,.18);flex:none;}
-  .rc-custom-t{font-size:12.5px;color:var(--gray-600);white-space:nowrap;}
-  .rc-custom-in.hex{text-transform:uppercase;letter-spacing:.3px;}
-  .rc-custom input[type=color]{width:30px;height:30px;padding:0;border:1px solid var(--gray-200);border-radius:7px;background:#fff;cursor:pointer;flex:none;}
-  .rc-custom-in{width:100%;min-width:0;min-height:30px;padding:5px 9px;border:1px solid var(--gray-200);border-radius:8px;font-size:12px;font-family:var(--font);color:var(--ink);}
+  /* 自定义颜色：一行 = 「自定义」选项 + 色板取色 + 色号输入 */
+  .rc-custom{display:flex;align-items:center;gap:8px;margin-top:10px;}
+  .rc-custom-chip{height:31px;padding:0 13px;border-radius:8px;background:#f5f6fa;border:1px solid transparent;font-size:12.5px;font-weight:600;color:var(--gray-600);font-family:var(--font);cursor:pointer;white-space:nowrap;flex:none;transition:.16s;}
+  .rc-custom-chip:hover{background:#eceef4;}
+  .rc-custom-chip.on{background:var(--acc-50);color:var(--acc);border-color:var(--acc);}
+  .rc-custom input[type=color]{width:40px;height:31px;padding:2px;border:1px solid var(--gray-200);border-radius:8px;background:#fff;cursor:pointer;flex:none;}
+  .rc-custom.on input[type=color]{border-color:var(--acc);box-shadow:0 0 0 2px rgba(124,77,255,.14);}
+  .rc-custom-in{flex:1;min-width:0;min-height:31px;padding:5px 9px;border:1px solid var(--gray-200);border-radius:8px;font-size:12.5px;font-family:var(--font);color:var(--ink);text-transform:uppercase;letter-spacing:.3px;font-variant-numeric:tabular-nums;}
   .rc-custom-in.bad{border-color:#dc2626;}
   .vp-ta:focus{outline:none;border-color:var(--purple);}
 
@@ -2318,13 +2317,9 @@
               <button class="opt-chip" type="button" data-p="莫兰迪灰"><span class="cdot" style="background:#a8a39d"></span>莫兰迪灰</button>
             </div>
               <div class="rc-custom" id="recolorCustomWrap">
-                <div class="rc-custom-top">
-                  <input type="color" id="recolorCustomPick" value="#000000" aria-label="色板取色" title="色板取色">
-                  <span class="rc-custom-dot" id="recolorCustomDot"></span>
-                  <span class="rc-custom-t">自定义颜色</span>
-                </div>
-                <input type="text" id="recolorCustomRgb" class="rc-custom-in" placeholder="输入 RGB，如 30,80,160" maxlength="24" aria-label="自定义 RGB 颜色">
-                <input type="text" id="recolorCustomHex" class="rc-custom-in" placeholder="输入色号，如 #1E50A0" maxlength="7" autocapitalize="characters" spellcheck="false" aria-label="自定义色号">
+                <button class="rc-custom-chip" type="button" id="recolorCustomChip" aria-label="自定义颜色">自定义</button>
+                <input type="color" id="recolorCustomPick" value="#ffffff" aria-label="色板取色" title="色板取色">
+                <input type="text" id="recolorCustomHex" class="rc-custom-in" placeholder="输入色号，如 FFFFFF" maxlength="7" autocapitalize="characters" spellcheck="false" aria-label="自定义色号">
               </div>
             </div>
             <div class="rc-pane" id="recolorPane-desc" hidden>
@@ -6975,8 +6970,8 @@ function closeUploadMenu(){if(upMenuEl)upMenuEl.classList.remove('open');upMenuC
     /* 商品换色 · 目标花色：三种方式切换、色卡自定义颜色、描述生成参考花色（先生成、再选中、后处理） */
     var rcModes=document.getElementById('recolorModes'),rcHint=document.getElementById('recolorModeHint');
     var rcPanes={ref:document.getElementById('recolorPane-ref'),swatch:document.getElementById('recolorPane-swatch'),desc:document.getElementById('recolorPane-desc')};
-    var rcPick=document.getElementById('recolorCustomPick'),rcRgb=document.getElementById('recolorCustomRgb'),rcHex=document.getElementById('recolorCustomHex');
-    var rcCustomDot=document.getElementById('recolorCustomDot');
+    var rcPick=document.getElementById('recolorCustomPick'),rcHex=document.getElementById('recolorCustomHex');
+    var rcChip=document.getElementById('recolorCustomChip'),rcWrap=document.getElementById('recolorCustomWrap');
     var rcCustom='';                                            /* 自定义颜色 #RRGGBB；与预设色卡互斥 */
     function rcMode(){
       var b=rcModes?rcModes.querySelector('.opt-chip.on'):null;
@@ -7001,12 +6996,11 @@ function closeUploadMenu(){if(upMenuEl)upMenuEl.classList.remove('open');upMenuC
       return '';
     }
     function renderRcCustom(){
-      if(!rcCustomDot){return;}
       var on=!!rcCustom;
-      rcCustomDot.style.background=on?rcCustom:'transparent';
-      var wrap=rcCustomDot.closest?rcCustomDot.closest('.rc-custom'):rcCustomDot.parentNode;
-      if(wrap){wrap.classList.toggle('on',on);}
-      if(rcHex&&rcHex.value.toUpperCase()!==rcCustom){rcHex.value=rcCustom;rcHex.classList.remove('bad');}
+      if(rcWrap){rcWrap.classList.toggle('on',on);}
+      if(rcChip){rcChip.classList.toggle('on',on);}
+      var shown=on?rcCustom.slice(1):'';
+      if(rcHex&&rcHex.value.toUpperCase()!==shown){rcHex.value=shown;rcHex.classList.remove('bad');}
     }
     function setRcCustom(v){
       rcCustom=v;
@@ -7017,27 +7011,19 @@ function closeUploadMenu(){if(upMenuEl)upMenuEl.classList.remove('open');upMenuC
     }
     function clearRcCustom(){
       rcCustom='';
-      if(rcPick){rcPick.value='#000000';}
-      if(rcRgb){rcRgb.value='';rcRgb.classList.remove('bad');}
+      if(rcPick){rcPick.value='#ffffff';}
       if(rcHex){rcHex.value='';rcHex.classList.remove('bad');}
       renderRcCustom();
     }
     if(rcPick){rcPick.addEventListener('input',function(){setRcCustom(rcPick.value.toUpperCase());});}
-    if(rcRgb){
-      rcRgb.addEventListener('input',function(){
-        var v=parseRcColor(rcRgb.value);
-        rcRgb.classList.toggle('bad',!!rcRgb.value.trim()&&!v);
-        if(v){setRcCustom(v);}
-      });
-    }
+    /* 点「自定义」= 选中色板当前的颜色 */
+    if(rcChip){rcChip.addEventListener('click',function(){setRcCustom((rcPick&&rcPick.value||'#ffffff').toUpperCase());});}
     if(rcHex){
-      rcHex.classList.add('hex');
       rcHex.addEventListener('input',function(){
-        var raw=rcHex.value.trim();
-        if(/^[0-9a-f]{6}$/i.test(raw)){raw='#'+raw;}
-        var v=parseRcColor(raw);
-        rcHex.classList.toggle('bad',!!(raw&&!v));
-        if(v){setRcCustom(v);}
+        var raw=rcHex.value.trim().replace(/^#/,'');
+        var ok=/^[0-9a-f]{6}$/i.test(raw);
+        rcHex.classList.toggle('bad',!!(raw&&!ok));
+        if(ok){setRcCustom('#'+raw.toUpperCase());}
       });
     }
     /* 描述生成：先生成参考花色（新的在前），必须选中一种才能开始处理 */
