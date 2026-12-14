@@ -367,9 +367,18 @@
   .cp-lot .num small{font-size:12px;font-weight:600;margin-left:3px;color:var(--gray-400);}
   .cp-lot .lbl{margin-top:5px;font-size:11.5px;font-weight:600;color:var(--gray-600);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   .cp-lot .exp{margin-top:2px;font-size:11px;color:var(--gray-400);white-space:nowrap;}
+  .cp-lot .bar{display:flex;align-items:center;gap:6px;margin-top:7px;}
+  .cp-lot .track{flex:1;min-width:0;height:4px;border-radius:999px;background:rgba(255,255,255,.8);overflow:hidden;}
+  .cp-lot .fill{height:100%;border-radius:999px;background:var(--purple);transition:width .3s;}
+  .cp-lot .used{font-size:10.5px;color:var(--gray-500);white-space:nowrap;font-variant-numeric:tabular-nums;}
   .cp-lot.warn{background:linear-gradient(150deg,#fffbeb,#fef3d7);border-color:#fde68a;}
   .cp-lot.warn .num{color:#b45309;}
   .cp-lot.warn .exp{color:#b45309;font-weight:600;}
+  .cp-lot.warn .fill{background:#d97706;}
+  .cp-lot.expired{background:#f7f7f9;border-color:var(--gray-200);}
+  .cp-lot.expired .num{color:var(--gray-400);text-decoration:line-through;}
+  .cp-exp-row{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:2px 10px;font-size:11.5px;color:var(--gray-400);}
+  .cp-exp-row b{color:var(--gray-500);font-weight:600;}
   .cp-lots-more{grid-column:1/-1;border:0;background:none;text-align:right;font-size:11.5px;font-weight:600;color:var(--purple);cursor:pointer;font-family:inherit;padding:0;}
   .cs-split{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;}
   .cs-split span{font-size:11px;padding:1px 8px;border-radius:999px;background:var(--gray-100);color:var(--gray-500);}
@@ -4096,7 +4105,7 @@ function sweepLots(){
   var now=Date.now(),hit=false;
   creditLots.forEach(function(l){
     if(+l.remain>0&&l.exp&&+l.exp<=now){
-      var pts=+l.remain;l.remain=0;hit=true;
+      var pts=+l.remain;l.remain=0;l.expired=(+l.expired||0)+pts;hit=true;   /* 记下过期数量，供「已过期」展示 */
       logCredit('expire',-pts,'积分过期',(LOT_SRC[l.src]||'赠送积分')+'到期，自动失效 '+pts+' 积分');
     }
   });
@@ -5089,40 +5098,65 @@ var CS_ICONS={
 };
 /* 积分构成：按「类型 + 到期时间」合并成一笔，先到期的排前面 */
 function lotGroups(){
-  var g={},out=[];
+  var g={},out=[],now=Date.now();
   creditLots.forEach(function(l){
-    if(!(+l.remain>0)){return;}
+    if(!(+l.remain>0)||(l.exp&&+l.exp<=now)){return;}
     var k=(l.src||'legacy')+'|'+(l.exp||'');
-    if(!g[k]){g[k]={src:l.src||'legacy',name:LOT_SRC[l.src]||'积分',remain:0,exp:l.exp?(+l.exp):null};out.push(g[k]);}
-    g[k].remain+=+l.remain;
+    if(!g[k]){g[k]={src:l.src||'legacy',name:LOT_SRC[l.src]||'积分',remain:0,pts:0,exp:l.exp?(+l.exp):null};out.push(g[k]);}
+    g[k].remain+=+l.remain;g[k].pts+=+l.pts||+l.remain;
   });
   out.sort(function(a,b){return (a.exp||Infinity)-(b.exp||Infinity);});
   return out;
 }
+/* 已过期的积分：按「类型 + 到期时间」合并，最近过期的在前 */
+function expiredGroups(){
+  var g={},out=[];
+  creditLots.forEach(function(l){
+    var n=+l.expired||0;
+    if(!(n>0)||!l.exp){return;}
+    var k=(l.src||'legacy')+'|'+l.exp;
+    if(!g[k]){g[k]={src:l.src||'legacy',name:LOT_SRC[l.src]||'积分',expired:0,exp:+l.exp};out.push(g[k]);}
+    g[k].expired+=n;
+  });
+  out.sort(function(a,b){return b.exp-a.exp;});
+  return out;
+}
 function lotExpText(exp){return exp?fmtExp(exp)+' 到期':'长期有效';}
 function isLotSoon(exp,now){return !!exp&&(+exp-(now||Date.now())<=3*86400000);}
+/* 积分卡：剩余数 + 类型/到期 + 使用进度（已用/总量，如 20/100） */
 function lotCardHtml(g,now){
-  return '<div class="cp-lot'+(isLotSoon(g.exp,now)?' warn':'')+'"><div class="num">'+g.remain.toLocaleString()+'<small>积分</small></div>'+
-    '<div class="lbl">'+g.name+'</div><div class="exp">'+lotExpText(g.exp)+'</div></div>';
+  var pts=Math.max(0,+g.pts||0),remain=Math.max(0,+g.remain||0);
+  var used=Math.max(0,Math.min(pts,pts-remain)),pct=pts?Math.round(used/pts*100):0;
+  return '<div class="cp-lot'+(isLotSoon(g.exp,now)?' warn':'')+'"><div class="num">'+remain.toLocaleString()+'<small>积分</small></div>'+
+    '<div class="lbl">'+g.name+'</div><div class="exp">'+lotExpText(g.exp)+'</div>'+
+    '<div class="bar"><div class="track"><div class="fill" style="width:'+pct+'%"></div></div><span class="used">已用 '+used+'/'+pts+'</span></div></div>';
+}
+function expiredCardHtml(g){
+  return '<div class="cp-lot expired"><div class="num">'+(+g.expired).toLocaleString()+'<small>积分</small></div>'+
+    '<div class="lbl">'+g.name+'</div><div class="exp">'+fmtExp(g.exp)+' 已过期，不再参与扣减</div></div>';
 }
 function renderExpireHint(){
   var el=document.getElementById('popExpire');
   if(!el){return;}
-  var gs=lotGroups(),now=Date.now(),MAX=4;
-  if(!gs.length){el.className='credits-pop-exp';el.textContent='';return;}
-  /* 弹层：每类积分一张统计卡；超过 4 类时其余进明细页看 */
-  var h='<div class="cp-lots'+(gs.length===1?' one':'')+'">';
+  var gs=lotGroups(),ex=expiredGroups(),now=Date.now(),MAX=4;
+  if(!gs.length&&!ex.length){el.className='credits-pop-exp';el.textContent='';return;}
+  /* 弹层：每类积分一张统计卡（带使用进度）；超过 4 类时其余进明细页看；过期积分压成一行 */
+  var h='<div class="cp-lots'+(gs.length===1&&!ex.length?' one':'')+'">';
   gs.slice(0,MAX).forEach(function(g){h+=lotCardHtml(g,now);});
   if(gs.length>MAX){h+='<button type="button" class="cp-lots-more" id="cpLotsMore">还有 '+(gs.length-MAX)+' 类 · 查看全部 ›</button>';}
+  if(ex.length){
+    h+='<div class="cp-exp-row">已过期 '+ex.slice(0,2).map(function(g){return '<span><b>'+g.name+' '+(+g.expired).toLocaleString()+'</b>（'+fmtExp(g.exp)+' 到期）</span>';}).join('')+(ex.length>2?' 等 '+ex.length+' 笔':'')+'</div>';
+  }
   el.className='credits-pop-exp show';el.innerHTML=h+'</div>';
   var more=document.getElementById('cpLotsMore');
   if(more){more.addEventListener('click',function(e){e.stopPropagation();openStmtPop();});}
 }
 function renderLotsCard(){
-  var gs=lotGroups(),now=Date.now();
-  if(!gs.length){return '';}
+  var gs=lotGroups(),ex=expiredGroups(),now=Date.now();
+  if(!gs.length&&!ex.length){return '';}
   var h='<div class="cp-lots" style="margin-bottom:14px">';
   gs.forEach(function(g){h+=lotCardHtml(g,now);});
+  ex.slice(0,6).forEach(function(g){h+=expiredCardHtml(g);});
   return h+'</div>';
 }
 /* 某笔消耗分别从哪些积分里扣了多少 */
@@ -7838,12 +7872,17 @@ function stampUid(){
   if(stampUid()){saveCreditLog();}
   /* 管理后台手动发放：后台把发放单写入共享存储，创作台读到后按指定类型与有效期入账 */
   importGrants();
-  /* 演示数据：首次打开补一笔「活动赠送积分」500（有效期按后台配置的活动天数），用于查看不同有效期的积分构成 */
+  /* 演示数据：首次打开补两笔——「活动赠送积分」500（有效期按后台配置的活动天数）、一笔已过期的签到积分 100，用于查看不同有效期与过期展示 */
   (function(){
     try{
       if(localStorage.getItem('wb_seed_act_v1')){return;}
-      var has=creditLots.some(function(l){return l.src==='activity'&&+l.remain>0;});
+      var now=Date.now(),has=creditLots.some(function(l){return l.src==='activity'&&+l.remain>0;});
       if(!has){addCredits(500,'活动赠送积分','平台活动赠送 · 500 积分',{src:'activity'});}
+      var ago=now-10*86400000;
+      creditLots.push({id:'Lseedexp',src:'signin',pts:100,remain:0,expired:100,ts:now-17*86400000,exp:ago});
+      logCredit('expire',-100,'积分过期','签到积分到期，自动失效 100 积分',{exp:ago});
+      if(creditLog[0]){creditLog[0].t=new Date(ago).toISOString();}
+      saveLots();
       localStorage.setItem('wb_seed_act_v1','1');
     }catch(e){}
   })();
