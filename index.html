@@ -648,10 +648,14 @@
   .pay-agree-link{color:var(--purple);font-weight:700;cursor:pointer;}
   .pay-agree-link:hover{text-decoration:underline;}
   .pay-agreement{max-height:60vh;overflow-y:auto;}
+  .agr-mark{color:#d97706;border-left:2px solid #f59e0b;padding-left:10px;margin-top:2px;}
+  .agr-mark s{opacity:.6;}
+  .agr-mark-legend{font-size:12px;color:#d97706;background:#fffbeb;border-radius:8px;padding:7px 12px;margin-bottom:12px;}
   .agr-meta{font-size:11.5px;color:var(--gray-500);background:#f9fafb;border-radius:8px;padding:8px 12px;margin-bottom:12px;line-height:1.5;}
   .agr-sec{margin-bottom:12px;}
   .agr-t{font-size:12.5px;font-weight:700;color:var(--ink);margin-bottom:5px;}
   .agr-l{font-size:12px;color:var(--gray-600);line-height:1.65;margin-bottom:3px;}
+  .agr-l.agr-mark{color:#d97706;}
   /* ===== 收银台（微信 / 支付宝 扫码支付页） ===== */
   .pay-brandbar{height:4px;}
   .pay-cash{padding:22px 22px 16px;text-align:center;}
@@ -4647,10 +4651,16 @@ function openPayAgreement(p){
   var body=document.getElementById('payBody');
   if(!body)return;
   var sec=function(t,lines){
-    return '<div class="agr-sec"><div class="agr-t">'+t+'</div>'+lines.map(function(l){return '<div class="agr-l">'+l+'</div>';}).join('')+'</div>';
+    return '<div class="agr-sec"><div class="agr-t">'+t+'</div>'+lines.filter(Boolean).map(function(l){return '<div class="agr-l">'+l+'</div>';}).join('')+'</div>';
   };
+  /* 协议原文保持不变；橙色为配合「赠送积分限时有效」的拟修改稿，待确认（把 AGREEMENT_MARK 改为 false 即只显示原文） */
+  var AGREEMENT_MARK=true;
+  function agrMark(text){
+    return AGREEMENT_MARK?'<div class="agr-l agr-mark">'+text+'</div>':'';
+  }
   body.innerHTML=
     '<div class="pay-agreement">'+
+      (AGREEMENT_MARK?'<div class="agr-mark-legend">橙色为拟修改内容，仅供参考，协议原文未改动。</div>':'')+
       '<div class="agr-meta">生效日期：2026 年 11 月 1 日 · 适用范围：集智创平台 AI 积分充值服务</div>'+
       sec('一、充值与到账',[
         '1. 用户通过充值中心购买积分套餐并完成支付后，购买积分与赠送积分即时到账，到账明细可在「积分明细」中查看。',
@@ -4658,12 +4668,14 @@ function openPayAgreement(p){
       ])+
       sec('二、积分使用与有效期',[
         '1. 积分用于平台全部 AI 创作功能的消耗计费，不同功能按计费规则扣除相应积分。',
-        '2. 用户充值购买的积分长期有效；签到、首充加赠、套餐赠送、活动赠送等赠送积分自到账之日起限时有效，有效期以「积分明细」显示的到期时间为准，逾期自动失效。',
-        '3. 使用积分时，先到期的积分优先扣减，长期有效的购买积分最后扣减。'
+        '2. 积分长期有效，不设过期时间；赠送积分与购买积分同等使用。',
+        agrMark('拟改为：2. 用户充值购买的积分长期有效；签到、首充加赠、套餐赠送、活动赠送等赠送积分自到账之日起限时有效，逾期自动失效。'),
+        agrMark('拟新增：3. 使用积分时，先到期的积分优先扣减，长期有效的购买积分最后扣减。')
       ])+
       sec('三、退款规则',[
         '1. 已支付的订单可通过充值记录中的退款入口提交申请，经平台人工审核通过后，由原支付渠道退回，到账时间以支付平台为准。',
-        '2. 退款到账后，该订单未消耗的购买积分及尚在有效期内的赠送积分将一并扣回；已消耗或已过期的部分不予退还。'
+        '2. 退款到账后，该订单未消耗的购买积分及赠送积分将一并扣回；已消耗部分不予退还。',
+        agrMark('拟改为：退款到账后，该订单未消耗的购买积分及<u>尚在有效期内的</u>赠送积分将一并扣回；已消耗<u>或已过期</u>的部分不予退还。')
       ])+
       sec('四、发票',[
         '1. 已支付订单均可在充值记录中申请开票，发票申请提交后 3 个工作日内开具。'
