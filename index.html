@@ -356,27 +356,21 @@
   .credits-pop-x:hover{background:var(--gray-200);color:var(--ink);}
   .credits-pop-balance{display:flex;align-items:baseline;gap:6px;margin-top:10px;}
   /* 积分构成：逐笔列出「类型 · 剩余 · 到期时间」，3 天内到期的标黄 */
-  .credits-pop-exp{display:none;margin-top:10px;border-radius:10px;background:var(--gray-50);border:1px solid var(--gray-100);overflow:hidden;}
+  /* 积分构成：每类积分一张统计卡（大数字 + 类型 + 到期时间），3 天内到期的换暖色 */
+  .credits-pop-exp{display:none;margin-top:12px;}
   .credits-pop-exp.show{display:block;}
-  .credits-pop.wide .credits-pop-exp{display:none;}   /* 明细页用下方完整的「积分构成」卡 */
-  .cp-lots-h{display:flex;align-items:center;gap:4px;padding:7px 11px 4px;font-size:11.5px;color:var(--gray-500);}
-  .cp-lots-h span{flex:1;}
-  .cp-lot{display:flex;align-items:center;gap:8px;padding:5px 11px;font-size:12px;color:var(--gray-600);}
-  .cp-lot:last-child{padding-bottom:9px;}
-  .cp-lot-n{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-  .cp-lot b{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;}
-  .cp-lot-e{font-size:11.5px;color:var(--gray-400);white-space:nowrap;}
-  .cp-lot.warn b,.cp-lot.warn .cp-lot-e{color:#b45309;}
-  .cp-lot.warn .cp-lot-e{font-weight:600;}
-  .cp-lots-more{display:block;width:100%;text-align:left;padding:2px 11px 8px;border:0;background:none;font-size:11.5px;font-weight:600;color:var(--purple);cursor:pointer;font-family:inherit;}
-  .cs-lots{border:1px solid var(--gray-100);border-radius:12px;padding:10px 14px 6px;margin-bottom:12px;background:#fff;}
-  .cs-lots-h{display:flex;align-items:center;gap:4px;font-size:13px;font-weight:700;color:var(--ink);margin-bottom:4px;}
-  .cs-lots-h span{flex:1;}
-  .cs-lot-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--gray-100);font-size:12.5px;color:var(--gray-600);}
-  .cs-lot-row .n{flex:1;min-width:0;}
-  .cs-lot-row .r{width:72px;text-align:right;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;}
-  .cs-lot-row .e{width:110px;text-align:right;font-size:12px;color:var(--gray-400);white-space:nowrap;}
-  .cs-lot-row.warn .r,.cs-lot-row.warn .e{color:#b45309;}
+  .credits-pop.wide .credits-pop-exp{display:none;}   /* 明细页用下方完整的「积分构成」卡组 */
+  .cp-lots{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:10px;}
+  .cp-lot{min-width:0;padding:12px 14px;border-radius:14px;background:linear-gradient(150deg,#f7f4ff,#ece7fb);border:1px solid #e3dcf6;}
+  .cp-lots.one .cp-lot{max-width:calc(50% - 5px);}
+  .cp-lot .num{font-size:22px;font-weight:800;color:var(--purple);line-height:1.1;font-variant-numeric:tabular-nums;}
+  .cp-lot .num small{font-size:12px;font-weight:600;margin-left:3px;color:var(--gray-400);}
+  .cp-lot .lbl{margin-top:5px;font-size:11.5px;font-weight:600;color:var(--gray-600);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .cp-lot .exp{margin-top:2px;font-size:11px;color:var(--gray-400);white-space:nowrap;}
+  .cp-lot.warn{background:linear-gradient(150deg,#fffbeb,#fef3d7);border-color:#fde68a;}
+  .cp-lot.warn .num{color:#b45309;}
+  .cp-lot.warn .exp{color:#b45309;font-weight:600;}
+  .cp-lots-more{grid-column:1/-1;border:0;background:none;text-align:right;font-size:11.5px;font-weight:600;color:var(--purple);cursor:pointer;font-family:inherit;padding:0;}
   .cs-split{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;}
   .cs-split span{font-size:11px;padding:1px 8px;border-radius:999px;background:var(--gray-100);color:var(--gray-500);}
   .cs-split span.soon{background:#fffbeb;color:#b45309;}
@@ -3388,6 +3382,10 @@
           <span class="st" id="dhFaceSt">去上传</span>
         </div>
         <input type="file" id="dhFaceFile" accept="image/jpeg,image/png,image/webp,video/mp4,video/quicktime" hidden>
+        <label class="dh-consent" id="dhFaceConsentRow" style="display:none;margin:8px 0 0;">
+          <input type="checkbox" id="dhFaceConsent">
+          <span>我确认已获得照片中本人的授权，并同意用于生成视频</span>
+        </label>
       </div>
       <div class="dh-fld">
         <label>音色采集<i>*</i></label>
@@ -4041,7 +4039,7 @@ function saveCreditLog(){localStorage.setItem('wb_credit_log',JSON.stringify(cre
    扣减时先到期的先扣；生成失败返还原批次（保留原到期时间）。余额 = 各批次剩余之和，旧的总余额键保持同步供后台读取。 */
 var LOT_KEY='wb_credit_lots_v1';
 var GRANT_KEY='wb_grant_inbox_v1';
-var LOT_SRC={recharge:'购买积分',packGift:'套餐赠送',firstGift:'首充加赠',signin:'签到积分',activity:'活动赠送',refund:'失败返还',legacy:'存量积分'};
+var LOT_SRC={recharge:'购买积分',packGift:'套餐赠送',firstGift:'首充加赠',signin:'签到积分',activity:'活动赠送积分',refund:'失败返还',legacy:'存量积分'};
 var creditLots=(function(){
   try{var a=JSON.parse(localStorage.getItem(LOT_KEY)||'[]');return Array.isArray(a)?a:[];}
   catch(e){return [];}
@@ -5103,28 +5101,28 @@ function lotGroups(){
 }
 function lotExpText(exp){return exp?fmtExp(exp)+' 到期':'长期有效';}
 function isLotSoon(exp,now){return !!exp&&(+exp-(now||Date.now())<=3*86400000);}
+function lotCardHtml(g,now){
+  return '<div class="cp-lot'+(isLotSoon(g.exp,now)?' warn':'')+'"><div class="num">'+g.remain.toLocaleString()+'<small>积分</small></div>'+
+    '<div class="lbl">'+g.name+'</div><div class="exp">'+lotExpText(g.exp)+'</div></div>';
+}
 function renderExpireHint(){
   var el=document.getElementById('popExpire');
   if(!el){return;}
-  var gs=lotGroups(),now=Date.now(),MAX=3;
+  var gs=lotGroups(),now=Date.now(),MAX=4;
   if(!gs.length){el.className='credits-pop-exp';el.textContent='';return;}
-  /* 弹层逐笔列出「哪类积分 · 多少 · 何时到期」，扣减顺序收进提示按钮 */
-  var h='<div class="cp-lots-h"><span>积分构成 · 按到期时间</span>'+wbTipIcon('生成时优先扣用先到期的积分；购买积分长期有效')+'</div>';
-  gs.slice(0,MAX).forEach(function(g){
-    h+='<div class="cp-lot'+(isLotSoon(g.exp,now)?' warn':'')+'"><span class="cp-lot-n">'+g.name+'</span><b>'+g.remain.toLocaleString()+'</b><span class="cp-lot-e">'+lotExpText(g.exp)+'</span></div>';
-  });
+  /* 弹层：每类积分一张统计卡；超过 4 类时其余进明细页看 */
+  var h='<div class="cp-lots'+(gs.length===1?' one':'')+'">';
+  gs.slice(0,MAX).forEach(function(g){h+=lotCardHtml(g,now);});
   if(gs.length>MAX){h+='<button type="button" class="cp-lots-more" id="cpLotsMore">还有 '+(gs.length-MAX)+' 类 · 查看全部 ›</button>';}
-  el.className='credits-pop-exp show';el.innerHTML=h;
+  el.className='credits-pop-exp show';el.innerHTML=h+'</div>';
   var more=document.getElementById('cpLotsMore');
   if(more){more.addEventListener('click',function(e){e.stopPropagation();openStmtPop();});}
 }
 function renderLotsCard(){
   var gs=lotGroups(),now=Date.now();
   if(!gs.length){return '';}
-  var h='<div class="cs-lots"><div class="cs-lots-h"><span>积分构成</span>'+wbTipIcon('生成时优先扣用先到期的积分；购买积分长期有效')+'</div>';
-  gs.forEach(function(g){
-    h+='<div class="cs-lot-row'+(isLotSoon(g.exp,now)?' warn':'')+'"><span class="n">'+g.name+'</span><span class="r">'+g.remain.toLocaleString()+'</span><span class="e">'+lotExpText(g.exp)+'</span></div>';
-  });
+  var h='<div class="cp-lots" style="margin-bottom:14px">';
+  gs.forEach(function(g){h+=lotCardHtml(g,now);});
   return h+'</div>';
 }
 /* 某笔消耗分别从哪些积分里扣了多少 */
@@ -5919,6 +5917,9 @@ function openDhPop(mode){
     if(tipEl)tipEl.textContent='创建后可在「我的数字人」中随时切换；形象与音色仅本账号可用';
   }
   resetVoiceUI();
+  var fcRow=document.getElementById('dhFaceConsentRow'),fc=document.getElementById('dhFaceConsent');
+  if(fcRow){fcRow.style.display='none';fcRow.classList.remove('shake');}
+  if(fc){fc.checked=false;}
   pop.classList.add('open');
   pop.onclick=function(e){if(e.target===pop)closeDhPop();};
 }
@@ -5944,6 +5945,8 @@ function markDhFace(name,avatar){
   document.getElementById('dhFaceSt').textContent='已上传';
   document.getElementById('dhFacePrev').innerHTML=avatar?('<img src="'+avatar+'" alt="">'):DH_PERSON_ICON;
   document.getElementById('dhErr').textContent='';
+  var fcRow=document.getElementById('dhFaceConsentRow');   /* 上传形象后出现「本人授权」勾选，创建前必须勾选 */
+  if(fcRow){fcRow.style.display='';}
 }
 function readDhFace(file){
   if(!file)return;
@@ -5975,6 +5978,12 @@ function createMyDH(){
   if(dhVoice.recording){err.textContent='录音中，请先点「完成录音」再创建';return;}
   if(!dhDraft.voiceReady){err.textContent='请先录制一段音色，或上传语音样本';return;}
   if(!name){err.textContent=dhPopMode==='voice'?'请填写音色名称':'请填写数字人名称';return;}
+  var fck=document.getElementById('dhFaceConsent'),frow=document.getElementById('dhFaceConsentRow');
+  if(dhPopMode!=='voice'&&fck&&frow&&frow.style.display!=='none'&&!fck.checked){
+    err.textContent='请先勾选照片本人授权确认';
+    frow.classList.remove('shake');void frow.offsetWidth;frow.classList.add('shake');
+    return;
+  }
   var ck=document.getElementById('dhConsent');
   if(ck&&!ck.checked){
     err.textContent='请先勾选声音授权确认';
@@ -7829,6 +7838,15 @@ function stampUid(){
   if(stampUid()){saveCreditLog();}
   /* 管理后台手动发放：后台把发放单写入共享存储，创作台读到后按指定类型与有效期入账 */
   importGrants();
+  /* 演示数据：首次打开补一笔「活动赠送积分」500（有效期按后台配置的活动天数），用于查看不同有效期的积分构成 */
+  (function(){
+    try{
+      if(localStorage.getItem('wb_seed_act_v1')){return;}
+      var has=creditLots.some(function(l){return l.src==='activity'&&+l.remain>0;});
+      if(!has){addCredits(500,'活动赠送积分','平台活动赠送 · 500 积分',{src:'activity'});}
+      localStorage.setItem('wb_seed_act_v1','1');
+    }catch(e){}
+  })();
   window.addEventListener('storage',function(ev){
     if(ev.key===GRANT_KEY){
       var n=importGrants();
