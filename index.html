@@ -320,6 +320,11 @@
   .credits-pop-x{flex:none;width:22px;height:22px;border-radius:6px;border:none;background:var(--gray-100);color:var(--gray-500);font-size:14px;line-height:1;cursor:pointer;font-family:inherit;padding:0;display:flex;align-items:center;justify-content:center;transition:background .12s;}
   .credits-pop-x:hover{background:var(--gray-200);color:var(--ink);}
   .credits-pop-balance{display:flex;align-items:baseline;gap:6px;margin-top:10px;}
+  /* 积分有效期提示：有 3 天内到期的积分时黄色警示，否则用浅色说明最近到期时间 */
+  .credits-pop-exp{display:none;margin-top:9px;padding:8px 11px;border-radius:9px;font-size:12px;line-height:1.55;background:var(--gray-50);color:var(--gray-600);border:1px solid var(--gray-100);}
+  .credits-pop-exp.show{display:block;}
+  .credits-pop-exp.warn{background:#fffbeb;color:#b45309;border-color:#fde68a;}
+  .credits-pop-exp b{font-weight:700;}
   .credits-pop-balance b{font-size:30px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;}
   .credits-pop-balance small{font-size:12.5px;color:var(--gray-400);}
   .credits-pop-claim{margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px;background:var(--purple-50);border-radius:12px;}
@@ -3099,7 +3104,7 @@
         <div class="rec-hero">
           <div class="rec-hero-left">
             <h1>充值中心</h1>
-            <p>充值即得积分，全站 AI 创作通用 · <b>积分长期有效</b></p>
+            <p>充值即得积分，全站 AI 创作通用 · <b>购买积分长期有效</b>，赠送积分限时有效</p>
             <div class="rec-hero-stats">
               <span><em>累计充值</em><b id="recHeroTotal">¥0</b></span>
               <span><em>累计获赠积分</em><b id="recHeroGift">0</b></span>
@@ -3152,7 +3157,7 @@
               <li>好友通过您的链接注册 → 双方各得 <b>50 积分</b> 新人礼包</li>
               <li id="invRateLine">好友首充任意套餐 → 您再得其实得积分的 <b>8%</b>（标准）/ <b>12%</b>（创作）/ <b>15%</b>（至尊）</li>
               <li>每累计邀请 <b>3 位付费好友</b> → 额外奖励 <b>200 积分</b> 阶梯奖</li>
-              <li>奖励积分与充值积分权益一致，长期有效，可直接用于全站 AI 创作</li>
+              <li id="invGiftValidLine">奖励积分属于赠送积分，限时有效，可直接用于全站 AI 创作</li>
             </ul>
           </div>
         </div>
@@ -3161,7 +3166,7 @@
         <div class="rec-faq">
           <div class="rec-faq-item" data-faq>
             <div class="rec-faq-q">积分会过期吗？</div>
-            <div class="rec-faq-a">不会。充值获得的积分长期有效，不因账号闲置或套餐升级而失效。</div>
+            <div class="rec-faq-a">充值购买的积分长期有效，不因账号闲置或套餐升级而失效。签到、首充加赠、套餐赠送、活动赠送等赠送积分限时有效，到期时间以「积分明细」为准，到期前 3 天会在积分弹层提醒。</div>
           </div>
           <div class="rec-faq-item" data-faq>
             <div class="rec-faq-q">充错了账号怎么办？</div>
@@ -3221,6 +3226,7 @@
       <button class="credits-pop-x" id="creditsPopX" aria-label="关闭">×</button>
     </div>
     <div class="credits-pop-balance"><b id="popBalance">125</b><small>可用积分</small></div>
+    <div class="credits-pop-exp" id="popExpire"></div>
     <div class="credits-pop-claim">
       <div class="l">每日签到领取<small id="claimHint">每日可领 +100 积分</small></div>
       <button class="credits-pop-claimbtn" id="popClaimBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/></svg><span id="popClaimBtnText">一键领取</span></button>
@@ -3807,7 +3813,8 @@ var ADM_DEFAULTS={
     {id:'create',tag:'创作包', price:198, credits:2400, gift:400},
     {id:'max',   tag:'至尊包', price:498, credits:6200, gift:1500}
   ],
-  global:{firstGift:100, dailyClaim:100, inviteStd:8, inviteCreate:12, inviteMax:15}
+  global:{firstGift:100, dailyClaim:100, inviteStd:8, inviteCreate:12, inviteMax:15,
+    days:{signin:7, firstGift:90, packGift:365, activity:30}}   /* 赠送积分有效期（天），0 或不填 = 长期有效 */
 };
 function cloneAdm(o){return JSON.parse(JSON.stringify(o));}
 function loadAdmCfg(){
@@ -3829,7 +3836,9 @@ function loadAdmCfg(){
         ['price','credits','gift'].forEach(function(f){ if(r[f]!=null){p[f]=+r[f];} });
       });
     }
-    if(raw.global){Object.keys(d.global).forEach(function(k){ if(raw.global[k]!=null){d.global[k]=+raw.global[k];} });}
+    if(raw.global){Object.keys(d.global).forEach(function(k){
+      if(k==='days'){ if(raw.global.days){Object.keys(d.global.days).forEach(function(s){ if(raw.global.days[s]!=null){d.global.days[s]=+raw.global.days[s];} });} return; }
+      if(raw.global[k]!=null){d.global[k]=+raw.global[k];} });}
   }catch(e){}
   return d;
 }
@@ -3956,17 +3965,115 @@ var CREDIT_KEY='wb_credits_v1';
 var CLAIM_KEY='wb_credits_claim_v1';
 var creditLog=JSON.parse(localStorage.getItem('wb_credit_log')||'[]');
 function saveCreditLog(){localStorage.setItem('wb_credit_log',JSON.stringify(creditLog.slice(0,200)));}
-function getBalance(){
-  var n=parseInt(localStorage.getItem(CREDIT_KEY),10);
-  return isNaN(n)?125:n;
+/* ===== 积分批次记账 =====
+   购买积分长期有效；赠送类积分（签到 / 首充加赠 / 套餐赠送 / 活动赠送）按管理后台配置的天数到期；
+   扣减时先到期的先扣；生成失败返还原批次（保留原到期时间）。余额 = 各批次剩余之和，旧的总余额键保持同步供后台读取。 */
+var LOT_KEY='wb_credit_lots_v1';
+var GRANT_KEY='wb_grant_inbox_v1';
+var LOT_SRC={recharge:'购买积分',packGift:'套餐赠送',firstGift:'首充加赠',signin:'签到积分',activity:'活动赠送',refund:'失败返还',legacy:'存量积分'};
+var creditLots=(function(){
+  try{var a=JSON.parse(localStorage.getItem(LOT_KEY)||'[]');return Array.isArray(a)?a:[];}
+  catch(e){return [];}
+})();
+var creditHolds=[];   /* 最近几次生成扣减的批次明细，失败返还时据此原路退回 */
+function saveLots(){
+  creditLots=creditLots.filter(function(l,i){return +l.remain>0||i>=creditLots.length-60;});
+  try{localStorage.setItem(LOT_KEY,JSON.stringify(creditLots));}catch(e){}
 }
-function setBalance(n){
-  n=Math.max(0,n|0);
-  localStorage.setItem(CREDIT_KEY,n);
+function lotDays(src){
+  if(src==='recharge'){return 0;}
+  var d=(ADM_CFG.global&&ADM_CFG.global.days)||{},n=+d[src];
+  return n>0?Math.round(n):0;
+}
+/* 到期时间 = 到账当天的 N 天后 23:59:59；返回 null 表示长期有效 */
+function lotExp(src,ts){
+  var days=lotDays(src);if(!days){return null;}
+  var d=new Date(ts||Date.now());d.setHours(23,59,59,999);d.setDate(d.getDate()+days);
+  return d.getTime();
+}
+function fmtExp(ms){
+  if(!ms){return '长期有效';}
+  var d=new Date(ms),p=function(n){return ('0'+n).slice(-2);};
+  return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());
+}
+/* 文案用：某类赠送积分的有效期说明 */
+function validDaysText(src){var d=lotDays(src);return d>0?(d+' 天内有效'):'';}
+function validRuleText(){
+  var s=['signin','firstGift','packGift','activity'].map(function(k){return LOT_SRC[k]+' '+lotDays(k)+' 天';}).join(' / ');
+  return '购买积分长期有效；赠送积分限时有效（'+s+'），扣减时先到期的先扣';
+}
+function addLot(src,pts,exp,extra){
+  var l={id:'L'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),src:src,pts:Math.round(+pts||0),remain:Math.round(+pts||0),ts:Date.now(),exp:(exp==null?null:+exp)};
+  if(extra){Object.keys(extra).forEach(function(k){l[k]=extra[k];});}
+  creditLots.push(l);return l;
+}
+function lotsTotal(){return creditLots.reduce(function(s,l){return s+(+l.remain>0?+l.remain:0);},0);}
+function syncBalanceUI(n){
   var chip=document.getElementById('creditsBalance');
   var pop=document.getElementById('popBalance');
   if(chip)chip.textContent=n;
   if(pop)pop.textContent=n;
+  if(typeof renderExpireHint==='function'){renderExpireHint();}
+}
+/* 首次升级：把旧的总余额整体转成一批长期有效的存量积分 */
+function migrateLegacy(){
+  if(localStorage.getItem(LOT_KEY)){return;}
+  var n=parseInt(localStorage.getItem(CREDIT_KEY),10);
+  addLot('legacy',isNaN(n)?125:n,null);
+  saveLots();
+}
+/* 到期清理：已过期的批次清零并记一条「积分过期」流水 */
+function sweepLots(){
+  var now=Date.now(),hit=false;
+  creditLots.forEach(function(l){
+    if(+l.remain>0&&l.exp&&+l.exp<=now){
+      var pts=+l.remain;l.remain=0;hit=true;
+      logCredit('expire',-pts,'积分过期',(LOT_SRC[l.src]||'赠送积分')+'到期，自动失效 '+pts+' 积分');
+    }
+  });
+  if(hit){saveLots();localStorage.setItem(CREDIT_KEY,lotsTotal());syncBalanceUI(lotsTotal());}
+}
+/* 把余额调整到 n：减少时先到期的先扣并返回扣减明细；增加时补一批长期有效积分 */
+function reconcileLots(n){
+  var t=lotsTotal(),parts=[];
+  if(n<t){
+    var need=t-n;
+    creditLots.filter(function(l){return +l.remain>0;}).sort(function(a,b){
+      var ea=a.exp||Infinity,eb=b.exp||Infinity;
+      return ea===eb?a.ts-b.ts:ea-eb;
+    }).forEach(function(l){
+      var d=Math.min(need,+l.remain);
+      if(d>0){l.remain=+l.remain-d;need-=d;parts.push({id:l.id,pts:d,exp:l.exp,src:l.src});}
+    });
+  }else if(n>t){addLot('legacy',n-t,null);}
+  saveLots();
+  return parts;
+}
+/* 扣减 amt：优先扣该订单的批次（赠送先于购买），不足部分先到期的先扣 */
+function deductLots(amt,orderId){
+  var parts=[],need=amt;
+  if(orderId){
+    creditLots.filter(function(l){return l.orderId===orderId&&+l.remain>0;}).sort(function(a,b){return (a.src==='recharge'?1:0)-(b.src==='recharge'?1:0);}).forEach(function(l){
+      var d=Math.min(need,+l.remain);
+      if(d>0){l.remain=+l.remain-d;need-=d;parts.push({id:l.id,pts:d,exp:l.exp,src:l.src});}
+    });
+  }
+  if(need>0){parts=parts.concat(reconcileLots(lotsTotal()-need));}else{saveLots();}
+  return parts;
+}
+function getBalance(){
+  migrateLegacy();
+  sweepLots();
+  return lotsTotal();
+}
+function setBalance(n){
+  migrateLegacy();
+  n=Math.max(0,n|0);
+  reconcileLots(n);
+  n=lotsTotal();
+  localStorage.setItem(CREDIT_KEY,n);
+  syncBalanceUI(n);
+  return n;
 }
 function logCredit(type,v,name,detail){
   var now=new Date();
@@ -3989,24 +4096,65 @@ function markClaimed(){
 function claimDaily(){
   if(todayClaimed())return false;
   var amt=+ADM_CFG.global.dailyClaim||0;
-  setBalance(getBalance()+amt);
-  logCredit('gift',amt,'每日签到领取','+'+amt+' 积分');
+  grantCredits(amt,'signin','每日签到领取','+'+amt+' 积分','gift');
   markClaimed();
   return true;
 }
+/* 发放一批积分：建批次 → 同步余额 → 记流水（流水带到期时间，供积分明细与后台展示） */
+function creditSrcOf(name){
+  var n=String(name||'');
+  if(n.indexOf('充值到账')>=0){return 'recharge';}
+  if(n.indexOf('签到')>=0){return 'signin';}
+  if(n.indexOf('首充加赠')>=0){return 'firstGift';}
+  return 'activity';
+}
+function grantCredits(pts,src,name,detail,logType,opts){
+  pts=Math.round(+pts||0);
+  if(pts<=0){return null;}
+  opts=opts||{};
+  var exp=(opts.exp!==undefined)?(opts.exp==null?null:+opts.exp):lotExp(src);
+  var l=addLot(src,pts,exp,opts.orderId?{orderId:opts.orderId}:null);
+  setBalance(lotsTotal());
+  logCredit(logType||'plus',pts,name,detail,{exp:l.exp,src:src});
+  return l;
+}
 function spendCredits(amt,name,detail){
-  setBalance(getBalance()-amt);
-  logCredit('minus',-amt,name,detail||'');
+  amt=Math.round(+amt||0);
+  if(amt<=0){return;}
+  var parts=reconcileLots(lotsTotal()-amt);
+  creditHolds.push({ts:Date.now(),parts:parts});
+  if(creditHolds.length>5){creditHolds.shift();}
+  setBalance(lotsTotal());
+  logCredit('minus',-amt,name,detail);
 }
 /* ================= KEFU 客服链接（在线客服：与本页所有 cs-link 元素绑定） ================= */
 var KEFU_URL='https://cs-im.chinamarket.cn/buyer/4178779707388102201?tenant=T0001&ios=OPEN_INNER_PAGE&daji_userName=18800259285&daji_host=www.chinamarket.cn&sdk=1.0.4&auto_action=platform&daji_token=eyJhbGciOiJSUzI1NiJ9.eyJqdGkiOiI0MTc2ODg3ODcxNjQ2MzAxNTAxIiwiaWF0IjoxNzg5NzQyNjk2fQ.shrA-5MfV6MP21pK6cAY0KpdnN7ClbFZ09Ja72AxxbAl08MNPL8sseK3KbksDJTUn5fhFFZjL2UvTRSWQQpPOaeSCJaVns4UMwujmbfr6nOj-OlMiGphD7NTigSv_T6ow9dbB1fXvKqS6iSytA_Ft9dt74quuM_VFyI87Dnpk_vu-2KXivQHhK958DxwQVbj4gXywF-gcTboXX5LNgMoX8rz_MAPTejTvw5h7yb-gbDVOoXvr6yTe1WCI2HKqBL5JGimEU0OvdzsL4Rh0npm4ncBXarvhQIYTmXFdoFKXB9Jd7XJIlF9kW6Kb5_JqiZH0j6iugHx-Hhg8zKuCj8QXQ';
 function refundCredits(amt,name,detail){
-  setBalance(getBalance()+amt);
-  logCredit('refund',amt,name,'已返还 '+amt+' 积分 · '+(detail||''));
+  amt=Math.round(+amt||0);
+  if(amt<=0){return;}
+  /* 优先退回最近一次生成所扣的批次，保留原到期时间；无对应记录时退到当前最早到期的时间点 */
+  var left=amt,exp=null,h=creditHolds[creditHolds.length-1];
+  if(h&&(Date.now()-h.ts)<30*60000){
+    creditHolds.pop();
+    h.parts.forEach(function(p){
+      var d=Math.min(left,+p.pts);if(d<=0){return;}
+      left-=d;
+      var l=null;creditLots.forEach(function(x){if(x.id===p.id){l=x;}});
+      if(l&&(!l.exp||+l.exp>Date.now())){l.remain=+l.remain+d;}
+      else{addLot(p.src,d,p.exp);}
+      if(p.exp&&(exp==null||p.exp<exp)){exp=p.exp;}
+    });
+  }
+  if(left>0){
+    if(exp==null){creditLots.forEach(function(x){if(+x.remain>0&&x.exp&&(exp==null||x.exp<exp)){exp=x.exp;}});}
+    addLot('refund',left,exp);
+  }
+  setBalance(lotsTotal());
+  logCredit('refund',amt,name,'已返还 '+amt+' 积分 · '+(detail||'')+(exp?' · 按原到期时间 '+fmtExp(exp)+' 返还':''),{exp:exp,src:'refund'});
 }
-function addCredits(amt,name,detail){
-  setBalance(getBalance()+amt);
-  logCredit('plus',amt,name,detail||'');
+function addCredits(amt,name,detail,opts){
+  opts=opts||{};
+  return grantCredits(amt,opts.src||creditSrcOf(name),name,detail,'plus',opts);
 }
 
 /* ================= Recharge packs & orders ================= */
@@ -4046,6 +4194,13 @@ function applyCfgCopy(){
   if(mx){mx.textContent=g.inviteMax+'%';}
   var line=document.getElementById('invRateLine');
   if(line){line.innerHTML='好友首充任意套餐 → 您再得其实得积分的 <b>'+g.inviteStd+'%</b>（标准）/ <b>'+g.inviteCreate+'%</b>（创作）/ <b>'+g.inviteMax+'%</b>（至尊）';}
+  /* 赠送积分有效期文案：随后台配置的天数联动 */
+  var fg=validDaysText('firstGift'),sg=validDaysText('signin');
+  if(b&&fg){b.textContent='加赠 '+g.firstGift+' 积分（'+fg+'）';}
+  var ch=document.getElementById('claimHint');
+  if(ch){ch.textContent='每日可领 +'+(g.dailyClaim||0)+' 积分'+(sg?' · 签到积分 '+sg:'');}
+  var vl=document.getElementById('invGiftValidLine');
+  if(vl){vl.innerHTML='奖励积分属于活动赠送，'+(validDaysText('activity')||'长期有效')+'，可直接用于全站 AI 创作';}
 }
 /* 保存配置后刷新前台已渲染的积分显示 */
 function refreshFrontPricing(){
@@ -4062,11 +4217,11 @@ function refreshFrontPricing(){
 function packUnit(p){return p.price/(p.credits+(p.gift||0));}
 // 全屏充值页 4-5 项权益（按套餐分级；trial/basic 价格低无专属客服）
 var PACKS_PERKS={
-  trial:  ['立即生效到账','积分长期有效','支持微信 / 支付宝','在线客服 7×24h'],
-  basic:  ['立即生效到账','积分长期有效','在线客服工单','可申请电子发票'],
-  std:    ['立即生效到账','积分长期有效','客服工单优先','可申请电子发票'],
-  create: ['立即生效到账','积分长期有效','专属 1V1 客服','新功能Beta体验'],
-  max:    ['立即生效到账','积分长期有效','专属 VIP 客户经理','优先排队生成','最新模型同步体验']
+  trial:  ['立即生效到账','购买积分长期有效','支持微信 / 支付宝','在线客服 7×24h'],
+  basic:  ['立即生效到账','购买积分长期有效','在线客服工单','可申请电子发票'],
+  std:    ['立即生效到账','购买积分长期有效','客服工单优先','可申请电子发票'],
+  create: ['立即生效到账','购买积分长期有效','专属 1V1 客服','新功能Beta体验'],
+  max:    ['立即生效到账','购买积分长期有效','专属 VIP 客户经理','优先排队生成','最新模型同步体验']
 };
 var ORDERS_KEY='wb_credits_orders_v1';
 var INVOICES_KEY='wb_invoices_v1';
@@ -4125,7 +4280,8 @@ function applyRefundDeduct(r){
   r.deduct=deduct;
   if(deduct>0){
     var giftPart=Math.min(deduct,o.gift||0);
-    setBalance(getBalance()-deduct);
+    deductLots(deduct,o.id);   /* 优先扣回该订单的批次：赠送先于购买，其余先到期的先扣 */
+    setBalance(lotsTotal());
     logCredit('minus',deduct,'退款扣回 · '+o.pkg,'订单尾号 '+o.id.slice(-8)+' · 退款成功，扣回未消耗积分（购买 '+(deduct-giftPart)+' + 赠送 '+giftPart+'）');
   }
   if(typeof renderRechargePage==='function')renderRechargePage();
@@ -4425,7 +4581,7 @@ function openPayConfirm(p){
   var body=document.getElementById('payBody');
   if(!body)return;
   var total=p.credits+(p.gift||0); /* 实得积分 = 基础分 + 赠送分（与支付到账口径一致） */
-  var giftLine=p.gift>0?' <small style="color:var(--green);font-weight:600">（含赠送 +'+p.gift+'）</small>':'';
+  var giftLine=p.gift>0?' <small style="color:var(--green);font-weight:600">（含赠送 +'+p.gift+(validDaysText('packGift')?'，'+validDaysText('packGift'):'')+'）</small>':'';
   var isFirst=getOrders().filter(function(o){return o.status==='paid';}).length===0;
   var firstLine=isFirst?'<div style="font-size:11.5px;color:#b45309;background:#fffbeb;border:1px dashed #fcd34d;border-radius:7px;padding:6px 10px;margin:-4px 0 8px">🎁 新用户首充福利：再加赠 <b>'+(+ADM_CFG.global.firstGift||0)+' 积分</b>，支付成功后即时到账</div>':'';
   body.innerHTML=
@@ -4502,11 +4658,12 @@ function openPayAgreement(p){
       ])+
       sec('二、积分使用与有效期',[
         '1. 积分用于平台全部 AI 创作功能的消耗计费，不同功能按计费规则扣除相应积分。',
-        '2. 积分长期有效，不设过期时间；赠送积分与购买积分同等使用。'
+        '2. 用户充值购买的积分长期有效；签到、首充加赠、套餐赠送、活动赠送等赠送积分自到账之日起限时有效，有效期以「积分明细」显示的到期时间为准，逾期自动失效。',
+        '3. 使用积分时，先到期的积分优先扣减，长期有效的购买积分最后扣减。'
       ])+
       sec('三、退款规则',[
         '1. 已支付的订单可通过充值记录中的退款入口提交申请，经平台人工审核通过后，由原支付渠道退回，到账时间以支付平台为准。',
-        '2. 退款到账后，该订单未消耗的购买积分及赠送积分将一并扣回；已消耗部分不予退还。'
+        '2. 退款到账后，该订单未消耗的购买积分及尚在有效期内的赠送积分将一并扣回；已消耗或已过期的部分不予退还。'
       ])+
       sec('四、发票',[
         '1. 已支付订单均可在充值记录中申请开票，发票申请提交后 3 个工作日内开具。'
@@ -4678,7 +4835,7 @@ function openCashier(p,pay){
     '<div class="pay-cash">'+
       '<div class="pay-cash-merk"><span class="mk" style="background:'+brand.color+'">'+brand.ic+'</span>'+brand.name+' · 扫码支付</div>'+
       '<div class="pay-cash-amt">¥'+p.price+'.00</div>'+
-      '<div class="pay-cash-sub">'+p.tag+' · 实得 <b>'+total.toLocaleString()+' 积分</b>'+(p.gift?'（含赠 +'+p.gift+'）':'')+firstHint+'</div>'+
+      '<div class="pay-cash-sub">'+p.tag+' · 实得 <b>'+total.toLocaleString()+' 积分</b>'+(p.gift?'（含赠 +'+p.gift+(validDaysText('packGift')?'，'+validDaysText('packGift'):'')+'）':'')+firstHint+'</div>'+
       '<div class="pay-qr-box">'+
         '<canvas id="payQr" width="172" height="172"></canvas>'+
         '<div class="pay-qr-logo" style="color:'+brand.color+'">'+brand.ic+'</div>'+
@@ -4763,8 +4920,10 @@ function paySuccess(p,pay){
   var base=p.credits+(p.gift||0); /* 套餐基础分 + 赠送分 */
   var total=base+bonus;
   var detail=fmtMoney(p.price)+' · '+payName+(p.gift?' · 含赠 +'+p.gift:'');
-  addCredits(base,p.tag+'充值到账',detail);
-  if(bonus>0)addCredits(bonus,'新用户首充加赠','限时福利 · 支付后即时到账');
+  /* 购买积分长期有效、套餐赠送限时：分两批入账，退款时可按订单扣回 */
+  addCredits(p.credits,p.tag+'充值到账',detail,{src:'recharge',orderId:id});
+  if(p.gift>0)addCredits(p.gift,p.tag+'套餐赠送','购买 '+p.tag+'赠送 · '+fmtMoney(p.price)+' · '+payName,{src:'packGift',orderId:id});
+  if(bonus>0)addCredits(bonus,'新用户首充加赠','限时福利 · 支付后即时到账',{src:'firstGift',orderId:id});
   saveOrder({id:id,pkg:p.tag,amount:p.price,credits:p.credits,gift:(p.gift||0)+bonus,pay:pay,status:'paid',ts:new Date().toISOString()});
   if(typeof renderRechargePage==='function')renderRechargePage(); /* 刷新充值页 hero 统计 */
   var body=document.getElementById('payBody');
@@ -4773,7 +4932,7 @@ function paySuccess(p,pay){
       '<div class="pay-ok-ic">✓</div>'+
       '<div class="pay-ok-cap">支付结果已确认 · 购买成功</div>'+
       '<div class="pay-ok-t">+'+total.toLocaleString()+' 积分已入账</div>'+
-      '<div class="pay-ok-d">'+p.tag+(p.gift?'（含赠送 +'+p.gift+'）':'')+(bonus>0?' · 首充加赠 +'+bonus+'（新用户福利）':'')+' · '+fmtMoney(p.price)+' · '+payName+' · 订单号 '+id.slice(-8)+'</div>'+
+      '<div class="pay-ok-d">'+p.tag+(p.gift?'（含赠送 +'+p.gift+(validDaysText('packGift')?'，'+validDaysText('packGift'):'')+'）':'')+(bonus>0?' · 首充加赠 +'+bonus+'（'+(validDaysText('firstGift')||'新用户福利')+'）':'')+' · 购买积分长期有效 · '+fmtMoney(p.price)+' · '+payName+' · 订单号 '+id.slice(-8)+'</div>'+
     '</div>'+
     '<button class="pay-submit" id="payDone" type="button">查看我的订单</button>'+
     '<button class="pay-btn ghost" id="payBackRec" type="button" style="width:100%;margin-top:10px">返回</button>';
@@ -4850,6 +5009,21 @@ var CS_ICONS={
   refund:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.95"/></svg>',
   gift:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/></svg>'
 };
+function renderExpireHint(){
+  var el=document.getElementById('popExpire');
+  if(!el){return;}
+  var now=Date.now(),soon=0,soonExp=null,timed=0,nearest=null;
+  creditLots.forEach(function(l){
+    if(+l.remain>0&&l.exp){
+      timed+=+l.remain;
+      if(nearest==null||+l.exp<nearest){nearest=+l.exp;}
+      if(+l.exp-now<=3*86400000){soon+=+l.remain;if(soonExp==null||+l.exp<soonExp){soonExp=+l.exp;}}
+    }
+  });
+  if(soon>0){el.className='credits-pop-exp show warn';el.innerHTML='<b>'+soon+'</b> 积分将于 '+fmtExp(soonExp)+' 到期，请尽快使用';}
+  else if(timed>0){el.className='credits-pop-exp show';el.innerHTML='含限时积分 <b>'+timed+'</b>，最近 '+fmtExp(nearest)+' 到期；生成时优先扣用先到期的积分';}
+  else{el.className='credits-pop-exp';el.textContent='';}
+}
 function fmtTime(iso){
   var d=new Date(iso);var p=function(n){return ('0'+n).slice(-2);};
   return p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes());
@@ -4877,7 +5051,7 @@ function renderCreditStmt(){
       html+='<div class="cs-row">'+
         '<div class="ic '+cls+'">'+(CS_ICONS[e.type]||CS_ICONS.minus)+'</div>'+
         '<div class="main"><div class="n">'+(e.name||'积分变动')+'</div>'+
-          '<div class="d">'+fmtTime(e.t)+(e.detail?' · '+e.detail:'')+'</div></div>'+
+          '<div class="d">'+fmtTime(e.t)+(e.detail?' · '+e.detail:'')+(e.exp?' · 有效期至 '+fmtExp(e.exp):'')+'</div></div>'+
         '<div class="v '+cls+'">'+val+'</div></div>';
     });
   });
@@ -4924,7 +5098,8 @@ function renderCreditRule(body){
     '<h4 style="margin-top:12px">🔁 返还与领取</h4>'+
     '<table><tbody>'+
       '<tr><td>生成失败</td><td style="color:#2563eb">积分自动原路返还</td></tr>'+
-      '<tr><td>每日签到</td><td style="color:#10b981">可领取 +'+(+ADM_CFG.global.dailyClaim||0)+' 积分</td></tr>'+
+      '<tr><td>每日签到</td><td style="color:#10b981">可领取 +'+(+ADM_CFG.global.dailyClaim||0)+' 积分'+(validDaysText('signin')?' · 签到积分 '+validDaysText('signin'):'')+'</td></tr>'+
+      '<tr><td>积分有效期</td><td style="color:#b45309">'+validRuleText()+'</td></tr>'+
     '</tbody></table>'+
     '<h4 style="margin-top:14px">🖼 图片生成单价（按张计费）</h4>'+
     '<div class="formula">图片生成积分 = <code>单张单价</code> × <code>生成张数</code>（一键生图按生成类型加价，AI卖点图 / 图片翻译按语种数加价；商品换色 / 试穿试用 / AI商品标尺图固定单次 1 张；电商套图按套图模块数出图）</div>'+
@@ -4974,7 +5149,7 @@ function renderCreditRule(body){
     '<table><tbody>'+
       '<tr><td>支付方式</td><td>微信支付 / 支付宝</td></tr>'+
       '<tr><td>充值时效</td><td>支付完成即时到账</td></tr>'+
-      '<tr><td>积分有效期</td><td style="color:#b45309">长期有效（账号注销后清零）</td></tr>'+
+      '<tr><td>积分有效期</td><td style="color:#b45309">'+validRuleText()+'</td></tr>'+
       '<tr><td>退款规则</td><td style="color:#b91c1c">已支付的充值订单可申请退款；后台人工审核通过后由支付平台原路退回，退款到账时扣回该订单未消耗的购买积分与赠送积分，已消耗部分不退</td></tr>'+
     '</tbody></table>'+
     '</div>';
@@ -7332,14 +7507,41 @@ function stampUid(){
 }
 (function(){
   var rawLog=logCredit;
-  logCredit=function(type,v,name,detail){
+  logCredit=function(type,v,name,detail,meta){
     var r=rawLog.apply(this,arguments);
+    var e=creditLog[0];   /* 最新一条在最前 */
+    if(e&&meta){if(meta.exp!=null){e.exp=meta.exp;}if(meta.src){e.src=meta.src;}}
     stampUid();saveCreditLog();
     return r;
   };
   /* 历史流水（生成用户 ID 之前写入的）补上本机用户 ID */
   if(stampUid()){saveCreditLog();}
+  /* 管理后台手动发放：后台把发放单写入共享存储，创作台读到后按指定类型与有效期入账 */
+  importGrants();
+  window.addEventListener('storage',function(ev){
+    if(ev.key===GRANT_KEY){
+      var n=importGrants();
+      if(n>0&&typeof showToast==='function'){showToast('管理后台已发放 '+n+' 积分，已到账');}
+    }
+  });
 })();
+function importGrants(){
+  var a;
+  try{a=JSON.parse(localStorage.getItem(GRANT_KEY)||'[]');}catch(e){a=[];}
+  if(!Array.isArray(a)){return 0;}
+  var uid=getUid(),got=0,changed=false;
+  a.forEach(function(g){
+    if(!g||g.done){return;}
+    g.done=uid;changed=true;
+    /* 仅入账给本机用户的发放单 */
+    if(g.uid&&g.uid!==uid){return;}
+    var l=grantCredits(g.pts,g.src,'管理后台发放 · '+(g.label||LOT_SRC[g.src]||'赠送积分'),'发放单号 '+(g.id||'')+(grantExpText(g)), 'gift',{exp:(g.exp==null?null:g.exp)});
+    if(l){got+=l.pts;}
+  });
+  if(changed){try{localStorage.setItem(GRANT_KEY,JSON.stringify(a.slice(-100)));}catch(e){}}
+  return got;
+}
+function grantExpText(g){return g&&g.exp?(' · 有效期至 '+fmtExp(g.exp)):'';}
 
 /* 左上角「管理后台」「移动端」：均为独立系统，新标签页打开（后台与创作台同源 localStorage 共享配置） */
 var ADMIN_URL='https://vivicyoo.github.io/daji-ai-platform-Admin-Panel-/';
