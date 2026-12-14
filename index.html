@@ -236,6 +236,38 @@
   .vp-agree.shake{animation:agreeShake .35s;}
   @keyframes agreeShake{0%,100%{transform:translateX(0)}25%{transform:translateX(-3px)}75%{transform:translateX(3px)}}
   .vp-ta{width:100%;padding:9px 11px;border:1px solid var(--gray-200);border-radius:9px;font-family:var(--font);font-size:12.5px;color:var(--ink);resize:vertical;min-height:44px;}
+  /* 商品换色 · 目标花色：三种方式单选，只显示当前方式的输入区 */
+  .opt-chips.rc-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:0;}
+  .opt-chips.rc-modes .opt-chip{justify-content:center;padding:0 6px;}
+  #recolorQuick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:0;}
+  #recolorQuick .opt-chip{justify-content:center;padding:0 6px;}
+  .bg-sec-sub.rc-mode-hint{margin:6px 0 11px;}
+  .rc-pane[hidden]{display:none;}
+  .rc-desc{resize:vertical;min-height:38px;line-height:1.5;}
+  .rc-gen-row{display:flex;align-items:center;gap:10px;margin-top:9px;}
+  .rc-gen{display:inline-flex;align-items:center;gap:6px;padding:7px 14px;border:1px solid var(--purple);background:var(--purple);color:#fff;border-radius:9px;font-size:12.5px;font-weight:600;cursor:pointer;font-family:var(--font);}
+  .rc-gen:hover{filter:brightness(1.06);}
+  .rc-gen.busy{opacity:.75;cursor:default;}
+  .rc-gen.shake,.rc-swatch-list.shake,.vp-ta.shake,.opt-chips.fill-group.shake{animation:bgShake .38s;}
+  .rc-gen-fee{font-size:12px;color:var(--gray-500);}
+  .rc-swatch-list{display:flex;flex-direction:column;gap:8px;margin-top:12px;}
+  .rc-swatch{display:flex;align-items:center;gap:10px;padding:6px;border:1px solid var(--gray-200);border-radius:10px;cursor:pointer;background:#fff;}
+  .rc-swatch:hover{border-color:var(--gray-300);}
+  .rc-swatch.on{border-color:var(--purple);box-shadow:0 0 0 2px rgba(124,77,255,.14);}
+  .rc-swatch img{width:56px;height:56px;border-radius:7px;object-fit:cover;flex:none;border:1px solid rgba(17,24,39,.08);}
+  .rc-swatch-i{flex:1;min-width:0;}
+  .rc-swatch-i b{display:block;font-size:12.5px;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .rc-swatch-i small{font-size:11.5px;color:var(--gray-400);}
+  .rc-swatch-x{flex:none;width:22px;height:22px;border:0;background:none;color:var(--gray-400);cursor:pointer;border-radius:6px;font-size:14px;line-height:22px;}
+  .rc-swatch-x:hover{background:#f3f4f6;color:var(--gray-700);}
+  .rc-swatch-empty{font-size:12px;color:var(--gray-400);padding:4px 2px;}
+  .rc-custom{display:flex;align-items:center;gap:8px;margin-top:10px;padding:7px 9px;border:1px dashed var(--gray-300);border-radius:10px;}
+  .rc-custom.on{border-style:solid;border-color:var(--purple);}
+  .rc-custom-dot{width:16px;height:16px;border-radius:50%;border:1px solid rgba(17,24,39,.18);flex:none;}
+  .rc-custom-l{font-size:12.5px;color:var(--gray-600);white-space:nowrap;}
+  .rc-custom input[type=color]{width:26px;height:26px;padding:0;border:1px solid var(--gray-200);border-radius:7px;background:#fff;cursor:pointer;flex:none;}
+  .rc-custom-in{flex:1;min-width:0;min-height:30px;padding:5px 9px;border:1px solid var(--gray-200);border-radius:8px;font-size:12px;font-family:var(--font);color:var(--ink);}
+  .rc-custom-in.bad{border-color:#dc2626;}
   .vp-ta:focus{outline:none;border-color:var(--purple);}
 
   .vp-opt{padding:0 16px 12px;}
@@ -2210,7 +2242,7 @@
       <div class="tpanel a-amber">
         <div class="tp-head">
           <div class="tp-title">商品换色</div>
-          <div class="tp-sub">按描述替换商品花色与材质，单次生成一张</div>
+          <div class="tp-sub">按所选花色替换商品表面，单次生成一张</div>
         </div>
         <div class="bg-scroll">
           <div class="bg-sec">
@@ -2230,14 +2262,23 @@
             <div class="bg-sec-head">
               <span class="bg-sec-name req">目标花色</span>
             </div>
-            <div class="bg-sec-sub">用一句话描述想要的花色 / 纹理，AI 按描述重绘商品表面，保持形状、光影与细节不变；也可在下方直接上传花色参考图</div>
-            <textarea class="vp-ta" id="recolorDesc" rows="2" placeholder="如「奶油白拼浅灰」「蓝白竖条纹」「原木胡桃色」「米色亚麻纹理」；留空则由 AI 自动匹配同品类热卖花色"></textarea>
-          </div>
-          <div class="bg-sec">
-            <div class="bg-sec-head">
-              <span class="bg-sec-name">常用花色<small style="color:var(--gray-400);font-weight:500">（点选即填入上栏）</small></span>
+            <div class="opt-chips single-group rc-modes" id="recolorModes">
+              <button class="opt-chip" type="button" data-mode="ref" data-tip="上传一张花色或纹理图片，AI 把它的花色迁移到商品上">选择参考图</button>
+              <button class="opt-chip on" type="button" data-mode="swatch" data-tip="点选一个色卡，AI 把商品换成该颜色">选择色卡</button>
+              <button class="opt-chip" type="button" data-mode="desc" data-tip="先用描述生成参考花色，选中一张后再应用到商品">描述生成</button>
             </div>
-            <div class="opt-chips fill-group" id="recolorQuick">
+            <div class="bg-sec-sub rc-mode-hint" id="recolorModeHint">点选一个色卡，AI 把商品换成该颜色</div>
+            <div class="rc-pane" id="recolorPane-ref" hidden>
+              <div class="bg-drop" id="recolorRefDrop">
+                <div class="bg-drop-hint">支持上传JPG/JPEG/PNG格式图片，单张大小25MB以内，尺寸不小于300px</div>
+                <div class="bg-drop-inner" id="recolorRefDropInner">
+                  <span class="plus">+</span>
+                  <span class="t">上传花色参考图</span>
+                </div>
+              </div>
+            </div>
+            <div class="rc-pane" id="recolorPane-swatch">
+              <div class="opt-chips fill-group" id="recolorQuick">
               <button class="opt-chip" type="button" data-p="黑色"><span class="cdot" style="background:#1f2937"></span>黑色</button>
               <button class="opt-chip" type="button" data-p="纯白色"><span class="cdot" style="background:#f9fafb"></span>纯白</button>
               <button class="opt-chip" type="button" data-p="米白色"><span class="cdot" style="background:#f5f0e6"></span>米白</button>
@@ -2247,21 +2288,20 @@
               <button class="opt-chip" type="button" data-p="樱花粉色"><span class="cdot" style="background:#f3c6d1"></span>樱花粉</button>
               <button class="opt-chip" type="button" data-p="原木色木纹"><span class="cdot" style="background:#c9a063"></span>原木色</button>
             </div>
-          </div>
-
-          <!-- 花色参考图 -->
-          <div class="bg-sec">
-            <div class="bg-sec-head">
-              <span class="bg-sec-name">花色参考图<small style="color:var(--gray-400);font-weight:500">（选填）</small></span>
-              <span class="bg-sec-cnt">(<b id="recolorRefCnt">0</b>/1张)</span>
-            </div>
-            <div class="bg-sec-sub">上传一张想要的花色 / 纹理图，AI 把该花色迁移到商品上，保持形状与光影不变；与上方文字描述同时填写时以参考图为准</div>
-            <div class="bg-drop" id="recolorRefDrop">
-              <div class="bg-drop-hint">支持上传JPG/JPEG/PNG格式图片，单张大小25MB以内，尺寸不小于300px</div>
-              <div class="bg-drop-inner" id="recolorRefDropInner">
-                <span class="plus">+</span>
-                <span class="t">上传花色参考图</span>
+              <div class="rc-custom" id="recolorCustomWrap">
+                <span class="rc-custom-dot" id="recolorCustomDot"></span>
+                <span class="rc-custom-l" id="recolorCustomLabel">自定义</span>
+                <input type="color" id="recolorCustomPick" value="#000000" aria-label="色板取色" title="色板取色">
+                <input type="text" id="recolorCustomRgb" class="rc-custom-in" placeholder="输入 RGB，如 30,80,160" maxlength="24" aria-label="自定义 RGB 颜色">
               </div>
+            </div>
+            <div class="rc-pane" id="recolorPane-desc" hidden>
+              <textarea class="vp-ta rc-desc" id="recolorDesc" rows="1" placeholder="如「蓝白竖条纹」「米色亚麻纹理」"></textarea>
+              <div class="rc-gen-row">
+                <button class="rc-gen" type="button" id="recolorSwatchGen"><span id="recolorGenTxt">生成参考花色</span></button>
+                <small class="rc-gen-fee" id="recolorGenFee"></small>
+              </div>
+              <div class="rc-swatch-list" id="recolorSwatchList"></div>
             </div>
           </div>
         </div>
@@ -3808,7 +3848,7 @@ var ADM_DEFAULTS={
     res:{'720p':0,'1080p':10},
     feat:{genSub:5,customBg:5,lip:5,burnSub:5,keepBgm:0}
   },
-  image:{bg:8,whitebg:6,watermark:5,erase:8,oneclick:6,sellpoint:10,tryon:12,scene:10,recolor:8,detail:8,ruler:6,suite:5,itrans:5},
+  image:{bg:8,whitebg:6,watermark:5,erase:8,oneclick:6,sellpoint:10,tryon:12,scene:10,recolor:8,detail:8,ruler:6,suite:5,itrans:5,swatchGen:5},
   oneclickAdd:2,
   packs:[
     {id:'trial', tag:'体验包', price:6,   credits:60,   gift:0},
@@ -3817,7 +3857,7 @@ var ADM_DEFAULTS={
     {id:'create',tag:'创作包', price:198, credits:2400, gift:400},
     {id:'max',   tag:'至尊包', price:498, credits:6200, gift:1500}
   ],
-  global:{firstGift:100, dailyClaim:100, inviteStd:8, inviteCreate:12, inviteMax:15,
+  global:{firstGift:100, dailyClaim:100, inviteStd:8, inviteCreate:12, inviteMax:15, swatchFree:3,
     days:{signin:7, firstGift:90, packGift:365, activity:30}}   /* 赠送积分有效期（天），0 或不填 = 长期有效 */
 };
 function cloneAdm(o){return JSON.parse(JSON.stringify(o));}
@@ -5143,8 +5183,8 @@ function renderCreditRule(body){
       '<tr><td>标尺类型（AI商品标尺图）</td><td>长 × 宽 × 高 / 长 × 宽 / 高度 / 厚度 / 直径 / 周长 / 重量 / 长 × 宽 × 高 + 重量，单选，不额外计费</td></tr>'+
       '<tr><td>标尺数值 / 文本（AI商品标尺图）</td><td>按类型填数值（尺寸单位 cm / mm / inch，重量单位 g / kg / lb），或输入一段白话描述；留空由 AI 自动标注</td></tr>'+
       '<tr><td>标注方式（AI商品标尺图）</td><td>智能生成 / 手绘标尺，单选，必填，默认智能生成；手绘标尺在右侧画布拖拽添加标尺线并逐条输入刻度文字，点击保存输出 1 张标尺图（按 6 积分 / 张计费），不额外加价</td></tr>'+
-      '<tr><td>目标花色（商品换色）</td><td>文字描述想要的花色 / 纹理，另有常用花色可点选填入；留空由 AI 自动匹配</td></tr>'+
-      '<tr><td>花色参考图（商品换色）</td><td>选填，上传想要的花色 / 纹理图片，AI 迁移该花色；与文字描述同时填写时以参考图为准</td></tr>'+
+      '<tr><td>目标花色（商品换色）</td><td>选择参考图 / 选择色卡 / 描述生成，三选一，必填。选择色卡可点选预设色卡，也可输入 RGB 或用色板取色自定义；描述生成需先生成参考花色并选中一种</td></tr>'+
+      '<tr><td>生成参考花色（商品换色 · 描述生成）</td><td>每位用户前 '+(+ADM_CFG.global.swatchFree||0)+' 次免费，之后每次 '+(+ADM_CFG.image.swatchGen||0)+' 积分（点击生成即扣）；生成的参考花色按时间倒序排列，用于换色时不额外计费</td></tr>'+
       '<tr><td>模特参考（试穿试用）</td><td>AI 自动匹配 / 平台模特库（亚洲女模 / 亚洲男模 / 欧美女模 / 童模 / 大码模特）/ 上传我的模特图（第三个），单选，选填，不额外计费</td></tr>'+
       '<tr><td>翻译语种（图片翻译）</td><td>英语 / 阿拉伯语 / 泰语 / 印尼语 / 越南语 / 韩语 / 西班牙语 / 俄语，可多选，每个语种输出 1 张翻译图，按 5 积分 × 语种数计</td></tr>'+
       '<tr><td>实拍背景（一键试用）</td><td>必填，上传实拍的场景背景图，AI 按该场景的光影、透视与材质合成商品试用效果；生成比例与背景图一致，不额外计费</td></tr>'+
@@ -6792,6 +6832,7 @@ function closeUploadMenu(){if(upMenuEl)upMenuEl.classList.remove('open');upMenuC
             if(ph&&SUITE_PLAT_HINTS[c.textContent.trim()]){ph.textContent=SUITE_PLAT_HINTS[c.textContent.trim()];}
           }
           if(key==='tryon'&&modModes&&g===modModes){renderTryonMod();}
+          if(key==='recolor'&&rcModes&&g===rcModes){renderRcMode();}
           if(key==='detail'&&g===detailFormGroup){applyDetailMode();}
           if(key==='erase'){
             var eh=document.getElementById('eraseHint');
@@ -6803,26 +6844,16 @@ function closeUploadMenu(){if(upMenuEl)upMenuEl.classList.remove('open');upMenuC
       });
     });
 
-    /* 常用花色快捷填入（商品换色）：点选写入描述框，再点一次取消 */
+    /* 选择色卡（商品换色）：预设单选；点预设即清除自定义色 */
     var quick=document.getElementById(key+'Quick');
     var desc=document.getElementById(key+'Desc');
-    if(quick&&desc){
+    if(quick){
       quick.querySelectorAll('.opt-chip').forEach(function(c){
         c.addEventListener('click',function(){
-          var on=c.classList.contains('on');
           quick.querySelectorAll('.opt-chip').forEach(function(x){x.classList.remove('on');});
-          if(on){desc.value='';}
-          else{
-            c.classList.add('on');
-            desc.value=c.getAttribute('data-p')||c.textContent.trim();
-          }
+          c.classList.add('on');
+          if(key==='recolor'){clearRcCustom();}
           if(done){done.textContent='';}
-        });
-      });
-      desc.addEventListener('input',function(){
-        var v=desc.value.trim();
-        quick.querySelectorAll('.opt-chip').forEach(function(c){
-          c.classList.toggle('on',!!v&&v===(c.getAttribute('data-p')||''));
         });
       });
     }
@@ -6874,6 +6905,176 @@ function closeUploadMenu(){if(upMenuEl)upMenuEl.classList.remove('open');upMenuC
         });
       });
       renderRefDrop();
+    }
+
+    /* 商品换色 · 目标花色：三种方式切换、色卡自定义颜色、描述生成参考花色（先生成、再选中、后处理） */
+    var rcModes=document.getElementById('recolorModes'),rcHint=document.getElementById('recolorModeHint');
+    var rcPanes={ref:document.getElementById('recolorPane-ref'),swatch:document.getElementById('recolorPane-swatch'),desc:document.getElementById('recolorPane-desc')};
+    var rcPick=document.getElementById('recolorCustomPick'),rcRgb=document.getElementById('recolorCustomRgb');
+    var rcCustomDot=document.getElementById('recolorCustomDot'),rcCustomLabel=document.getElementById('recolorCustomLabel');
+    var rcCustom='';                                            /* 自定义颜色 #RRGGBB；与预设色卡互斥 */
+    function rcMode(){
+      var b=rcModes?rcModes.querySelector('.opt-chip.on'):null;
+      return b?(b.getAttribute('data-mode')||'swatch'):'swatch';
+    }
+    function renderRcMode(){
+      if(!rcModes){return;}
+      var m=rcMode(),b=rcModes.querySelector('.opt-chip.on');
+      Object.keys(rcPanes).forEach(function(k){if(rcPanes[k]){rcPanes[k].hidden=(k!==m);}});
+      if(rcHint){rcHint.textContent=b?(b.getAttribute('data-tip')||''):'';}
+    }
+    function parseRcColor(s){
+      s=String(s||'').trim().toLowerCase();
+      if(/^#[0-9a-f]{3}$/.test(s)){return ('#'+s[1]+s[1]+s[2]+s[2]+s[3]+s[3]).toUpperCase();}
+      if(/^#[0-9a-f]{6}$/.test(s)){return s.toUpperCase();}
+      var m=/^(\d{1,3})\s*[,，\s]\s*(\d{1,3})\s*[,，\s]\s*(\d{1,3})$/.exec(s);
+      if(m){
+        var n=[+m[1],+m[2],+m[3]];
+        if(n.some(function(v){return v>255;})){return '';}
+        return '#'+n.map(function(v){return ('0'+v.toString(16)).slice(-2);}).join('').toUpperCase();
+      }
+      return '';
+    }
+    function renderRcCustom(){
+      if(!rcCustomDot){return;}
+      var on=!!rcCustom;
+      rcCustomDot.style.background=on?rcCustom:'transparent';
+      rcCustomDot.parentNode.classList.toggle('on',on);
+      rcCustomLabel.textContent=on?('自定义 '+rcCustom):'自定义';
+    }
+    function setRcCustom(v){
+      rcCustom=v;
+      if(rcPick){rcPick.value=v;}
+      if(quick){quick.querySelectorAll('.opt-chip').forEach(function(x){x.classList.remove('on');});}
+      renderRcCustom();
+      if(done){done.textContent='';}
+    }
+    function clearRcCustom(){
+      rcCustom='';
+      if(rcPick){rcPick.value='#000000';}
+      if(rcRgb){rcRgb.value='';rcRgb.classList.remove('bad');}
+      renderRcCustom();
+    }
+    if(rcPick){rcPick.addEventListener('input',function(){setRcCustom(rcPick.value.toUpperCase());});}
+    if(rcRgb){
+      rcRgb.addEventListener('input',function(){
+        var v=parseRcColor(rcRgb.value);
+        rcRgb.classList.toggle('bad',!!rcRgb.value.trim()&&!v);
+        if(v){setRcCustom(v);}
+      });
+    }
+    /* 描述生成：先生成参考花色（新的在前），必须选中一种才能开始处理 */
+    var RC_TRIAL_KEY='wb_rc_swatch_trial_v1',RC_SW_KEY='wb_rc_swatch_v1';
+    var rcGen=document.getElementById('recolorSwatchGen'),rcGenTxt=document.getElementById('recolorGenTxt'),rcFee=document.getElementById('recolorGenFee'),rcList=document.getElementById('recolorSwatchList');
+    var rcGenBusy=false,rcSwatches=[],rcSel=-1;
+    try{rcSwatches=JSON.parse(localStorage.getItem(RC_SW_KEY)||'[]');}catch(e){}
+    if(!Array.isArray(rcSwatches)){rcSwatches=[];}
+    function rcTrialUsed(){var n=parseInt(localStorage.getItem(RC_TRIAL_KEY),10);return isNaN(n)?0:Math.max(0,n);}
+    function rcFreeLeft(){return Math.max(0,(+ADM_CFG.global.swatchFree||0)-rcTrialUsed());}
+    function rcGenPrice(){return rcFreeLeft()>0?0:(+ADM_CFG.image.swatchGen||0);}
+    function rcFeeText(){var left=rcFreeLeft();return left>0?('可试用 '+left+' 次'):('消耗 '+(+ADM_CFG.image.swatchGen||0)+' 积分');}
+    function renderRcFee(){if(rcFee){rcFee.textContent=rcFeeText();}}
+    function rcSave(){try{localStorage.setItem(RC_SW_KEY,JSON.stringify(rcSwatches.slice(0,20)));}catch(e){}}
+    function fmtRcTime(t){var d=new Date(t||Date.now()),p=function(n){return ('0'+n).slice(-2);};return p(d.getHours())+':'+p(d.getMinutes());}
+    function renderRcList(){
+      if(!rcList){return;}
+      rcList.innerHTML='';
+      if(!rcSwatches.length){rcList.innerHTML='<div class="rc-swatch-empty">还没有参考花色，输入描述后点击「生成参考花色」</div>';return;}
+      rcSwatches.forEach(function(s,i){
+        var el=document.createElement('div');
+        el.className='rc-swatch'+(i===rcSel?' on':'');
+        el.innerHTML='<img alt="参考花色"><div class="rc-swatch-i"><b></b><small></small></div><button class="rc-swatch-x" type="button" aria-label="删除">×</button>';
+        el.querySelector('img').src=s.src;
+        el.querySelector('b').textContent=s.desc;
+        el.querySelector('small').textContent=fmtRcTime(s.t)+(s.paid?(' · 已扣 '+s.paid+' 积分'):' · 试用');
+        el.addEventListener('click',function(e){
+          if(e.target.closest('.rc-swatch-x')){
+            rcSwatches.splice(i,1);
+            if(rcSel===i){rcSel=-1;}else if(rcSel>i){rcSel--;}
+          }
+          else{rcSel=(rcSel===i)?-1:i;}
+          rcSave();renderRcList();
+          if(done){done.textContent='';}
+        });
+        rcList.appendChild(el);
+      });
+    }
+    /* 参考花色示意图：按描述中的颜色词与花纹词绘制（原型阶段用，接入模型后替换为生成图） */
+    var RC_COLORS={'莫兰迪蓝':'#5b7f9e','樱花粉':'#f3c6d1','焦糖棕':'#8b5e3c','原木色':'#c9a063','胡桃色':'#5d4037','墨绿':'#2f5d4a','藏青':'#1f3a5f','深灰':'#4b5563','浅灰':'#d1d5db','米白':'#f3ecdd','米色':'#f3ecdd','卡其':'#c3b091','驼色':'#b98a5a','藕粉':'#d9b8c4','杏色':'#f5d5b8','黑色':'#1f2937','白色':'#f7f7f5','蓝色':'#5b7f9e','棕色':'#8b5e3c','粉色':'#f3c6d1','红色':'#b42318','绿色':'#3f7d5a','黄色':'#e9c46a','橙色':'#e58a3a','紫色':'#7c5cbf','青色':'#4fa3a5','灰':'#9ca3af','黑':'#1f2937','白':'#f7f7f5','蓝':'#5b7f9e','棕':'#8b5e3c','粉':'#f3c6d1','红':'#b42318','绿':'#3f7d5a','黄':'#e9c46a','橙':'#e58a3a','紫':'#7c5cbf','青':'#4fa3a5'};
+    function rcShade(hex,d){
+      var n=parseInt(hex.slice(1),16),c=function(v){return Math.max(0,Math.min(255,v+d));};
+      return '#'+((c(n>>16&255)<<16)|(c(n>>8&255)<<8)|c(n&255)).toString(16).padStart(6,'0');
+    }
+    function rcColors(text){
+      var rest=text,out=[],keys=Object.keys(RC_COLORS).sort(function(a,b){return b.length-a.length;});
+      keys.forEach(function(k){
+        if(rest.indexOf(k)>=0&&out.indexOf(RC_COLORS[k])<0){out.push(RC_COLORS[k]);rest=rest.split(k).join('');}
+      });
+      return out;
+    }
+    function rcDraw(text){
+      var c=document.createElement('canvas');c.width=240;c.height=240;
+      var x=c.getContext('2d'),cs=rcColors(text),a=cs[0]||'#e8e2d6',b=cs[1]||rcShade(a,-22),i,y,r,q,g;
+      x.fillStyle=a;x.fillRect(0,0,240,240);
+      if(/渐变/.test(text)){g=x.createLinearGradient(0,0,240,240);g.addColorStop(0,a);g.addColorStop(1,b);x.fillStyle=g;x.fillRect(0,0,240,240);}
+      else if(/横条纹/.test(text)){x.fillStyle=b;for(y=0;y<240;y+=30){x.fillRect(0,y,240,15);}}
+      else if(/条纹/.test(text)){x.fillStyle=b;for(i=0;i<240;i+=30){x.fillRect(i,0,15,240);}}
+      else if(/格/.test(text)){x.fillStyle=b;for(i=0;i<240;i+=40){x.fillRect(i,0,20,240);}x.globalAlpha=.5;for(y=0;y<240;y+=40){x.fillRect(0,y,240,20);}x.globalAlpha=1;}
+      else if(/波点|圆点/.test(text)){x.fillStyle=b;for(r=0;r<6;r++){for(q=0;q<6;q++){x.beginPath();x.arc(20+q*40+(r%2)*20,20+r*40,9,0,7);x.fill();}}}
+      else if(/亚麻|纹理|布纹|肌理/.test(text)){x.strokeStyle=b;x.lineWidth=1;x.globalAlpha=.35;for(i=0;i<240;i+=4){x.beginPath();x.moveTo(0,i+.5);x.lineTo(240,i+.5);x.stroke();}x.globalAlpha=.18;for(i=0;i<240;i+=4){x.beginPath();x.moveTo(i+.5,0);x.lineTo(i+.5,240);x.stroke();}x.globalAlpha=1;}
+      else if(/拼/.test(text)&&cs[1]){x.fillStyle=b;x.fillRect(120,0,120,240);}
+      else if(cs[1]){x.fillStyle=b;for(i=0;i<240;i+=30){x.fillRect(i,0,15,240);}}
+      return c.toDataURL('image/png');
+    }
+    function rcTargetText(){
+      var m=rcMode();
+      if(m==='ref'){return '按参考图花色';}
+      if(m==='swatch'){
+        if(rcCustom){return '按自定义色 '+rcCustom;}
+        var c=quick?quick.querySelector('.opt-chip.on'):null;
+        return c?('按色卡「'+c.textContent.trim()+'」'):'';
+      }
+      return (rcSel>=0&&rcSwatches[rcSel])?('按参考花色「'+rcSwatches[rcSel].desc+'」'):'';
+    }
+    if(key==='recolor'&&rcGen){
+      rcGen.addEventListener('click',function(){
+        if(rcGenBusy||running){return;}
+        var t=(desc&&desc.value.trim())||'';
+        if(!t){desc.classList.add('shake');setTimeout(function(){desc.classList.remove('shake');},430);return;}
+        var price=rcGenPrice(),bal=getBalance();
+        if(price>0&&bal<price){
+          var ok=confirm('参考花色免费试用次数已用完，本次生成需要 '+price+' 积分，您当前余额 '+bal+' 积分。\n\n点击「确定」前往充值。');
+          if(ok){setTimeout(function(){setMode('recharge');},0);}
+          return;
+        }
+        rcGenBusy=true;
+        rcGen.classList.add('busy');
+        if(rcGenTxt){rcGenTxt.textContent='生成中…';}
+        var spin=document.createElement('span');spin.className='bg-spin';rcGen.insertBefore(spin,rcGen.firstChild);
+        var paid=0;
+        if(price>0){paid=price;spendCredits(price,'商品换色 · 生成参考花色','描述：'+t);}
+        else{try{localStorage.setItem(RC_TRIAL_KEY,rcTrialUsed()+1);}catch(e){}}
+        setTimeout(function(){
+          if(spin.parentNode){spin.parentNode.removeChild(spin);}
+          rcGen.classList.remove('busy');rcGenBusy=false;
+          if(rcGenTxt){rcGenTxt.textContent='生成参考花色';}
+          rcSwatches.unshift({src:rcDraw(t),desc:t.slice(0,30),t:Date.now(),paid:paid});
+          if(rcSel>=0){rcSel++;}
+          rcSave();renderRcList();renderRcFee();
+        },1500);
+      });
+      preCheck=function(){
+        var m=rcMode();
+        var shake=function(el){if(el){el.classList.add('shake');setTimeout(function(){el.classList.remove('shake');},430);}};
+        if(m==='ref'&&!refUploaded){shake(refDrop);showToast('请上传花色参考图');return false;}
+        if(m==='swatch'&&!rcCustom&&!(quick&&quick.querySelector('.opt-chip.on'))){shake(quick);showToast('请选择一个色卡');return false;}
+        if(m==='desc'){
+          if(!rcSwatches.length){shake(rcGen);showToast('请先生成参考花色');return false;}
+          if(rcSel<0){shake(rcList);showToast('请选择一种参考花色');return false;}
+        }
+        return true;
+      };
+      renderRcMode();renderRcCustom();renderRcFee();renderRcList();
     }
 
     /* 一键试用：实拍背景第二上传位（必填，与商品图一起提交） */
@@ -7074,7 +7275,7 @@ function closeUploadMenu(){if(upMenuEl)upMenuEl.classList.remove('open');upMenuC
                     :(key==='detail')?detailLogTxt(n,amt)
                     :langGroup?('AI卖点图 '+getLangs()+' 个语种'+(getRatio()?' · '+getRatio():'')+' · '+amt+' 积分')
                     :(rulerGroup?('AI商品标尺图 '+getRulerType()+' · '+(rulerSpec()||'按商品比例自动标注')+(handLines&&handLines.length?(' · 手绘 '+handLines.length+' 条'):'')+' · '+n+' 张 · '+amt+' 积分')
-                    :(quick?('商品换色 · '+(refUploaded?'按参考图花色':((desc&&desc.value.trim())||'AI 自动匹配同品类热卖花色'))+' · 1 张 · '+amt+' 积分')
+                    :(quick?('商品换色 · '+rcTargetText()+' · 1 张 · '+amt+' 积分')
                     :('生成扣减 · '+amt+' 积分')));
           spendCredits(amt,IMG_NAMES[key],logTxt);
           if(GEN_RESULT[key]){
@@ -7089,7 +7290,7 @@ function closeUploadMenu(){if(upMenuEl)upMenuEl.classList.remove('open');upMenuC
             else if(key==='scene'){done.innerHTML='<span class="done">已生成 '+n+' 张试用图 · 已扣 '+amt+' 积分</span>';}
             else if(key==='itrans'){done.innerHTML='<span class="done">已生成 '+getLangs()+' 张翻译图（'+getLangs()+' 个语种）· 已扣 '+amt+' 积分</span>';}
             else if(langGroup){done.innerHTML='<span class="done">已生成 '+getLangs()+' 张图（'+getLangs()+' 个语种）· 已扣 '+amt+' 积分</span>';}
-            else if(quick){done.innerHTML='<span class="done">'+(refUploaded?'已按参考图换色':'已换成「'+((desc&&desc.value.trim())||'AI 自动匹配花色')+'」')+' · 已扣 '+amt+' 积分</span>';}
+            else if(quick){done.innerHTML='<span class="done">已'+rcTargetText()+'换色 · 已扣 '+amt+' 积分</span>';}
             else if(key==='detail'){done.innerHTML='<span class="done">已生成 '+n+' 张细节图 · 已扣 '+amt+' 积分</span>';}
             else{done.innerHTML='<span class="done">已完成 · 已扣 '+amt+' 积分</span>';}
           }
