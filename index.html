@@ -239,8 +239,9 @@
   /* 商品换色 · 目标花色：三种方式单选，只显示当前方式的输入区 */
   .opt-chips.rc-modes{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:0;}
   .opt-chips.rc-modes .opt-chip{justify-content:center;padding:0 6px;}
-  #recolorQuick{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-top:0;}
-  #recolorQuick .opt-chip{justify-content:center;padding:0 4px;white-space:nowrap;}
+  #recolorQuick{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:8px;margin-top:0;}
+  #recolorQuick .opt-chip{justify-content:center;padding:0 6px;white-space:nowrap;gap:5px;}
+  #recolorQuick .opt-chip .cdot{width:10px;height:10px;flex:none;}
   .bg-sec-sub.rc-mode-hint{margin:6px 0 11px;}
   .rc-pane[hidden]{display:none;}
   .rc-desc{resize:vertical;min-height:38px;line-height:1.5;}
@@ -267,7 +268,7 @@
   .rc-custom-top{display:flex;align-items:center;gap:8px;}
   .rc-custom-dot{width:16px;height:16px;border-radius:50%;border:1px solid rgba(17,24,39,.18);flex:none;}
   .rc-custom-t{font-size:12.5px;color:var(--gray-600);white-space:nowrap;}
-  .rc-custom-l{font-size:11.5px;color:var(--gray-400);white-space:nowrap;font-variant-numeric:tabular-nums;min-height:15px;}
+  .rc-custom-in.hex{text-transform:uppercase;letter-spacing:.3px;}
   .rc-custom input[type=color]{width:30px;height:30px;padding:0;border:1px solid var(--gray-200);border-radius:7px;background:#fff;cursor:pointer;flex:none;}
   .rc-custom-in{width:100%;min-width:0;min-height:30px;padding:5px 9px;border:1px solid var(--gray-200);border-radius:8px;font-size:12px;font-family:var(--font);color:var(--ink);}
   .rc-custom-in.bad{border-color:#dc2626;}
@@ -355,13 +356,31 @@
   .credits-pop-x{flex:none;width:22px;height:22px;border-radius:6px;border:none;background:var(--gray-100);color:var(--gray-500);font-size:14px;line-height:1;cursor:pointer;font-family:inherit;padding:0;display:flex;align-items:center;justify-content:center;transition:background .12s;}
   .credits-pop-x:hover{background:var(--gray-200);color:var(--ink);}
   .credits-pop-balance{display:flex;align-items:baseline;gap:6px;margin-top:10px;}
-  /* 积分有效期提示：有 3 天内到期的积分时黄色警示，否则用浅色说明最近到期时间 */
-  .credits-pop-exp{display:none;margin-top:9px;padding:8px 11px;border-radius:9px;font-size:12px;line-height:1.55;background:var(--gray-50);color:var(--gray-600);border:1px solid var(--gray-100);}
-  .credits-pop-exp.show{display:flex;align-items:center;gap:4px;}
-  .credits-pop-exp>span:first-child{flex:1;min-width:0;}
-  .credits-pop-exp.warn .wb-tip-i{color:#b45309;}
-  .credits-pop-exp.warn{background:#fffbeb;color:#b45309;border-color:#fde68a;}
-  .credits-pop-exp b{font-weight:700;}
+  /* 积分构成：逐笔列出「类型 · 剩余 · 到期时间」，3 天内到期的标黄 */
+  .credits-pop-exp{display:none;margin-top:10px;border-radius:10px;background:var(--gray-50);border:1px solid var(--gray-100);overflow:hidden;}
+  .credits-pop-exp.show{display:block;}
+  .credits-pop.wide .credits-pop-exp{display:none;}   /* 明细页用下方完整的「积分构成」卡 */
+  .cp-lots-h{display:flex;align-items:center;gap:4px;padding:7px 11px 4px;font-size:11.5px;color:var(--gray-500);}
+  .cp-lots-h span{flex:1;}
+  .cp-lot{display:flex;align-items:center;gap:8px;padding:5px 11px;font-size:12px;color:var(--gray-600);}
+  .cp-lot:last-child{padding-bottom:9px;}
+  .cp-lot-n{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .cp-lot b{font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;}
+  .cp-lot-e{font-size:11.5px;color:var(--gray-400);white-space:nowrap;}
+  .cp-lot.warn b,.cp-lot.warn .cp-lot-e{color:#b45309;}
+  .cp-lot.warn .cp-lot-e{font-weight:600;}
+  .cp-lots-more{display:block;width:100%;text-align:left;padding:2px 11px 8px;border:0;background:none;font-size:11.5px;font-weight:600;color:var(--purple);cursor:pointer;font-family:inherit;}
+  .cs-lots{border:1px solid var(--gray-100);border-radius:12px;padding:10px 14px 6px;margin-bottom:12px;background:#fff;}
+  .cs-lots-h{display:flex;align-items:center;gap:4px;font-size:13px;font-weight:700;color:var(--ink);margin-bottom:4px;}
+  .cs-lots-h span{flex:1;}
+  .cs-lot-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--gray-100);font-size:12.5px;color:var(--gray-600);}
+  .cs-lot-row .n{flex:1;min-width:0;}
+  .cs-lot-row .r{width:72px;text-align:right;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;}
+  .cs-lot-row .e{width:110px;text-align:right;font-size:12px;color:var(--gray-400);white-space:nowrap;}
+  .cs-lot-row.warn .r,.cs-lot-row.warn .e{color:#b45309;}
+  .cs-split{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;}
+  .cs-split span{font-size:11px;padding:1px 8px;border-radius:999px;background:var(--gray-100);color:var(--gray-500);}
+  .cs-split span.soon{background:#fffbeb;color:#b45309;}
   .credits-pop-balance b{font-size:30px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;}
   .credits-pop-balance small{font-size:12.5px;color:var(--gray-400);}
   .credits-pop-claim{margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px;background:var(--purple-50);border-radius:12px;}
@@ -2290,13 +2309,13 @@
             </div>
             <div class="rc-pane" id="recolorPane-swatch">
               <div class="opt-chips fill-group" id="recolorQuick">
-              <button class="opt-chip" type="button" data-p="经典黑">经典黑</button>
-              <button class="opt-chip" type="button" data-p="奶油白">奶油白</button>
-              <button class="opt-chip" type="button" data-p="商务蓝">商务蓝</button>
-              <button class="opt-chip" type="button" data-p="活力橙">活力橙</button>
-              <button class="opt-chip" type="button" data-p="中国红">中国红</button>
-              <button class="opt-chip" type="button" data-p="军绿色">军绿色</button>
-              <button class="opt-chip" type="button" data-p="莫兰迪灰">莫兰迪灰</button>
+              <button class="opt-chip" type="button" data-p="经典黑"><span class="cdot" style="background:#1f2329"></span>经典黑</button>
+              <button class="opt-chip" type="button" data-p="奶油白"><span class="cdot" style="background:#fbf3e4"></span>奶油白</button>
+              <button class="opt-chip" type="button" data-p="商务蓝"><span class="cdot" style="background:#274f8f"></span>商务蓝</button>
+              <button class="opt-chip" type="button" data-p="活力橙"><span class="cdot" style="background:#ff7a1a"></span>活力橙</button>
+              <button class="opt-chip" type="button" data-p="中国红"><span class="cdot" style="background:#cf2a1f"></span>中国红</button>
+              <button class="opt-chip" type="button" data-p="军绿色"><span class="cdot" style="background:#4f5d3a"></span>军绿色</button>
+              <button class="opt-chip" type="button" data-p="莫兰迪灰"><span class="cdot" style="background:#a8a39d"></span>莫兰迪灰</button>
             </div>
               <div class="rc-custom" id="recolorCustomWrap">
                 <div class="rc-custom-top">
@@ -2305,7 +2324,7 @@
                   <span class="rc-custom-t">自定义颜色</span>
                 </div>
                 <input type="text" id="recolorCustomRgb" class="rc-custom-in" placeholder="输入 RGB，如 30,80,160" maxlength="24" aria-label="自定义 RGB 颜色">
-                <span class="rc-custom-l" id="recolorCustomLabel"></span>
+                <input type="text" id="recolorCustomHex" class="rc-custom-in" placeholder="输入色号，如 #1E50A0" maxlength="7" autocapitalize="characters" spellcheck="false" aria-label="自定义色号">
               </div>
             </div>
             <div class="rc-pane" id="recolorPane-desc" hidden>
@@ -4182,7 +4201,7 @@ function spendCredits(amt,name,detail){
   creditHolds.push({ts:Date.now(),parts:parts});
   if(creditHolds.length>5){creditHolds.shift();}
   setBalance(lotsTotal());
-  logCredit('minus',-amt,name,detail);
+  logCredit('minus',-amt,name,detail,{lots:parts.map(function(p){return {src:p.src,pts:+p.pts,exp:p.exp?(+p.exp):null};})});
 }
 /* ================= KEFU 客服链接（在线客服：与本页所有 cs-link 元素绑定） ================= */
 var KEFU_URL='https://cs-im.chinamarket.cn/buyer/4178779707388102201?tenant=T0001&ios=OPEN_INNER_PAGE&daji_userName=18800259285&daji_host=www.chinamarket.cn&sdk=1.0.4&auto_action=platform&daji_token=eyJhbGciOiJSUzI1NiJ9.eyJqdGkiOiI0MTc2ODg3ODcxNjQ2MzAxNTAxIiwiaWF0IjoxNzg5NzQyNjk2fQ.shrA-5MfV6MP21pK6cAY0KpdnN7ClbFZ09Ja72AxxbAl08MNPL8sseK3KbksDJTUn5fhFFZjL2UvTRSWQQpPOaeSCJaVns4UMwujmbfr6nOj-OlMiGphD7NTigSv_T6ow9dbB1fXvKqS6iSytA_Ft9dt74quuM_VFyI87Dnpk_vu-2KXivQHhK958DxwQVbj4gXywF-gcTboXX5LNgMoX8rz_MAPTejTvw5h7yb-gbDVOoXvr6yTe1WCI2HKqBL5JGimEU0OvdzsL4Rh0npm4ncBXarvhQIYTmXFdoFKXB9Jd7XJIlF9kW6Kb5_JqiZH0j6iugHx-Hhg8zKuCj8QXQ';
@@ -5075,22 +5094,52 @@ var CS_ICONS={
   refund:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.95"/></svg>',
   gift:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/></svg>'
 };
+/* 积分构成：按「类型 + 到期时间」合并成一笔，先到期的排前面 */
+function lotGroups(){
+  var g={},out=[];
+  creditLots.forEach(function(l){
+    if(!(+l.remain>0)){return;}
+    var k=(l.src||'legacy')+'|'+(l.exp||'');
+    if(!g[k]){g[k]={src:l.src||'legacy',name:LOT_SRC[l.src]||'积分',remain:0,exp:l.exp?(+l.exp):null};out.push(g[k]);}
+    g[k].remain+=+l.remain;
+  });
+  out.sort(function(a,b){return (a.exp||Infinity)-(b.exp||Infinity);});
+  return out;
+}
+function lotExpText(exp){return exp?fmtExp(exp)+' 到期':'长期有效';}
+function isLotSoon(exp,now){return !!exp&&(+exp-(now||Date.now())<=3*86400000);}
 function renderExpireHint(){
   var el=document.getElementById('popExpire');
   if(!el){return;}
-  var now=Date.now(),soon=0,soonExp=null,timed=0,nearest=null;
-  creditLots.forEach(function(l){
-    if(+l.remain>0&&l.exp){
-      timed+=+l.remain;
-      if(nearest==null||+l.exp<nearest){nearest=+l.exp;}
-      if(+l.exp-now<=3*86400000){soon+=+l.remain;if(soonExp==null||+l.exp<soonExp){soonExp=+l.exp;}}
-    }
+  var gs=lotGroups(),now=Date.now(),MAX=3;
+  if(!gs.length){el.className='credits-pop-exp';el.textContent='';return;}
+  /* 弹层逐笔列出「哪类积分 · 多少 · 何时到期」，扣减顺序收进提示按钮 */
+  var h='<div class="cp-lots-h"><span>积分构成 · 按到期时间</span>'+wbTipIcon('生成时优先扣用先到期的积分；购买积分长期有效')+'</div>';
+  gs.slice(0,MAX).forEach(function(g){
+    h+='<div class="cp-lot'+(isLotSoon(g.exp,now)?' warn':'')+'"><span class="cp-lot-n">'+g.name+'</span><b>'+g.remain.toLocaleString()+'</b><span class="cp-lot-e">'+lotExpText(g.exp)+'</span></div>';
   });
-  /* 弹层只留一句到期提示；扣减顺序等说明收进提示按钮 */
-  var tip=wbTipIcon('生成时优先扣用先到期的积分，购买积分长期有效');
-  if(soon>0){el.className='credits-pop-exp show warn';el.innerHTML='<span><b>'+soon+'</b> 积分将于 '+fmtExp(soonExp)+' 到期，请尽快使用</span>'+tip;}
-  else if(timed>0){el.className='credits-pop-exp show';el.innerHTML='<span>含限时积分 <b>'+timed+'</b>，最近 '+fmtExp(nearest)+' 到期</span>'+tip;}
-  else{el.className='credits-pop-exp';el.textContent='';}
+  if(gs.length>MAX){h+='<button type="button" class="cp-lots-more" id="cpLotsMore">还有 '+(gs.length-MAX)+' 类 · 查看全部 ›</button>';}
+  el.className='credits-pop-exp show';el.innerHTML=h;
+  var more=document.getElementById('cpLotsMore');
+  if(more){more.addEventListener('click',function(e){e.stopPropagation();openStmtPop();});}
+}
+function renderLotsCard(){
+  var gs=lotGroups(),now=Date.now();
+  if(!gs.length){return '';}
+  var h='<div class="cs-lots"><div class="cs-lots-h"><span>积分构成</span>'+wbTipIcon('生成时优先扣用先到期的积分；购买积分长期有效')+'</div>';
+  gs.forEach(function(g){
+    h+='<div class="cs-lot-row'+(isLotSoon(g.exp,now)?' warn':'')+'"><span class="n">'+g.name+'</span><span class="r">'+g.remain.toLocaleString()+'</span><span class="e">'+lotExpText(g.exp)+'</span></div>';
+  });
+  return h+'</div>';
+}
+/* 某笔消耗分别从哪些积分里扣了多少 */
+function lotSplitHtml(e){
+  if(!e||!e.lots||!e.lots.length){return '';}
+  var now=Date.now(),s='';
+  e.lots.forEach(function(p){
+    s+='<span class="'+(isLotSoon(p.exp,now)?'soon':'')+'">'+(LOT_SRC[p.src]||'积分')+' −'+(+p.pts)+'</span>';
+  });
+  return '<div class="cs-split">'+s+'</div>';
 }
 function fmtTime(iso){
   var d=new Date(iso);var p=function(n){return ('0'+n).slice(-2);};
@@ -5110,7 +5159,7 @@ function renderCreditStmt(){
     if(!groups[key])groups[key]=[];
     groups[key].push(e);
   });
-  var html='';
+  var html=renderLotsCard();
   Object.keys(groups).forEach(function(day){
     html+='<div class="cs-day">'+day+'</div>';
     groups[day].forEach(function(e){
@@ -5119,7 +5168,7 @@ function renderCreditStmt(){
       html+='<div class="cs-row">'+
         '<div class="ic '+cls+'">'+(CS_ICONS[e.type]||CS_ICONS.minus)+'</div>'+
         '<div class="main"><div class="n">'+(e.name||'积分变动')+'</div>'+
-          '<div class="d">'+fmtTime(e.t)+(e.detail?' · '+e.detail:'')+(e.exp?' · 有效期至 '+fmtExp(e.exp):'')+'</div></div>'+
+          '<div class="d">'+fmtTime(e.t)+(e.detail?' · '+e.detail:'')+(e.exp?' · 有效期至 '+fmtExp(e.exp):'')+'</div>'+lotSplitHtml(e)+'</div>'+
         '<div class="v '+cls+'">'+val+'</div></div>';
     });
   });
@@ -6926,8 +6975,8 @@ function closeUploadMenu(){if(upMenuEl)upMenuEl.classList.remove('open');upMenuC
     /* 商品换色 · 目标花色：三种方式切换、色卡自定义颜色、描述生成参考花色（先生成、再选中、后处理） */
     var rcModes=document.getElementById('recolorModes'),rcHint=document.getElementById('recolorModeHint');
     var rcPanes={ref:document.getElementById('recolorPane-ref'),swatch:document.getElementById('recolorPane-swatch'),desc:document.getElementById('recolorPane-desc')};
-    var rcPick=document.getElementById('recolorCustomPick'),rcRgb=document.getElementById('recolorCustomRgb');
-    var rcCustomDot=document.getElementById('recolorCustomDot'),rcCustomLabel=document.getElementById('recolorCustomLabel');
+    var rcPick=document.getElementById('recolorCustomPick'),rcRgb=document.getElementById('recolorCustomRgb'),rcHex=document.getElementById('recolorCustomHex');
+    var rcCustomDot=document.getElementById('recolorCustomDot');
     var rcCustom='';                                            /* 自定义颜色 #RRGGBB；与预设色卡互斥 */
     function rcMode(){
       var b=rcModes?rcModes.querySelector('.opt-chip.on'):null;
@@ -6957,9 +7006,7 @@ function closeUploadMenu(){if(upMenuEl)upMenuEl.classList.remove('open');upMenuC
       rcCustomDot.style.background=on?rcCustom:'transparent';
       var wrap=rcCustomDot.closest?rcCustomDot.closest('.rc-custom'):rcCustomDot.parentNode;
       if(wrap){wrap.classList.toggle('on',on);}
-      var rgb='';
-      if(on){rgb=parseInt(rcCustom.slice(1,3),16)+', '+parseInt(rcCustom.slice(3,5),16)+', '+parseInt(rcCustom.slice(5,7),16);}
-      rcCustomLabel.textContent=on?('RGB '+rgb+' · '+rcCustom):'';
+      if(rcHex&&rcHex.value.toUpperCase()!==rcCustom){rcHex.value=rcCustom;rcHex.classList.remove('bad');}
     }
     function setRcCustom(v){
       rcCustom=v;
@@ -6972,6 +7019,7 @@ function closeUploadMenu(){if(upMenuEl)upMenuEl.classList.remove('open');upMenuC
       rcCustom='';
       if(rcPick){rcPick.value='#000000';}
       if(rcRgb){rcRgb.value='';rcRgb.classList.remove('bad');}
+      if(rcHex){rcHex.value='';rcHex.classList.remove('bad');}
       renderRcCustom();
     }
     if(rcPick){rcPick.addEventListener('input',function(){setRcCustom(rcPick.value.toUpperCase());});}
@@ -6979,6 +7027,16 @@ function closeUploadMenu(){if(upMenuEl)upMenuEl.classList.remove('open');upMenuC
       rcRgb.addEventListener('input',function(){
         var v=parseRcColor(rcRgb.value);
         rcRgb.classList.toggle('bad',!!rcRgb.value.trim()&&!v);
+        if(v){setRcCustom(v);}
+      });
+    }
+    if(rcHex){
+      rcHex.classList.add('hex');
+      rcHex.addEventListener('input',function(){
+        var raw=rcHex.value.trim();
+        if(/^[0-9a-f]{6}$/i.test(raw)){raw='#'+raw;}
+        var v=parseRcColor(raw);
+        rcHex.classList.toggle('bad',!!(raw&&!v));
         if(v){setRcCustom(v);}
       });
     }
@@ -7777,7 +7835,7 @@ function stampUid(){
   logCredit=function(type,v,name,detail,meta){
     var r=rawLog.apply(this,arguments);
     var e=creditLog[0];   /* 最新一条在最前 */
-    if(e&&meta){if(meta.exp!=null){e.exp=meta.exp;}if(meta.src){e.src=meta.src;}}
+    if(e&&meta){if(meta.exp!=null){e.exp=meta.exp;}if(meta.src){e.src=meta.src;}if(meta.lots){e.lots=meta.lots;}}
     stampUid();saveCreditLog();
     return r;
   };
