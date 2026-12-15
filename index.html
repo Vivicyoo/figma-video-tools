@@ -357,7 +357,7 @@
   .credits-pop-balance{display:flex;align-items:baseline;gap:6px;margin-top:10px;}
   /* 积分构成：逐笔列出「类型 · 剩余 · 到期时间」，3 天内到期的标黄 */
   /* 积分构成：每类积分一张统计卡（大数字 + 类型 + 到期时间），3 天内到期的换暖色 */
-  .credits-pop-exp{display:none;margin-top:12px;}
+  .credits-pop-exp{display:none;}
   .credits-pop-exp.show{display:block;}
   .credits-pop.wide .credits-pop-exp{display:none;}   /* 明细页用下方完整的「积分构成」卡组 */
   /* 积分构成：一类积分一行（等高横条）——左：类型 + 到期；中：剩余数；右：使用进度 + 已用/总量 */
@@ -382,6 +382,15 @@
   .cp-exp-row{display:flex;flex-wrap:wrap;gap:2px 10px;padding:2px 2px 0;font-size:11.5px;color:var(--gray-400);}
   .cp-exp-row b{color:var(--gray-500);font-weight:600;}
   .cp-lots-more{border:0;background:none;text-align:right;font-size:11.5px;font-weight:600;color:var(--purple);cursor:pointer;font-family:inherit;padding:2px 0 0;}
+  /* 「积分构成」折叠面板：默认收起，点标题展开；右侧摘要 = 类型数，有 3 天内到期的积分时改为黄色提醒 */
+  .cp-fold-h{display:flex;align-items:center;gap:6px;width:100%;padding:8px 11px;border:1px solid var(--gray-100);border-radius:10px;background:var(--gray-50);font-family:inherit;font-size:12.5px;font-weight:600;color:var(--ink);cursor:pointer;text-align:left;}
+  .cp-fold-h:hover{border-color:var(--gray-200);}
+  .cp-fold-h .sum{margin-left:auto;font-size:11.5px;font-weight:500;color:var(--gray-400);white-space:nowrap;}
+  .cp-fold-h .sum.warn{color:#b45309;font-weight:600;}
+  .cp-fold-h svg{width:13px;height:13px;color:var(--gray-400);flex:none;transition:transform .2s;}
+  .cp-fold.open .cp-fold-h svg{transform:rotate(90deg);}
+  .cp-fold-b{display:none;padding:8px 0 0;}
+  .cp-fold.open .cp-fold-b{display:block;}
   .cs-split{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;}
   .cs-split span{font-size:11px;padding:1px 8px;border-radius:999px;background:var(--gray-100);color:var(--gray-500);}
   .cs-split span.soon{background:#fffbeb;color:#b45309;}
@@ -5139,29 +5148,42 @@ function expiredCardHtml(g){
     '<div class="l"><span class="nm">'+g.name+'</span><span class="exp">'+fmtExp(g.exp)+' 已过期</span></div>'+
     '<b class="rm">'+(+g.expired).toLocaleString()+'</b><span class="state">不参与扣减</span></div>';
 }
+var LOTS_OPEN=false;   /* 「积分构成」折叠状态：默认收起，展开后本次浏览内保持 */
+document.addEventListener('click',function(e){
+  var h=e.target.closest?e.target.closest('.cp-fold-h'):null;
+  if(!h){return;}
+  var f=h.parentNode;LOTS_OPEN=!f.classList.contains('open');f.classList.toggle('open',LOTS_OPEN);
+});
+/* 折叠面板外壳：标题行 + 展开内容 */
+function foldLotsHtml(gs,ex,now,body){
+  var soon=0;gs.forEach(function(g){if(isLotSoon(g.exp,now)){soon+=+g.remain;}});
+  var sum=soon>0?'<span class="sum warn">'+soon.toLocaleString()+' 积分即将到期</span>':'<span class="sum">'+gs.length+' 类积分</span>';
+  return '<div class="cp-fold'+(LOTS_OPEN?' open':'')+'"><button type="button" class="cp-fold-h" aria-expanded="'+(LOTS_OPEN?'true':'false')+'">积分构成'+sum+
+    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button><div class="cp-fold-b">'+body+'</div></div>';
+}
 function renderExpireHint(){
   var el=document.getElementById('popExpire');
   if(!el){return;}
   var gs=lotGroups(),ex=expiredGroups(),now=Date.now(),MAX=4;
   if(!gs.length&&!ex.length){el.className='credits-pop-exp';el.textContent='';return;}
-  /* 弹层：一类积分一行（等高横条，带使用进度）；超过 4 类时其余进明细页看；过期积分压成一行 */
-  var h='<div class="cp-lots">';
+  /* 弹层：默认收起；展开后一类积分一行（等高横条，带使用进度），超过 4 类时其余进明细页看；过期积分压成一行 */
+  var h='<div class="cp-lots" style="margin-bottom:12px">';
   gs.slice(0,MAX).forEach(function(g){h+=lotCardHtml(g,now);});
   if(gs.length>MAX){h+='<button type="button" class="cp-lots-more" id="cpLotsMore">还有 '+(gs.length-MAX)+' 类 · 查看全部 ›</button>';}
   if(ex.length){
     h+='<div class="cp-exp-row">已过期 '+ex.slice(0,2).map(function(g){return '<span><b>'+g.name+' '+(+g.expired).toLocaleString()+'</b>（'+fmtExp(g.exp)+' 到期）</span>';}).join('')+(ex.length>2?' 等 '+ex.length+' 笔':'')+'</div>';
   }
-  el.className='credits-pop-exp show';el.innerHTML=h+'</div>';
+  el.className='credits-pop-exp show';el.innerHTML=foldLotsHtml(gs,ex,now,h)+'</div>';
   var more=document.getElementById('cpLotsMore');
   if(more){more.addEventListener('click',function(e){e.stopPropagation();openStmtPop();});}
 }
 function renderLotsCard(){
   var gs=lotGroups(),ex=expiredGroups(),now=Date.now();
   if(!gs.length&&!ex.length){return '';}
-  var h='<div class="cp-lots" style="margin-bottom:14px">';
+  var h='<div class="cp-lots" style="margin-bottom:2px">';
   gs.forEach(function(g){h+=lotCardHtml(g,now);});
   ex.slice(0,6).forEach(function(g){h+=expiredCardHtml(g);});
-  return h+'</div>';
+  return '<div style="margin-bottom:14px">'+foldLotsHtml(gs,ex,now,h+'</div>')+'</div>';
 }
 /* 某笔消耗分别从哪些积分里扣了多少 */
 function lotSplitHtml(e){
