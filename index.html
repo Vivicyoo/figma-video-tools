@@ -1178,14 +1178,18 @@
   .rn-inp::placeholder{color:var(--gray-300);font-weight:500;}
   .rn-unit{display:flex;align-items:center;gap:10px;margin-top:11px;}
   .rn-unit-lb{font-size:12px;font-weight:600;color:var(--gray-600);flex:none;}
-  /* 模特库（试穿试用 · 模特参考） */
-  .mod-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(88px,1fr));gap:9px;margin-top:11px;}
-  .mod-card{position:relative;border:1.5px solid var(--gray-200);border-radius:10px;overflow:hidden;background:#fff;padding:0;cursor:pointer;transition:.16s;}
-  .mod-card img{width:100%;aspect-ratio:3/4;object-fit:cover;display:block;}
-  .mod-card .mod-name{position:absolute;left:0;right:0;bottom:0;padding:14px 6px 4px;font-size:10.5px;font-weight:600;color:#fff;text-align:center;background:linear-gradient(180deg,transparent,rgba(17,24,39,.72));}
+  /* 模板库（试穿试用 · 模特参考）：分类横滑 tabs + 模板网格 */
+  .mod-grid{display:block;}
+  .tpl-tabs{display:flex;gap:6px;margin-top:11px;padding-bottom:4px;overflow-x:auto;scrollbar-width:none;}
+  .tpl-tabs::-webkit-scrollbar{display:none;}
+  .tpl-tab{flex:none;height:30px;padding:0 13px;border-radius:8px;border:0;background:var(--gray-50);color:var(--gray-600);font-family:inherit;font-size:12.5px;font-weight:600;cursor:pointer;white-space:nowrap;}
+  .tpl-tab.on{background:linear-gradient(135deg,var(--acc-50),#f3e8ff);color:var(--acc);}
+  .tpl-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;}
+  .mod-card{position:relative;border:1.5px solid var(--gray-200);border-radius:9px;overflow:hidden;background:#fff;padding:0;cursor:pointer;transition:.16s;aspect-ratio:4/3;}
+  .mod-card img{width:100%;height:100%;object-fit:cover;display:block;}
+  .mod-card .mod-name{position:absolute;left:5px;top:5px;max-width:calc(100% - 10px);padding:2px 6px;border-radius:5px;background:rgba(255,255,255,.92);color:var(--ink);font-size:10.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
   .mod-card:hover{border-color:var(--gray-300);}
   .mod-card.on{border-color:var(--acc);box-shadow:0 0 0 2.5px var(--acc-50);}
-  .mod-card.on::before{content:"✓";position:absolute;top:5px;right:5px;width:18px;height:18px;border-radius:50%;background:var(--acc);color:#fff;font-size:11px;font-weight:700;display:flex;align-items:center;justify-content:center;}
 
   /* 右侧画布示例卡 */
   .th-card{width:270px;flex:none;border-radius:16px;padding:18px 16px 16px;text-align:center;box-shadow:0 2px 12px rgba(17,24,39,.05);}
@@ -2155,13 +2159,10 @@
             </div>
             <div class="opt-chips single-group opt-cards" id="tryonModModes">
               <button class="opt-chip opt-card on" type="button" data-mode="AI 自动匹配"><span class="oc-t">AI 自动匹配</span><span class="oc-d">无需指定模特，AI 依据商品品类自动匹配模特身材与姿态</span></button>
-              <button class="opt-chip opt-card" type="button" data-mode="平台模特库"><span class="oc-t">平台模特库</span><span class="oc-d">从平台模特库中选择模特，按所选模特生成试穿效果</span></button>
+              <button class="opt-chip opt-card" type="button" data-mode="平台模板库"><span class="oc-t">平台模板库</span><span class="oc-d">从平台模板库中选择模板，按所选模板生成试穿效果</span></button>
               <div class="mod-grid" id="tryonModLib" style="display:none">
-                <button class="mod-card" type="button" data-n="亚洲女模"><img src="images/web/m-female-asian.png" alt=""><span class="mod-name">亚洲女模</span></button>
-                <button class="mod-card" type="button" data-n="亚洲男模"><img src="images/web/m-male-asian.png" alt=""><span class="mod-name">亚洲男模</span></button>
-                <button class="mod-card" type="button" data-n="欧美女模"><img src="images/web/m-female-west.png" alt=""><span class="mod-name">欧美女模</span></button>
-                <button class="mod-card" type="button" data-n="童模"><img src="images/web/m-kid.png" alt=""><span class="mod-name">童模</span></button>
-                <button class="mod-card" type="button" data-n="大码模特"><img src="images/web/m-plus.png" alt=""><span class="mod-name">大码模特</span></button>
+                <div class="tpl-tabs" id="tryonTplTabs"></div>
+                <div class="tpl-grid" id="tryonTplGrid"></div>
               </div>
               <button class="opt-chip opt-card" type="button" data-mode="上传我的模特图"><span class="oc-t">上传我的模特图</span><span class="oc-d">按上传的模特图生成试穿效果，请确保已取得肖像授权</span></button>
               <div class="bg-drop" id="tryonModDrop" style="display:none">
@@ -5295,7 +5296,7 @@ function renderCreditRule(body){
       '<tr><td>标注方式（AI商品标尺图）</td><td>智能生成 / 手绘标尺，单选，必填，默认智能生成；手绘标尺在右侧画布拖拽添加标尺线并逐条输入刻度文字，点击保存输出 1 张标尺图（按 6 积分 / 张计费），不额外加价</td></tr>'+
       '<tr><td>目标花色（商品换色）</td><td>选择参考图 / 选择色卡 / 描述生成，三选一，必填。选择色卡可点选预设色卡，也可输入 RGB 或用色板取色自定义；描述生成需先生成参考花色并选中一种</td></tr>'+
       '<tr><td>生成参考花色（商品换色 · 描述生成）</td><td>每位用户前 '+(+ADM_CFG.global.swatchFree||0)+' 次免费，之后每次 '+(+ADM_CFG.image.swatchGen||0)+' 积分（点击生成即扣）；生成的参考花色按时间倒序排列，用于换色时不额外计费</td></tr>'+
-      '<tr><td>模特参考（试穿试用）</td><td>AI 自动匹配 / 平台模特库（亚洲女模 / 亚洲男模 / 欧美女模 / 童模 / 大码模特）/ 上传我的模特图（第三个），单选，选填，不额外计费</td></tr>'+
+      '<tr><td>模特参考（试穿试用）</td><td>AI 自动匹配 / 平台模板库（上身试用 / 下身试穿 / 全身试穿 / 头部试戴 / 手持商品 / 手臂试戴 / 耳部试戴 / 面部试戴）/ 上传我的模特图（第三个），单选，选填，不额外计费</td></tr>'+
       '<tr><td>翻译语种（图片翻译）</td><td>英语 / 阿拉伯语 / 泰语 / 印尼语 / 越南语 / 韩语 / 西班牙语 / 俄语，可多选，每个语种输出 1 张翻译图，按 5 积分 × 语种数计</td></tr>'+
       '<tr><td>实拍背景（一键试用）</td><td>必填，上传实拍的场景背景图，AI 按该场景的光影、透视与材质合成商品试用效果；生成比例与背景图一致，不额外计费</td></tr>'+
       '<tr><td>电商套图</td><td>套图模块：白底主图 / 场景展示图 / 卖点信息图 / 细节特写图 / 尺寸标注图 / 模特展示图 / 多角度展示 / 包装展示图，可多选；目标平台：AI 通用 / Amazon / TikTok Shop / TEMU / 速卖通 / Shopee / 独立站，单选</td></tr>'+
@@ -7269,12 +7270,42 @@ function closeUploadMenu(){if(upMenuEl)upMenuEl.classList.remove('open');upMenuC
       renderBgDrop();
     }
 
-    /* 模特参考（试穿试用）：AI 自动匹配 / 上传我的模特图 / 平台模特库 */
+    /* 模特参考（试穿试用）：AI 自动匹配 / 上传我的模特图 / 平台模板库 */
     var modModes=document.getElementById(key+'ModModes');
     var modDrop=document.getElementById(key+'ModDrop');
     var modInner=document.getElementById(key+'ModDropInner');
     var modLib=document.getElementById(key+'ModLib');
     var modUploaded=false, modName='', modSrc='', modFileName='';
+    /* 平台模板库：分类与模板清单（原型示意；缩略图暂用模特示例图轮换） */
+    var TRYON_TPLS={'上身试用':['儿童上衣1','儿童上衣2','儿童上衣3','医用器材1','医用器材2','单肩包1','单肩包2','双肩包3','双肩包4','女士上衣2','女式上衣1','女式上衣3','康复仪器1','按摩仪器1','男士上衣1','男士上衣2','秋衣2','筋膜枪2'],
+      '下身试穿':['休闲裤1','牛仔裤1','半身裙1','运动裤1'],
+      '全身试穿':['连衣裙1','运动套装1','连体裤1','休闲套装1'],
+      '头部试戴':['鸭舌帽1','渔夫帽1','发箍1','安全帽1'],
+      '手持商品':['水杯1','手机1','吹风机1','保温壶1'],
+      '手臂试戴':['智能手表1','手链1','护腕1','手镯1'],
+      '耳部试戴':['耳环1','耳机1','耳钉1'],
+      '面部试戴':['眼镜1','太阳镜1','口罩1']};
+    var TPL_IMGS=['images/web/m-female-asian.png','images/web/m-male-asian.png','images/web/m-female-west.png','images/web/m-kid.png','images/web/m-plus.png'];
+    var tplCat='上身试用',tplIdx=0;
+    function renderTryonTpl(){
+      var tabs=document.getElementById(key+'TplTabs'),grid=document.getElementById(key+'TplGrid');
+      if(!tabs||!grid){return;}
+      tabs.innerHTML='';grid.innerHTML='';
+      Object.keys(TRYON_TPLS).forEach(function(c){
+        var b=document.createElement('button');b.type='button';b.className='tpl-tab'+(c===tplCat?' on':'');b.textContent=c;
+        b.addEventListener('click',function(){tplCat=c;modName='';renderTryonTpl();renderPts();});
+        tabs.appendChild(b);
+      });
+      (TRYON_TPLS[tplCat]||[]).forEach(function(n,i){
+        var on=modName===(tplCat+' · '+n);
+        var el=document.createElement('button');el.type='button';el.className='mod-card'+(on?' on':'');
+        el.innerHTML='<img alt=""><span class="mod-name"></span>';
+        el.querySelector('img').src=TPL_IMGS[(tplIdx+i)%TPL_IMGS.length];
+        el.querySelector('.mod-name').textContent=n;
+        el.addEventListener('click',function(){modName=on?'':(tplCat+' · '+n);renderTryonTpl();renderPts();});
+        grid.appendChild(el);
+      });
+    }
     function tryonMode(){
       if(!modModes){return '';}
       var on=modModes.querySelector('.opt-chip.on');
@@ -7284,7 +7315,7 @@ function closeUploadMenu(){if(upMenuEl)upMenuEl.classList.remove('open');upMenuC
       if(!modModes){return;}
       var m=tryonMode();
       if(modDrop){modDrop.style.display=(m==='上传我的模特图')?'':'none';}
-      if(modLib){modLib.style.display=(m==='平台模特库')?'grid':'none';}
+      if(modLib){modLib.style.display=(m==='平台模板库')?'block':'none';}
       renderPts();
     }
     if(key==='tryon'&&modModes){
@@ -7334,16 +7365,9 @@ function closeUploadMenu(){if(upMenuEl)upMenuEl.classList.remove('open');upMenuC
           renderModDrop();
         });
       });
-      /* 模特库单选，可再点取消 */
+      /* 模板库：单选，可再点取消；切换分类清空已选 */
       if(modLib){
-        modLib.querySelectorAll('.mod-card').forEach(function(card){
-          card.addEventListener('click',function(){
-            var on=card.classList.contains('on');
-            modLib.querySelectorAll('.mod-card').forEach(function(x){x.classList.remove('on');});
-            if(on){modName='';}
-            else{card.classList.add('on');modName=card.getAttribute('data-n')||card.querySelector('.mod-name').textContent;}
-          });
-        });
+        renderTryonTpl();
       }
       renderModDrop();
     }
@@ -7406,7 +7430,7 @@ function closeUploadMenu(){if(upMenuEl)upMenuEl.classList.remove('open');upMenuC
           var logTxt=(key==='suite')?('电商套图 '+getPlat()+' · '+getMods()+' 模块'+(detailOn()?' + 详情页 3 张':'')+' · '+(getRatio()||'1:1')+' · '+getLangs()+' 语种 · '+amt+' 积分')
                     :(key==='itrans')?('图片翻译 · '+getLangs()+' 个语种 · '+getLangs()+' 张 · '+amt+' 积分')
                     :(key==='scene')?('一键试用 · 商品融入实拍背景 · '+n+' 张 · '+amt+' 积分')
-                    :(key==='tryon')?('试穿试用 · '+(tryonMode()==='上传我的模特图'?'我的模特图':tryonMode()==='平台模特库'?('模特库 · '+(modName||'未选')):'AI 自动匹配模特')+' · '+n+' 张 · '+amt+' 积分')
+                    :(key==='tryon')?('试穿试用 · '+(tryonMode()==='上传我的模特图'?'我的模特图':tryonMode()==='平台模板库'?('模板库 · '+(modName||'未选')):'AI 自动匹配模特')+' · '+n+' 张 · '+amt+' 积分')
                     :(key==='detail')?detailLogTxt(n,amt)
                     :langGroup?('AI卖点图 '+getLangs()+' 个语种'+(getRatio()?' · '+getRatio():'')+' · '+amt+' 积分')
                     :(rulerGroup?('AI商品标尺图 '+getRulerType()+' · '+(rulerSpec()||'按商品比例自动标注')+(handLines&&handLines.length?(' · 手绘 '+handLines.length+' 条'):'')+' · '+n+' 张 · '+amt+' 积分')
