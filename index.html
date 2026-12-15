@@ -262,6 +262,7 @@
   .rc-swatch-x{flex:none;width:22px;height:22px;border:0;background:none;color:var(--gray-400);cursor:pointer;border-radius:6px;font-size:14px;line-height:22px;}
   .rc-swatch-x:hover{background:#f3f4f6;color:var(--gray-700);}
   .rc-swatch-empty{font-size:12px;color:var(--gray-400);padding:4px 2px;}
+  .rc-swatch-more{width:100%;padding:7px 0;border:1px dashed var(--gray-200);border-radius:9px;background:none;font-family:inherit;font-size:12px;font-weight:600;color:var(--purple);cursor:pointer;}
   /* 自定义颜色：一行 = 「自定义」选项 + 色板取色 + 色号输入 */
   .rc-custom{display:flex;align-items:center;gap:8px;margin-top:10px;}
   .rc-custom-chip{height:31px;padding:0 13px;border-radius:8px;background:#f5f6fa;border:1px solid transparent;font-size:12.5px;font-weight:600;color:var(--gray-600);font-family:var(--font);cursor:pointer;white-space:nowrap;flex:none;transition:.16s;}
@@ -354,12 +355,12 @@
   .credits-pop-link.is-primary:hover{background:#6d28d9;text-decoration:none;}
   .credits-pop-x{flex:none;width:22px;height:22px;border-radius:6px;border:none;background:var(--gray-100);color:var(--gray-500);font-size:14px;line-height:1;cursor:pointer;font-family:inherit;padding:0;display:flex;align-items:center;justify-content:center;transition:background .12s;}
   .credits-pop-x:hover{background:var(--gray-200);color:var(--ink);}
-  .credits-pop-balance{display:flex;align-items:baseline;gap:6px;margin-top:10px;}
+  .credits-pop-balance{display:flex;align-items:center;gap:6px;margin-top:10px;}
+  .credits-pop-balance b{align-self:center;}
   /* 积分构成：逐笔列出「类型 · 剩余 · 到期时间」，3 天内到期的标黄 */
   /* 积分构成：每类积分一张统计卡（大数字 + 类型 + 到期时间），3 天内到期的换暖色 */
   .credits-pop-exp{display:none;}
-  .credits-pop-exp.show{display:block;}
-  .credits-pop.wide .credits-pop-exp{display:none;}   /* 明细页用下方完整的「积分构成」卡组 */
+  .credits-pop-exp.show{display:block;margin-top:12px;}
   /* 积分构成：一类积分一行（等高横条）——左：类型 + 到期；中：剩余数；右：使用进度 + 已用/总量 */
   .cp-lots{display:flex;flex-direction:column;gap:6px;}
   .cp-lot{display:grid;grid-template-columns:minmax(0,1fr) auto 64px auto;align-items:center;gap:10px;min-width:0;padding:8px 12px;border-radius:10px;background:var(--gray-50);border:1px solid var(--gray-100);}
@@ -382,15 +383,13 @@
   .cp-exp-row{display:flex;flex-wrap:wrap;gap:2px 10px;padding:2px 2px 0;font-size:11.5px;color:var(--gray-400);}
   .cp-exp-row b{color:var(--gray-500);font-weight:600;}
   .cp-lots-more{border:0;background:none;text-align:right;font-size:11.5px;font-weight:600;color:var(--purple);cursor:pointer;font-family:inherit;padding:2px 0 0;}
-  /* 「积分构成」折叠面板：默认收起，点标题展开；右侧摘要 = 类型数，有 3 天内到期的积分时改为黄色提醒 */
-  .cp-fold-h{display:flex;align-items:center;gap:6px;width:100%;padding:8px 11px;border:1px solid var(--gray-100);border-radius:10px;background:var(--gray-50);font-family:inherit;font-size:12.5px;font-weight:600;color:var(--ink);cursor:pointer;text-align:left;}
-  .cp-fold-h:hover{border-color:var(--gray-200);}
-  .cp-fold-h .sum{margin-left:auto;font-size:11.5px;font-weight:500;color:var(--gray-400);white-space:nowrap;}
-  .cp-fold-h .sum.warn{color:#b45309;font-weight:600;}
+  /* 「积分构成」入口：放在可用积分同一行右侧，默认收起，点击展开下方构成；有 3 天内到期的积分时左侧显示黄色提醒 */
+  .credits-pop-balance{justify-content:flex-start;flex-wrap:wrap;}
+  .cp-fold-warn{font-size:11.5px;font-weight:600;color:#b45309;white-space:nowrap;}
+  .cp-fold-h{display:inline-flex;align-items:center;gap:2px;margin-left:auto;padding:2px 0;border:0;background:none;font-family:inherit;font-size:12.5px;font-weight:600;color:var(--ink);cursor:pointer;white-space:nowrap;}
+  .cp-fold-h:hover{color:var(--purple);}
   .cp-fold-h svg{width:13px;height:13px;color:var(--gray-400);flex:none;transition:transform .2s;}
-  .cp-fold.open .cp-fold-h svg{transform:rotate(90deg);}
-  .cp-fold-b{display:none;padding:8px 0 0;}
-  .cp-fold.open .cp-fold-b{display:block;}
+  .cp-fold-h[aria-expanded="true"] svg{transform:rotate(90deg);}
   .cs-split{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px;}
   .cs-split span{font-size:11px;padding:1px 8px;border-radius:999px;background:var(--gray-100);color:var(--gray-500);}
   .cs-split span.soon{background:#fffbeb;color:#b45309;}
@@ -2361,8 +2360,8 @@
       <div class="tcanvas">
         <div class="th-card t-amber">
           <span class="th-tag">商品换色</span>
-          <div class="th-title">换成想要的花色</div>
-          <div class="th-sub">描述花色或传参考图 · 单次 1 张</div>
+          <div class="th-title">一键焕新商品花色</div>
+          <div class="th-sub">描述、参考图、色卡任选</div>
           <div class="th-shot">
             <img src="images/web/t-recolor.png" alt="">
           </div>
@@ -3310,7 +3309,7 @@
       </div>
       <button class="credits-pop-x" id="creditsPopX" aria-label="关闭">×</button>
     </div>
-    <div class="credits-pop-balance"><b id="popBalance">125</b><small>可用积分</small></div>
+    <div class="credits-pop-balance"><b id="popBalance">125</b><small>可用积分</small><span class="cp-fold-warn" id="popLotsWarn"></span><button type="button" class="cp-fold-h" id="popLotsToggle" aria-expanded="false">积分构成<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button></div>
     <div class="credits-pop-exp" id="popExpire"></div>
     <div class="credits-pop-claim">
       <div class="l">每日签到领取<small id="claimHint">每日可领 +100 积分</small></div>
@@ -5152,38 +5151,31 @@ var LOTS_OPEN=false;   /* 「积分构成」折叠状态：默认收起，展开
 document.addEventListener('click',function(e){
   var h=e.target.closest?e.target.closest('.cp-fold-h'):null;
   if(!h){return;}
-  var f=h.parentNode;LOTS_OPEN=!f.classList.contains('open');f.classList.toggle('open',LOTS_OPEN);
+  LOTS_OPEN=h.getAttribute('aria-expanded')!=='true';
+  renderExpireHint();
 });
-/* 折叠面板外壳：标题行 + 展开内容 */
-function foldLotsHtml(gs,ex,now,body){
-  var soon=0;gs.forEach(function(g){if(isLotSoon(g.exp,now)){soon+=+g.remain;}});
-  var sum=soon>0?'<span class="sum warn">'+soon.toLocaleString()+' 积分即将到期</span>':'<span class="sum">'+gs.length+' 类积分</span>';
-  return '<div class="cp-fold'+(LOTS_OPEN?' open':'')+'"><button type="button" class="cp-fold-h" aria-expanded="'+(LOTS_OPEN?'true':'false')+'">积分构成'+sum+
-    '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button><div class="cp-fold-b">'+body+'</div></div>';
-}
 function renderExpireHint(){
   var el=document.getElementById('popExpire');
   if(!el){return;}
-  var gs=lotGroups(),ex=expiredGroups(),now=Date.now(),MAX=4;
-  if(!gs.length&&!ex.length){el.className='credits-pop-exp';el.textContent='';return;}
-  /* 弹层：默认收起；展开后一类积分一行（等高横条，带使用进度），超过 4 类时其余进明细页看；过期积分压成一行 */
+  var gs=lotGroups(),ex=expiredGroups(),now=Date.now();
+  var wide=document.getElementById('creditsPop').classList.contains('wide'),MAX=wide?1e9:4;
+  var tg=document.getElementById('popLotsToggle'),wn=document.getElementById('popLotsWarn'),has=gs.length>0||ex.length>0;
+  if(tg){tg.style.display=has?'':'none';tg.setAttribute('aria-expanded',LOTS_OPEN?'true':'false');}
+  if(wn){
+    var soon=0;gs.forEach(function(g){if(isLotSoon(g.exp,now)){soon+=+g.remain;}});
+    wn.textContent=soon>0?soon.toLocaleString()+' 积分即将到期':'';wn.style.display=soon>0?'':'none';
+  }
+  if(!has){el.className='credits-pop-exp';el.textContent='';return;}
+  /* 弹层与明细页共用：点「积分构成」展开，一类积分一行（等高横条，带使用进度），超过 4 类时其余进明细页看；过期积分压成一行 */
   var h='<div class="cp-lots" style="margin-bottom:12px">';
   gs.slice(0,MAX).forEach(function(g){h+=lotCardHtml(g,now);});
-  if(gs.length>MAX){h+='<button type="button" class="cp-lots-more" id="cpLotsMore">还有 '+(gs.length-MAX)+' 类 · 查看全部 ›</button>';}
+  if(gs.length>MAX&&!document.getElementById('creditsPop').classList.contains('wide')){h+='<button type="button" class="cp-lots-more" id="cpLotsMore">还有 '+(gs.length-MAX)+' 类 · 查看全部 ›</button>';}
   if(ex.length){
     h+='<div class="cp-exp-row">已过期 '+ex.slice(0,2).map(function(g){return '<span><b>'+g.name+' '+(+g.expired).toLocaleString()+'</b>（'+fmtExp(g.exp)+' 到期）</span>';}).join('')+(ex.length>2?' 等 '+ex.length+' 笔':'')+'</div>';
   }
-  el.className='credits-pop-exp show';el.innerHTML=foldLotsHtml(gs,ex,now,h)+'</div>';
+  el.className='credits-pop-exp'+(LOTS_OPEN?' show':'');el.innerHTML=h+'</div>';
   var more=document.getElementById('cpLotsMore');
   if(more){more.addEventListener('click',function(e){e.stopPropagation();openStmtPop();});}
-}
-function renderLotsCard(){
-  var gs=lotGroups(),ex=expiredGroups(),now=Date.now();
-  if(!gs.length&&!ex.length){return '';}
-  var h='<div class="cp-lots" style="margin-bottom:2px">';
-  gs.forEach(function(g){h+=lotCardHtml(g,now);});
-  ex.slice(0,6).forEach(function(g){h+=expiredCardHtml(g);});
-  return '<div style="margin-bottom:14px">'+foldLotsHtml(gs,ex,now,h+'</div>')+'</div>';
 }
 /* 某笔消耗分别从哪些积分里扣了多少 */
 function lotSplitHtml(e){
@@ -5212,7 +5204,7 @@ function renderCreditStmt(){
     if(!groups[key])groups[key]=[];
     groups[key].push(e);
   });
-  var html=renderLotsCard();
+  var html='';
   Object.keys(groups).forEach(function(day){
     html+='<div class="cs-day">'+day+'</div>';
     groups[day].forEach(function(e){
@@ -5334,6 +5326,7 @@ function openCreditsPop(){
   refreshClaimUI();
   pop.classList.remove('wide');
   pop.classList.add('open');
+  renderExpireHint();
 }
 function openStmtPop(){
   closeMenus();
@@ -5345,6 +5338,7 @@ function openStmtPop(){
   renderCreditStmt();
   pop.classList.add('wide');
   pop.classList.add('open');
+  renderExpireHint();
 }
 function closeCreditsPop(){
   var pop=document.getElementById('creditsPop');
@@ -7098,7 +7092,7 @@ function closeUploadMenu(){if(upMenuEl)upMenuEl.classList.remove('open');upMenuC
     /* 描述生成：先生成参考花色（新的在前），必须选中一种才能开始处理 */
     var RC_TRIAL_KEY='wb_rc_swatch_trial_v1',RC_SW_KEY='wb_rc_swatch_v1';
     var rcGen=document.getElementById('recolorSwatchGen'),rcGenTxt=document.getElementById('recolorGenTxt'),rcFee=document.getElementById('recolorGenFee'),rcList=document.getElementById('recolorSwatchList');
-    var rcGenBusy=false,rcSwatches=[],rcSel=-1;
+    var rcGenBusy=false,rcSwatches=[],rcSel=-1,RC_LIST_MAX=5,rcListOpen=false;
     try{rcSwatches=JSON.parse(localStorage.getItem(RC_SW_KEY)||'[]');}catch(e){}
     if(!Array.isArray(rcSwatches)){rcSwatches=[];}
     function rcTrialUsed(){var n=parseInt(localStorage.getItem(RC_TRIAL_KEY),10);return isNaN(n)?0:Math.max(0,n);}
@@ -7108,11 +7102,13 @@ function closeUploadMenu(){if(upMenuEl)upMenuEl.classList.remove('open');upMenuC
     function renderRcFee(){if(rcFee){rcFee.textContent=rcFeeText();}}
     function rcSave(){try{localStorage.setItem(RC_SW_KEY,JSON.stringify(rcSwatches.slice(0,20)));}catch(e){}}
     function fmtRcTime(t){var d=new Date(t||Date.now()),p=function(n){return ('0'+n).slice(-2);};return p(d.getHours())+':'+p(d.getMinutes());}
+    /* 参考花色历史：超过 5 条自动折叠，点「展开」才显示其余 */
     function renderRcList(){
       if(!rcList){return;}
       rcList.innerHTML='';
       if(!rcSwatches.length){rcList.innerHTML='<div class="rc-swatch-empty">还没有参考花色，输入描述后点击「生成参考花色」</div>';return;}
-      rcSwatches.forEach(function(s,i){
+      var n=rcSwatches.length,shown=rcListOpen?n:Math.min(n,RC_LIST_MAX);
+      rcSwatches.slice(0,shown).forEach(function(s,i){
         var el=document.createElement('div');
         el.className='rc-swatch'+(i===rcSel?' on':'');
         el.innerHTML='<img alt="参考花色"><div class="rc-swatch-i"><b></b><small></small></div><button class="rc-swatch-x" type="button" aria-label="删除">×</button>';
@@ -7130,6 +7126,13 @@ function closeUploadMenu(){if(upMenuEl)upMenuEl.classList.remove('open');upMenuC
         });
         rcList.appendChild(el);
       });
+      if(n>RC_LIST_MAX){
+        var tg=document.createElement('button');
+        tg.type='button';tg.className='rc-swatch-more';
+        tg.textContent=rcListOpen?'收起':('展开更多 '+n+' 条 ⌄');
+        tg.addEventListener('click',function(){rcListOpen=!rcListOpen;renderRcList();});
+        rcList.appendChild(tg);
+      }
     }
     /* 参考花色示意图：按描述中的颜色词与花纹词绘制（原型阶段用，接入模型后替换为生成图） */
     var RC_COLORS={'莫兰迪蓝':'#5b7f9e','樱花粉':'#f3c6d1','焦糖棕':'#8b5e3c','原木色':'#c9a063','胡桃色':'#5d4037','墨绿':'#2f5d4a','藏青':'#1f3a5f','深灰':'#4b5563','浅灰':'#d1d5db','米白':'#f3ecdd','米色':'#f3ecdd','卡其':'#c3b091','驼色':'#b98a5a','藕粉':'#d9b8c4','杏色':'#f5d5b8','黑色':'#1f2937','白色':'#f7f7f5','蓝色':'#5b7f9e','棕色':'#8b5e3c','粉色':'#f3c6d1','红色':'#b42318','绿色':'#3f7d5a','黄色':'#e9c46a','橙色':'#e58a3a','紫色':'#7c5cbf','青色':'#4fa3a5','灰':'#9ca3af','黑':'#1f2937','白':'#f7f7f5','蓝':'#5b7f9e','棕':'#8b5e3c','粉':'#f3c6d1','红':'#b42318','绿':'#3f7d5a','黄':'#e9c46a','橙':'#e58a3a','紫':'#7c5cbf','青':'#4fa3a5'};
