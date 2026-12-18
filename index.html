@@ -338,17 +338,12 @@
   .credit-plus-fab svg{width:10px;height:10px;stroke-width:3.2;}
   .credits-pop{position:fixed;top:64px;right:18px;width:320px;background:#fff;border-radius:14px;box-shadow:0 18px 48px rgba(17,24,39,.18);border:1px solid var(--gray-200);z-index:80;display:none;overflow:hidden;}
   .credits-pop.open{display:block;animation:popIn .18s ease;}
-  .credits-pop.wide{top:50%;left:50%;right:auto;transform:translate(-50%,-50%);width:680px;max-width:calc(100vw - 36px);max-height:calc(100vh - 80px);}
-  .credits-pop.wide.open{animation:popInWide .22s ease;}
-  @keyframes popInWide{from{opacity:0;transform:translate(-50%,calc(-50% + 8px)) scale(.97);}to{opacity:1;transform:translate(-50%,-50%) scale(1);}}
   @keyframes popIn{from{opacity:0;transform:translateY(-6px);}to{opacity:1;transform:none;}}
-  .credits-pop-head{padding:16px 16px 14px;background:#fff;border-bottom:1px solid transparent;position:relative;}
-  .credits-pop.wide .credits-pop-head{border-bottom-color:var(--gray-100);}
+  .credits-pop-head{padding:16px 16px 14px;background:#fff;position:relative;}
   .credits-pop-top{display:flex;align-items:center;gap:8px;}
   .credits-pop-title{display:flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:var(--ink);flex:1;white-space:nowrap;}
   .credits-pop-title svg{width:15px;height:15px;color:var(--purple);}
   .credits-pop-links{display:flex;align-items:center;gap:10px;flex:none;white-space:nowrap;}
-  .credits-pop.wide .credits-pop-links{display:none;}
   .credits-pop-link{font-size:12.5px;font-weight:600;color:var(--purple);cursor:pointer;white-space:nowrap;}
   .credits-pop-link:hover{text-decoration:underline;}
   .credits-pop-link.is-primary{background:var(--purple);color:#fff;padding:5px 12px;border-radius:999px;font-size:12px;line-height:1;font-weight:600;transition:background .12s;}
@@ -382,7 +377,6 @@
   .cp-lot.expired .state{font-size:11.5px;font-weight:600;color:var(--gray-400);white-space:nowrap;}
   .cp-exp-row{display:flex;flex-wrap:wrap;gap:2px 10px;padding:2px 2px 0;font-size:11.5px;color:var(--gray-400);}
   .cp-exp-row b{color:var(--gray-500);font-weight:600;}
-  .cp-lots-more{border:0;background:none;text-align:right;font-size:11.5px;font-weight:600;color:var(--purple);cursor:pointer;font-family:inherit;padding:2px 0 0;}
   /* 「积分构成」入口：放在可用积分同一行右侧，默认收起，点击展开下方构成；有 3 天内到期的积分时左侧显示黄色提醒 */
   .credits-pop-balance{justify-content:flex-start;flex-wrap:wrap;}
   .cp-fold-warn{font-size:11.5px;font-weight:600;color:#b45309;white-space:nowrap;}
@@ -395,18 +389,22 @@
   .cs-split span.soon{background:#fffbeb;color:#b45309;}
   .credits-pop-balance b{font-size:30px;font-weight:800;color:var(--ink);font-variant-numeric:tabular-nums;}
   .credits-pop-balance small{font-size:12.5px;color:var(--gray-400);}
-  .credits-pop-claim{margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:12px;background:var(--purple-50);border-radius:12px;}
-  .credits-pop.wide .credits-pop-claim{display:none;}
-  .credits-pop-claim .l{font-size:13px;color:var(--ink);font-weight:600;min-width:0;}
-  .credits-pop-claim .l small{display:flex;align-items:center;gap:2px;font-size:11.5px;color:var(--gray-500);font-weight:400;margin-top:2px;}
+  .credits-pop-claim{margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:10px 10px 10px 12px;background:var(--purple-50);border-radius:12px;}
+  .credits-pop-claiminfo{flex:1;min-width:0;border:0;background:none;padding:0;text-align:left;font-family:inherit;cursor:pointer;}
+  .credits-pop-claiminfo .l{display:flex;align-items:center;gap:6px;font-size:13px;color:var(--ink);font-weight:600;min-width:0;white-space:nowrap;}
+  .credits-pop-claiminfo .l em{font-style:normal;font-size:11.5px;font-weight:600;color:var(--purple);}
+  .credits-pop-claiminfo:hover .l em{text-decoration:underline;}
+  .credits-pop-claiminfo .s{display:flex;align-items:center;gap:2px;font-size:11.5px;color:var(--gray-500);margin-top:2px;white-space:nowrap;}
+  .cp-dots{display:flex;gap:3px;margin-top:7px;}
+  .cp-dots i{flex:1;height:4px;border-radius:999px;background:#e2dcf5;position:relative;}
+  .cp-dots i.on{background:var(--purple);}
+  .cp-dots i.mile::after{content:"";position:absolute;top:-3px;left:50%;transform:translateX(-50%);width:3px;height:3px;border-radius:50%;background:#c7bfe8;}
+  .cp-dots i.on.mile::after{background:var(--purple);}
   .credits-pop-claimbtn{height:32px;padding:0 12px;border-radius:9px;background:#fff;border:1px solid #d9d4f3;color:var(--purple);font-size:12.5px;font-weight:700;display:inline-flex;align-items:center;gap:4px;flex:none;white-space:nowrap;}
   .credits-pop-claimbtn span{white-space:nowrap;}
   .credits-pop-claimbtn:hover{background:#faf9ff;}
   .credits-pop-claimbtn:disabled,.credits-pop-claimbtn.done{background:var(--gray-100);color:var(--gray-500);cursor:not-allowed;border-color:var(--gray-200);}
   .credits-pop-claimbtn svg{width:12px;height:12px;}
-  .credits-pop-body{display:none;overflow-y:auto;padding:14px 16px;}
-  .credits-pop.wide .credits-pop-body{display:block;max-height:min(680px,calc(100vh - 240px));}
-  .credits-pop:not(.wide) .credits-pop-head{border-bottom:none;}
   .credits-rule{padding:12px 14px;}
   .credits-rule h4{font-size:12.5px;font-weight:700;color:var(--gray-600);margin-bottom:6px;}
   .credits-rule table{width:100%;font-size:12px;border-collapse:collapse;}
@@ -416,6 +414,67 @@
   .credits-rule table td{font-variant-numeric:tabular-nums;}
   .credits-rule .formula{font-size:12px;color:var(--gray-500);background:var(--gray-50);padding:8px 10px;border-radius:7px;margin-top:8px;line-height:1.55;}
   .credits-rule .formula code{background:#fff;padding:1px 5px;border-radius:4px;color:var(--purple);font-weight:600;border:1px solid var(--gray-200);}
+  /* ===== 签到打卡弹窗（连续打卡 · 累计积分 · 连签奖励 · 打卡日历） ===== */
+  .ck-modal{width:400px;max-width:100%;max-height:calc(100vh - 40px);display:flex;flex-direction:column;background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 22px 56px rgba(15,23,42,.22);animation:popIn .2s ease;}
+  .ck-head{position:relative;flex:none;padding:20px 22px 38px;color:#fff;background:linear-gradient(150deg,#8F86E6 0%,#7F77DD 50%,#5B51C4 100%);}
+  .ck-head::before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;top:-130px;right:-60px;background:radial-gradient(circle,rgba(255,255,255,.3),rgba(255,255,255,0) 68%);}
+  .ck-head-t{position:relative;z-index:1;text-align:center;font-size:17px;font-weight:800;letter-spacing:.02em;}
+  .ck-x{position:absolute;top:12px;right:12px;z-index:2;width:28px;height:28px;border-radius:50%;border:0;background:rgba(255,255,255,.22);color:#fff;font-size:18px;line-height:1;cursor:pointer;font-family:inherit;transition:background .12s;}
+  .ck-x:hover{background:rgba(255,255,255,.4);}
+  .ck-body{flex:1 1 auto;min-height:0;overflow-y:auto;padding:0 20px;}
+  .ck-stats{display:flex;gap:10px;margin-top:-24px;}
+  .ck-stat{flex:1;min-width:0;padding:12px 14px;border-radius:12px;background:var(--purple-50);border:1px solid #e6e1f8;}
+  .ck-stat .num{font-size:22px;font-weight:800;color:var(--purple);line-height:1.1;font-variant-numeric:tabular-nums;}
+  .ck-stat .num small{font-size:12px;font-weight:700;margin-left:2px;}
+  .ck-stat .lbl{margin-top:3px;font-size:11.5px;color:var(--gray-500);}
+  .ck-bonus{margin-top:12px;padding:11px 13px 12px;border-radius:12px;background:var(--purple-50);border:1px solid #e6e1f8;}
+  .ck-bonus-top{display:flex;justify-content:space-between;align-items:center;gap:8px;}
+  .ck-bonus-t{display:flex;align-items:center;gap:4px;font-size:12.5px;font-weight:700;color:var(--ink);}
+  .ck-bonus-next{font-size:12px;font-weight:600;color:var(--purple);text-align:right;}
+  .ck-dots{display:flex;gap:5px;margin-top:9px;}
+  .ck-dots i{flex:1;height:6px;border-radius:999px;background:#e2dcf5;position:relative;}
+  .ck-dots i.on{background:var(--purple);}
+  .ck-dots i.mile::after{content:"";position:absolute;top:-3px;left:50%;transform:translateX(-50%);width:4px;height:4px;border-radius:50%;background:#c7bfe8;}
+  .ck-dots i.on.mile::after{background:var(--purple);}
+  .ck-cal-t{display:flex;justify-content:space-between;align-items:baseline;margin:16px 2px 10px;font-size:13px;font-weight:700;color:var(--ink);}
+  .ck-cal-t .hint{font-size:11.5px;font-weight:500;color:var(--gray-400);}
+  .ck-cal-nav{display:flex;align-items:center;justify-content:space-between;margin-bottom:8px;}
+  .ck-cal-title{font-size:13px;font-weight:700;color:var(--ink);font-variant-numeric:tabular-nums;}
+  .ck-cal-arrows{display:flex;gap:6px;}
+  .ck-cal-arrow{width:26px;height:26px;border-radius:8px;border:1px solid var(--gray-200);background:#fff;color:var(--gray-600);display:flex;align-items:center;justify-content:center;cursor:pointer;font-family:inherit;transition:background .12s;}
+  .ck-cal-arrow:hover:not(:disabled){background:var(--purple-50);}
+  .ck-cal-arrow:disabled{opacity:.3;cursor:default;}
+  .ck-cal-arrow svg{width:12px;height:12px;}
+  .ck-cal-week,.ck-cal-grid{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;}
+  .ck-cal-week{margin-bottom:5px;}
+  .ck-cal-week span{text-align:center;font-size:11px;font-weight:600;color:var(--gray-400);}
+  .ck-cal-cell{aspect-ratio:1/1;border-radius:9px;display:flex;align-items:center;justify-content:center;font-size:12.5px;font-weight:600;color:var(--gray-600);background:var(--gray-50);font-variant-numeric:tabular-nums;}
+  .ck-cal-cell.empty{background:transparent;}
+  .ck-cal-cell.past{color:#c4b8b0;}
+  .ck-cal-cell.future{color:#d6c9bd;background:#fcfafc;}
+  .ck-cal-cell.checked{background:var(--purple);color:#fff;}
+  .ck-cal-cell.today:not(.checked){background:#fff;color:var(--purple);border:1.5px dashed var(--purple);cursor:pointer;}
+  .ck-cal-cell.pop{animation:ckPop .5s cubic-bezier(.34,1.56,.64,1);}
+  @keyframes ckPop{0%{transform:scale(.7)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+  .ck-foot{flex:none;padding:14px 20px 18px;background:#fff;}
+  .ck-cta{width:100%;height:46px;border:0;border-radius:12px;background:var(--purple);color:#fff;font-family:inherit;font-size:15px;font-weight:700;cursor:pointer;transition:background .12s;}
+  .ck-cta:hover:not(:disabled){background:#6d28d9;}
+  .ck-cta:disabled{background:var(--gray-100);color:var(--gray-500);cursor:default;}
+  /* ===== 积分明细弹窗：积分构成 / 积分消耗明细 ===== */
+  .stmt-card{width:560px;}
+  .stmt-head{display:flex;align-items:center;gap:8px;padding:18px 22px 12px;}
+  .stmt-head i{width:9px;height:9px;border-radius:50%;background:#d9a514;flex:none;}
+  .stmt-head b{flex:1;font-size:17px;font-weight:800;color:var(--ink);}
+  .stmt-tabs{display:flex;gap:4px;padding:0 22px;border-bottom:1px solid var(--gray-100);}
+  .stmt-tab{position:relative;height:36px;padding:0 14px;border:0;background:none;font-family:inherit;font-size:13px;font-weight:600;color:var(--gray-500);cursor:pointer;white-space:nowrap;}
+  .stmt-tab:hover{color:var(--purple);}
+  .stmt-tab.on{color:var(--purple);}
+  .stmt-tab.on::after{content:"";position:absolute;left:14px;right:14px;bottom:-1px;height:2px;border-radius:2px;background:var(--purple);}
+  .stmt-body{overflow-y:auto;padding:12px 22px 4px;max-height:min(620px,calc(100vh - 240px));}
+  .stmt-foot{flex:none;padding:10px 22px 16px;text-align:center;font-size:12px;color:var(--gray-400);}
+  .stmt-empty{padding:40px 0;text-align:center;font-size:13px;color:var(--gray-400);}
+  .stmt-lots-note{font-size:11.5px;color:var(--gray-400);line-height:1.6;margin:2px 0 10px;}
+  /* 积分消耗明细：按日期分组，正负分值与分类图标 */
   .credits-statement{font-size:12px;}
   .cs-day{font-size:13px;font-weight:700;color:var(--gray-500);padding:12px 6px 8px;display:flex;align-items:center;gap:8px;letter-spacing:.3px;}
   .cs-day:after{content:'';flex:1;height:1px;background:var(--gray-100);}
@@ -886,34 +945,47 @@
   .dh-vmenu .it:hover{background:var(--gray-50);}
   .dh-vmenu .it.on{color:var(--acc);font-weight:600;}
   .dh-vmenu .foot{border-top:1px solid var(--gray-200);color:var(--acc);}
-  /* 创建数字人：音色跟读采集 */
+  /* 创建数字人：音色采集（两种方式并列，入口明确） */
+  /* 弹层挂在 body 下，需自行声明主题变量，否则 --acc 取不到值导致主按钮背景透明 */
+  #dhPop{--acc:var(--purple);--acc-50:var(--purple-50);}
+  .dh-vhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:7px;}
+  .dh-vhead label{font-size:12.5px;font-weight:600;color:var(--ink);}
+  .dh-vhead label i{color:#dc2626;font-style:normal;margin-left:2px;}
+  .dh-vhead .st{font-size:11.5px;color:var(--gray-400);}
+  .dh-vhead .st.ok{color:var(--green);font-weight:600;}
+  .dh-vmethods{display:grid;grid-template-columns:1fr 1fr;gap:8px;}
+  .dh-vm{border:1.5px solid var(--gray-200);border-radius:10px;background:#fff;padding:10px;display:flex;flex-direction:column;gap:7px;cursor:pointer;transition:border-color .12s,background .12s;}
+  .dh-vm:hover{border-color:#c7c0f0;}
+  .dh-vm.on{border-color:var(--acc);background:var(--acc-50);}
+  .dh-vm .vm-top{display:flex;align-items:center;gap:6px;}
+  .dh-vm .vm-top .ic{width:22px;height:22px;border-radius:7px;background:var(--purple-50);color:var(--acc);display:flex;align-items:center;justify-content:center;flex:none;}
+  .dh-vm .vm-top b{font-size:12.5px;color:var(--ink);font-weight:700;white-space:nowrap;}
+  .dh-vm .vm-top .tag{font-size:10px;font-weight:600;color:var(--purple);background:#fff;border-radius:4px;padding:1px 5px;}
+  .dh-vm small{font-size:11px;color:var(--gray-500);line-height:1.55;min-height:34px;}
+  .dh-vm .vm-cta{height:30px;border:0;border-radius:8px;background:var(--acc);color:#fff;font-family:inherit;font-size:12px;font-weight:600;cursor:pointer;transition:filter .12s;}
+  .dh-vm .vm-cta:hover:not(:disabled){filter:brightness(1.06);}
+  .dh-vm .vm-cta:disabled{opacity:.65;cursor:default;}
+  .dh-vm .vm-cta.ghost{background:#fff;border:1px solid var(--gray-200);color:var(--gray-600);}
+  .dh-vm .vm-cta.ghost:hover{border-color:var(--acc);color:var(--acc);}
+  .dh-vpanel{margin-top:9px;}
   .dh-read{border:1.5px dashed var(--gray-300);border-radius:10px;padding:10px 12px;background:#fcfcfd;}
-  .dh-read .lab{font-size:11px;color:var(--gray-400);margin-bottom:6px;line-height:1.6;}
-  .dh-read .tx{font-size:12px;line-height:1.7;color:var(--ink);background:var(--gray-50);border-radius:8px;padding:8px 10px;margin-bottom:9px;}
-  .dh-read .ops{display:flex;align-items:center;gap:8px;}
-  .dh-read .ops button{height:30px;padding:0 12px;border-radius:8px;border:none;background:var(--acc);color:#fff;font-size:12px;font-weight:600;cursor:pointer;font-family:inherit;}
-  .dh-read .ops button.ghost{background:#fff;color:var(--gray-600);border:1px solid var(--gray-200);}
-  .dh-read .st{margin-left:auto;font-size:11.5px;color:var(--gray-400);}
-  .dh-read .st.ok{color:var(--green);font-weight:600;}
-  .dh-read .alt{font-size:11.5px;color:var(--gray-400);margin-top:8px;}
-  .dh-read .alt button{background:none;border:none;color:var(--acc);font-size:11.5px;cursor:pointer;font-family:inherit;padding:0;}
-  /* 音色采集：准备提示 / 录音中 / 试听 */
+  .dh-read .tx{font-size:12px;line-height:1.7;color:var(--ink);background:var(--gray-50);border-radius:8px;padding:8px 10px;}
   .dh-read.is-rec{border-color:#fca5a5;background:#fff8f8;}
   .dh-rec-tips{display:flex;gap:5px;flex-wrap:wrap;margin-bottom:7px;}
   .dh-rec-tips span{font-size:10.5px;color:#6b7280;background:#f3f4f6;border-radius:5px;padding:2px 7px;line-height:1.6;}
-  .dh-meter{display:flex;align-items:flex-end;gap:3px;height:26px;margin-bottom:9px;}
+  .dh-meter{display:flex;align-items:flex-end;gap:3px;height:26px;margin:9px 0 0;}
   .dh-meter i{flex:1;height:20%;background:linear-gradient(180deg,#fca5a5,#ef4444);border-radius:2px;animation:dhWave .9s ease-in-out infinite;}
   .dh-meter i:nth-child(2n){animation-delay:.22s;}
   .dh-meter i:nth-child(3n){animation-delay:.42s;}
   .dh-meter i:nth-child(4n){animation-delay:.6s;}
   @keyframes dhWave{0%,100%{height:16%;}50%{height:88%;}}
-  .dh-recbar{display:flex;align-items:center;gap:8px;background:#fef2f2;border:1px solid #fecaca;border-radius:9px;padding:7px 10px;margin-bottom:9px;}
+  .dh-recbar{display:flex;align-items:center;gap:8px;background:#fef2f2;border:1px solid #fecaca;border-radius:9px;padding:7px 10px;margin-top:9px;}
   .dh-recbar .dot{width:8px;height:8px;border-radius:50%;background:#ef4444;animation:dhPulse 1.1s ease-in-out infinite;flex:none;}
   @keyframes dhPulse{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.35;transform:scale(.8);}}
   .dh-recbar b{font-size:13px;color:#b91c1c;font-variant-numeric:tabular-nums;}
   .dh-recbar .cap{font-size:11px;color:#f87171;}
   .dh-recbar button{margin-left:auto;height:27px;padding:0 12px;border:none;border-radius:7px;background:#ef4444;color:#fff;font-size:11.5px;font-weight:600;cursor:pointer;font-family:inherit;}
-  .dh-player{display:flex;align-items:center;gap:9px;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:9px;padding:7px 10px;margin-bottom:9px;}
+  .dh-player{display:flex;align-items:center;gap:9px;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:9px;padding:7px 10px;margin-top:9px;}
   .dh-player .pl{width:27px;height:27px;border-radius:50%;border:none;background:#059669;color:#fff;cursor:pointer;flex:none;display:flex;align-items:center;justify-content:center;padding:0;}
   .dh-player .pl svg{width:11px;height:11px;}
   .dh-player .wave{flex:1;height:4px;border-radius:2px;background:#d1fae5;overflow:hidden;}
@@ -3198,7 +3270,7 @@
           <div class="rec-hero-right">
             <div class="rec-hero-balance"><svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" style="opacity:.92"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><b id="recHeroBalance">0</b><small>可用积分</small></div>
             <div class="rec-hero-links">
-              <button class="rec-hero-link" id="recHeroStmt">积分明细 ›</button>
+              <button class="rec-hero-link" id="recHeroStmt">消耗明细 ›</button>
               <button class="rec-hero-link" id="recHeroOrders">充值记录 ›</button>
             </div>
           </div>
@@ -3251,7 +3323,7 @@
         <div class="rec-faq">
           <div class="rec-faq-item" data-faq>
             <div class="rec-faq-q">积分会过期吗？</div>
-            <div class="rec-faq-a">充值购买的积分长期有效，不因账号闲置或套餐升级而失效。签到、首充加赠、套餐赠送、活动赠送等赠送积分限时有效，到期时间以「积分明细」为准，到期前 3 天会在积分弹层提醒。</div>
+            <div class="rec-faq-a">充值购买的积分长期有效，不因账号闲置或套餐升级而失效。签到、首充加赠、套餐赠送、活动赠送等赠送积分限时有效，到期时间以积分弹层的「积分构成」为准，到期前 3 天会在积分弹层提醒。</div>
           </div>
           <div class="rec-faq-item" data-faq>
             <div class="rec-faq-q">充错了账号怎么办？</div>
@@ -3298,13 +3370,13 @@
 </div>
 
 
-<!-- ===== 积分明细 / 规则 弹层 ===== -->
+<!-- ===== 我的积分弹层 ===== -->
 <div class="credits-pop" id="creditsPop">
   <div class="credits-pop-head">
     <div class="credits-pop-top">
       <div class="credits-pop-title"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>我的积分</div>
       <div class="credits-pop-links">
-        <a class="credits-pop-link" id="popStmtLink">积分明细 ›</a>
+        <a class="credits-pop-link" id="popStmtLink">消耗明细 ›</a>
         <a class="credits-pop-link" id="popRuleLink">计费规则 ›</a>
         <a class="credits-pop-link is-primary" id="popRechargeLink">充值</a>
       </div>
@@ -3313,11 +3385,58 @@
     <div class="credits-pop-balance"><b id="popBalance">125</b><small>可用积分</small><span class="cp-fold-warn" id="popLotsWarn"></span><button type="button" class="cp-fold-h" id="popLotsToggle" aria-expanded="false">积分构成<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg></button></div>
     <div class="credits-pop-exp" id="popExpire"></div>
     <div class="credits-pop-claim">
-      <div class="l">每日签到领取<small id="claimHint">每日可领 +100 积分</small></div>
-      <button class="credits-pop-claimbtn" id="popClaimBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/></svg><span id="popClaimBtnText">一键领取</span></button>
+      <button type="button" class="credits-pop-claiminfo" id="popCheckinOpen" aria-label="打开打卡日历">
+        <span class="l"><span id="popStreak">连续打卡 0 天</span><em>打卡日历 ›</em></span>
+        <span class="s" id="claimHint">每日可领 +100 积分</span>
+        <span class="cp-dots" id="popStreakDots"></span>
+      </button>
+      <button class="credits-pop-claimbtn" id="popClaimBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><polyline points="20 12 20 22 4 22 4 12"/><rect x="2" y="7" width="20" height="5"/><line x1="12" y1="22" x2="12" y2="7"/></svg><span id="popClaimBtnText">立即打卡</span></button>
     </div>
   </div>
-  <div class="credits-pop-body" id="creditsBody"></div>
+</div>
+
+<!-- ===== 签到打卡弹窗 ===== -->
+<div class="invoice-pop" id="checkinPop">
+  <div class="ck-modal" role="dialog" aria-modal="true" aria-label="签到打卡">
+    <div class="ck-head">
+      <button class="ck-x" id="checkinX" aria-label="关闭" type="button">×</button>
+      <div class="ck-head-t">天天打卡，天天领积分</div>
+    </div>
+    <div class="ck-body" id="checkinBody">
+      <div class="ck-stats">
+        <div class="ck-stat"><div class="num"><span id="ckStreak">0</span><small>天</small></div><div class="lbl">连续打卡</div></div>
+        <div class="ck-stat"><div class="num" id="ckTotal">0</div><div class="lbl">累计积分</div></div>
+      </div>
+      <div class="ck-bonus">
+        <div class="ck-bonus-top"><span class="ck-bonus-t">连签奖励<span id="ckRuleTip"></span></span><span class="ck-bonus-next" id="ckBonusNext"></span></div>
+        <div class="ck-dots" id="ckBonusDots"></div>
+      </div>
+      <div class="ck-cal-t"><span>打卡日历</span><span class="hint">仅今日可打卡</span></div>
+      <div class="ck-cal-nav">
+        <span class="ck-cal-title" id="ckCalTitle"></span>
+        <span class="ck-cal-arrows">
+          <button class="ck-cal-arrow" id="ckCalPrev" type="button" aria-label="上个月"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 5 8 12 15 19"/></svg></button>
+          <button class="ck-cal-arrow" id="ckCalNext" type="button" aria-label="下个月"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 5 16 12 9 19"/></svg></button>
+        </span>
+      </div>
+      <div class="ck-cal-week"><span>一</span><span>二</span><span>三</span><span>四</span><span>五</span><span>六</span><span>日</span></div>
+      <div class="ck-cal-grid" id="ckCalGrid"></div>
+    </div>
+    <div class="ck-foot"><button class="ck-cta" id="ckDoBtn" type="button">立即打卡</button></div>
+  </div>
+</div>
+
+<!-- ===== 积分明细弹窗：积分构成 / 积分消耗明细 ===== -->
+<div class="invoice-pop" id="stmtPop">
+  <div class="invoice-card stmt-card" role="dialog" aria-modal="true" aria-label="积分明细">
+    <div class="stmt-head"><i></i><b>积分明细</b><button class="invoice-x" id="stmtX" aria-label="关闭" type="button">×</button></div>
+    <div class="stmt-tabs" id="stmtTabs">
+      <button class="stmt-tab" type="button" data-stab="lots">积分构成</button>
+      <button class="stmt-tab on" type="button" data-stab="stmt">积分消耗明细</button>
+    </div>
+    <div class="stmt-body" id="stmtBody"></div>
+    <div class="stmt-foot" id="stmtFoot"></div>
+  </div>
 </div>
 
 <!-- ===== Recharge pay-confirm popover ===== -->
@@ -3373,7 +3492,7 @@
 <div class="invoice-pop" id="imgLibPop">
   <div class="invoice-card" style="width:560px">
     <div class="invoice-head">
-      <div class="invoice-title" id="imgLibTitle">选择商品图</div>
+      <div class="invoice-title" id="imgLibTitle">我的图库</div>
       <button class="invoice-x" id="imgLibX" aria-label="关闭">×</button>
     </div>
     <div class="imglib-tabs" id="imgLibTabs">
@@ -3408,32 +3527,40 @@
         </label>
       </div>
       <div class="dh-fld">
-        <label>音色采集<i>*</i></label>
-        <div class="dh-read" id="dhRead">
-          <div class="lab">在安静环境下朗读以下文字约 30 秒，AI 复刻你的音色</div>
+        <div class="dh-vhead"><label>音色采集<i>*</i></label><span class="st" id="dhRecSt">未采集</span></div>
+        <div class="dh-vmethods" id="dhVMethods">
+          <div class="dh-vm on" data-vm="record">
+            <div class="vm-top"><span class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span><b>朗读录音</b><span class="tag">推荐</span></div>
+            <small>朗读指定文本约 30 秒，AI 复刻音色</small>
+            <button type="button" class="vm-cta" id="dhRecBtn">● 开始录音</button>
+          </div>
+          <div class="dh-vm" data-vm="upload">
+            <div class="vm-top"><span class="ic"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></span><b>上传语音样本</b></div>
+            <small>10-30 秒清晰人声，支持 mp3 / wav / m4a</small>
+            <button type="button" class="vm-cta ghost" id="dhVoiceUpLink">选择文件</button>
+          </div>
+        </div>
+        <div class="dh-meter" id="dhMeter" style="display:none"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        <div class="dh-recbar" id="dhRecBar" style="display:none">
+          <span class="dot"></span><b id="dhRecTime">00:00</b><span class="cap">/ 00:30</span>
+          <button type="button" id="dhRecStop">完成录音</button>
+        </div>
+        <div class="dh-player" id="dhPlayer" style="display:none">
+          <button class="pl" type="button" id="dhPlayBtn" aria-label="试听"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 21 12 6 21 6 3"/></svg></button>
+          <div class="wave"><i id="dhPlayFill"></i></div>
+          <span class="dur" id="dhPlayDur">00:00</span>
+          <button class="lk" type="button" id="dhRerecBtn">重新采集</button>
+        </div>
+        <div class="dh-vpanel dh-read" id="dhRead">
           <div class="dh-rec-tips"><span>单人朗读</span><span>无背景音乐</span><span>距麦克风 50cm 内</span></div>
           <div class="tx">大家好，欢迎来到本店。今天为大家推荐这款新品，它采用轻量化设计，佩戴一整天也不会累。接下来我们一起看看它的材质细节，感受做工的用心之处。</div>
-          <div class="dh-meter" id="dhMeter" style="display:none"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          <div class="dh-recbar" id="dhRecBar" style="display:none">
-            <span class="dot"></span><b id="dhRecTime">00:00</b><span class="cap">/ 00:30</span>
-            <button type="button" id="dhRecStop">完成录音</button>
-          </div>
-          <div class="dh-player" id="dhPlayer" style="display:none">
-            <button class="pl" type="button" id="dhPlayBtn" aria-label="试听"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="6 3 21 12 6 21 6 3"/></svg></button>
-            <div class="wave"><i id="dhPlayFill"></i></div>
-            <span class="dur" id="dhPlayDur">00:00</span>
-            <button class="lk" type="button" id="dhRerecBtn">重新录制</button>
-          </div>
-          <div class="ops" id="dhRecOps">
-            <button type="button" id="dhRecBtn">● 开始录音</button>
-            <span class="st" id="dhRecSt">未采集</span>
-          </div>
-          <div class="alt">不方便朗读？也可以<button type="button" id="dhVoiceUpLink">上传语音样本</button>（10-30 秒清晰人声）</div>
         </div>
-        <div class="dh-up audio" id="dhUpVoice" style="display:none;margin-top:8px">
-          <span class="prev"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>
-          <span class="tx"><b id="dhVoiceName">上传语音样本</b><span>10-30 秒单人说话，无背景音乐；支持 mp3 / wav / m4a</span></span>
-          <span class="st" id="dhVoiceSt">去上传</span>
+        <div class="dh-vpanel" id="dhVoicePanel" style="display:none">
+          <div class="dh-up audio" id="dhUpVoice">
+            <span class="prev"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M12 3a3 3 0 0 1 3 3v6a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3z"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></span>
+            <span class="tx"><b id="dhVoiceName">上传语音样本</b><span>10-30 秒单人说话，无背景音乐；支持 mp3 / wav / m4a</span></span>
+            <span class="st" id="dhVoiceSt">去上传</span>
+          </div>
         </div>
         <input type="file" id="dhVoiceFile" accept="audio/*" hidden>
       </div>
@@ -3902,7 +4029,7 @@ var ADM_DEFAULTS={
     {id:'create',tag:'创作包', price:198, credits:2400, gift:400},
     {id:'max',   tag:'至尊包', price:498, credits:6200, gift:1500}
   ],
-  global:{firstGift:100, dailyClaim:100, inviteStd:8, inviteCreate:12, inviteMax:15, swatchFree:3,
+  global:{firstGift:100, dailyClaim:100, inviteStd:8, inviteCreate:12, inviteMax:15, swatchFree:3, streak3:200, streak7:500,
     days:{signin:7, firstGift:90, packGift:365, activity:30}}   /* 赠送积分有效期（天），0 或不填 = 长期有效 */
 };
 function cloneAdm(o){return JSON.parse(JSON.stringify(o));}
@@ -4173,22 +4300,167 @@ function logCredit(type,v,name,detail){
 function todayClaimed(){
   var last=localStorage.getItem(CLAIM_KEY);
   if(!last)return false;
+  return last===dayStamp();
+}
+function dayStamp(){
   var d=new Date();
-  var dayKey=d.getFullYear()+('0'+(d.getMonth()+1)).slice(-2)+('0'+d.getDate()).slice(-2);
-  return last===dayKey;
+  return d.getFullYear()+('0'+(d.getMonth()+1)).slice(-2)+('0'+d.getDate()).slice(-2);
+}
+/* ================= 签到打卡：打卡日期列表为唯一数据源，连续天数 / 连签进度 / 日历都由它派生 ================= */
+var CHECKIN_KEY='wb_checkin_days_v1';
+function dateKey(d){
+  return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
+}
+function checkinDays(){
+  try{
+    var a=JSON.parse(localStorage.getItem(CHECKIN_KEY)||'[]');
+    return Array.isArray(a)?a.filter(function(k){return /^\d{4}-\d{2}-\d{2}$/.test(k);}):[];
+  }catch(e){return [];}
+}
+function saveCheckinDays(a){try{localStorage.setItem(CHECKIN_KEY,JSON.stringify(a));}catch(e){}}
+function addDay(d,n){var x=new Date(d.getTime());x.setDate(x.getDate()+n);return x;}
+function checkinStreak(){
+  var days=checkinDays(),set={};days.forEach(function(k){set[k]=1;});
+  var d=new Date();
+  if(!set[dateKey(d)]){d=addDay(d,-1);}   /* 今天还没打卡时，从昨天往前算，不算断签 */
+  var n=0;
+  while(set[dateKey(d)]){n++;d=addDay(d,-1);}
+  return n;
+}
+/* 某一天是其所在连续段的第几天 */
+function checkinRun(key){
+  var set={};checkinDays().forEach(function(k){set[k]=1;});
+  var d=new Date(+key.slice(0,4),+key.slice(5,7)-1,+key.slice(8,10)),n=0;
+  while(set[dateKey(d)]){n++;d=addDay(d,-1);}
+  return n;
+}
+/* 连签里程碑：每满 3 天、每满 7 天各加一次奖励（可叠加），金额在管理后台配置 */
+function streakBonusOf(run){
+  var g=ADM_CFG.global,b=0;
+  if(run>0&&run%3===0){b+=+g.streak3||0;}
+  if(run>0&&run%7===0){b+=+g.streak7||0;}
+  return b;
+}
+function streakMilestones(){return [3,7];}
+function streakNext(s){
+  var ms=streakMilestones(),n=Infinity;
+  ms.forEach(function(m){n=Math.min(n,(Math.floor(s/m)+1)*m);});
+  return n;
+}
+function streakDotsHtml(s){
+  var filled=(s>0&&s%7===0)?7:(s%7),h='';
+  for(var i=1;i<=7;i++){h+='<i class="'+(i<=filled?'on':'')+(i===3||i===7?' mile':'')+'"></i>';}
+  return h;
+}
+/* 累计积分 = 积分流水里全部签到类入账（每日签到 + 连签奖励） */
+function checkinTotal(){
+  var t=0;
+  creditLog.forEach(function(e){if(e.src==='signin'&&+e.v>0){t+=+e.v;}});
+  return t;
 }
 function markClaimed(){
-  var d=new Date();
-  var dayKey=d.getFullYear()+('0'+(d.getMonth()+1)).slice(-2)+('0'+d.getDate()).slice(-2);
-  localStorage.setItem(CLAIM_KEY,dayKey);
+  localStorage.setItem(CLAIM_KEY,dayStamp());
+  var days=checkinDays(),k=dateKey(new Date());
+  if(days.indexOf(k)<0){days.push(k);saveCheckinDays(days);}
 }
+/* 打卡：发放每日签到积分；当天是连签里程碑时，再发一笔连签奖励 */
 function claimDaily(){
-  if(todayClaimed())return false;
+  if(todayClaimed())return null;
   var amt=+ADM_CFG.global.dailyClaim||0;
-  grantCredits(amt,'signin','每日签到领取','+'+amt+' 积分','gift');
+  var run=checkinRun(dateKey(new Date())),bonus=streakBonusOf(run);
+  if(amt>0){grantCredits(amt,'signin','每日签到领取','+'+amt+' 积分','gift');}
+  if(bonus>0){grantCredits(bonus,'signin','连签奖励 · 签到积分','连续打卡 '+run+' 天，额外 +'+bonus+' 积分','gift');}
   markClaimed();
-  return true;
+  return {amt:amt,bonus:bonus,run:run};
 }
+function doCheckin(){
+  if(todayClaimed()){return null;}
+  var r=claimDaily();
+  if(!r){return null;}
+  refreshClaimUI();
+  setBalance(getBalance());
+  if(typeof renderExpireHint==='function'){renderExpireHint();}
+  renderCheckin(dateKey(new Date()));
+  showToast(r.bonus>0?('打卡成功 +'+r.amt+' 积分 · 连签 '+r.run+' 天，额外 +'+r.bonus+' 积分'):('打卡成功 +'+r.amt+' 积分'));
+  return r;
+}
+/* ---------- 签到打卡弹窗 ---------- */
+var ckCalY=null,ckCalM=null;
+function checkinRuleText(){
+  var g=ADM_CFG.global,sg=validDaysText('signin');
+  return '每日限打卡 1 次，断签后连续天数重新计算；连续打卡每满 3 天额外 +'+(g.streak3||0)+' 积分，每满 7 天额外 +'+(g.streak7||0)+' 积分'+(sg?('；签到积分与连签奖励'+sg):'');
+}
+function renderCheckin(popKey){
+  var pop=document.getElementById('checkinPop');
+  if(!pop){return;}
+  var s=checkinStreak(),claimed=todayClaimed(),g=ADM_CFG.global;
+  var tip=document.getElementById('ckRuleTip');
+  if(tip&&!tip.childNodes.length){tip.innerHTML=wbTipIcon(checkinRuleText());}
+  document.getElementById('ckStreak').textContent=s;
+  document.getElementById('ckTotal').textContent=checkinTotal().toLocaleString();
+  var n=streakNext(s),nx=document.getElementById('ckBonusNext');
+  if(s>0&&s%7===0){nx.textContent='连签满 '+s+' 天，奖励已到账';nx.className='ck-bonus-next';}
+  else{nx.textContent='再连续打卡 '+(n-s)+' 天，额外 +'+streakBonusOf(n)+' 积分';nx.className='ck-bonus-next';}
+  document.getElementById('ckBonusDots').innerHTML=streakDotsHtml(s);
+  var btn=document.getElementById('ckDoBtn');
+  btn.disabled=claimed;
+  btn.textContent=claimed?'今日已打卡':('立即打卡，领取 '+(g.dailyClaim||0)+' 积分');
+  renderCheckinCal(popKey);
+}
+function renderCheckinCal(popKey){
+  var real=new Date(),grid=document.getElementById('ckCalGrid');
+  if(ckCalY==null){ckCalY=real.getFullYear();ckCalM=real.getMonth();}
+  document.getElementById('ckCalTitle').textContent=ckCalY+'年'+(ckCalM+1)+'月';
+  var isCur=(ckCalY===real.getFullYear()&&ckCalM===real.getMonth());
+  document.getElementById('ckCalNext').disabled=isCur||ckCalY>real.getFullYear();
+  var set={};checkinDays().forEach(function(k){set[k]=1;});
+  var tKey=dateKey(real),todayStamp=new Date(real.getFullYear(),real.getMonth(),real.getDate()).getTime();
+  var startDow=(new Date(ckCalY,ckCalM,1).getDay()+6)%7;
+  var dim=new Date(ckCalY,ckCalM+1,0).getDate(),total=Math.ceil((startDow+dim)/7)*7,h='';
+  for(var i=0;i<total;i++){
+    var dn=i-startDow+1;
+    if(dn<1||dn>dim){h+='<div class="ck-cal-cell empty"></div>';continue;}
+    var key=dateKey(new Date(ckCalY,ckCalM,dn)),cls='ck-cal-cell';
+    if(set[key]){cls+=' checked';}
+    if(key===tKey){cls+=' today';}
+    else if(new Date(ckCalY,ckCalM,dn).getTime()>todayStamp){cls+=' future';}
+    else{cls+=' past';}
+    if(key===popKey){cls+=' pop';}
+    h+='<div class="'+cls+'" data-k="'+key+'">'+dn+'</div>';
+  }
+  grid.innerHTML=h;
+}
+function openCheckinPop(){
+  closeCreditsPop();
+  var pop=document.getElementById('checkinPop');
+  if(!pop){return;}
+  ckCalY=null;ckCalM=null;
+  renderCheckin();
+  pop.classList.add('open');
+}
+function closeCheckinPop(){
+  var pop=document.getElementById('checkinPop');
+  if(pop){pop.classList.remove('open');}
+}
+(function(){
+  var pop=document.getElementById('checkinPop');
+  if(!pop){return;}
+  document.getElementById('checkinX').addEventListener('click',closeCheckinPop);
+  pop.addEventListener('click',function(e){if(e.target===pop){closeCheckinPop();}});
+  document.getElementById('ckDoBtn').addEventListener('click',function(){doCheckin();});
+  document.getElementById('ckCalGrid').addEventListener('click',function(e){
+    var c=e.target.closest?e.target.closest('.ck-cal-cell.today'):null;
+    if(c){doCheckin();}
+  });
+  document.getElementById('ckCalPrev').addEventListener('click',function(){
+    if(ckCalM===0){ckCalM=11;ckCalY--;}else{ckCalM--;}
+    renderCheckinCal();
+  });
+  document.getElementById('ckCalNext').addEventListener('click',function(){
+    if(ckCalM===11){ckCalM=0;ckCalY++;}else{ckCalM++;}
+    renderCheckinCal();
+  });
+})();
 /* 发放一批积分：建批次 → 同步余额 → 记流水（流水带到期时间，供积分明细与后台展示） */
 function creditSrcOf(name){
   var n=String(name||'');
@@ -4287,7 +4559,10 @@ function applyCfgCopy(){
   var fg=validDaysText('firstGift'),sg=validDaysText('signin');
   if(b&&fg){b.textContent='加赠 '+g.firstGift+' 积分（'+fg+'）';}
   var ch=document.getElementById('claimHint');
-  if(ch){ch.innerHTML='每日可领 +'+(g.dailyClaim||0)+' 积分'+(sg?wbTipIcon('签到积分属于赠送积分，'+sg):'');}
+  if(ch){ch.innerHTML='每日可领 +'+(g.dailyClaim||0)+' 积分'+(sg?wbTipIcon('签到积分与连签奖励属于赠送积分，'+sg):'');}
+  if(typeof refreshClaimUI==='function'){refreshClaimUI();}
+  var cr=document.getElementById('ckRuleTip');
+  if(cr){cr.innerHTML=wbTipIcon(checkinRuleText());}
   var vl=document.getElementById('invGiftValidLine');
   if(vl){vl.innerHTML='奖励积分属于活动赠送，'+(validDaysText('activity')||'长期有效')+'，可直接用于全站 AI 创作';}
 }
@@ -4371,7 +4646,7 @@ function applyRefundDeduct(r){
     var giftPart=Math.min(deduct,o.gift||0);
     deductLots(deduct,o.id);   /* 优先扣回该订单的批次：赠送先于购买，其余先到期的先扣 */
     setBalance(lotsTotal());
-    logCredit('minus',deduct,'退款扣回 · '+o.pkg,'订单尾号 '+o.id.slice(-8)+' · 退款成功，扣回未消耗积分（购买 '+(deduct-giftPart)+' + 赠送 '+giftPart+'）');
+    logCredit('minus',-deduct,'退款扣回 · '+o.pkg,'订单尾号 '+o.id.slice(-8)+' · 退款成功，扣回未消耗积分（购买 '+(deduct-giftPart)+' + 赠送 '+giftPart+'）');
   }
   if(typeof renderRechargePage==='function')renderRechargePage();
 }
@@ -4388,8 +4663,6 @@ function onRefundTick(){
   var changed=syncRefunds();
   if(changed){
     renderOrdersPage();
-    var cb=document.getElementById('creditsBody');
-    if(cb&&cb.children.length)renderOrders(cb);
     var pop=document.getElementById('refundPop');
     if(pop&&pop.classList.contains('open')){
       if(refundOpenId==='center'){openRefundCenter();}
@@ -4431,7 +4704,7 @@ function refundStatusHtml(o,r){
     {t:'退款到账',cls:r.status==='refunded'?'done':'wait',d:r.status==='refunded'?fmtTs(r.doneTs):'—'}
   ];
   var deductLine=r.status==='refunded'
-    ?'<div class="rf-deduct ok">已扣回该订单未消耗积分 <b>'+(r.deduct||0).toLocaleString()+'</b> 积分（购买 + 赠送），可在积分明细中查看</div>'
+    ?'<div class="rf-deduct ok">已扣回该订单未消耗积分 <b>'+(r.deduct||0).toLocaleString()+'</b> 积分（购买 + 赠送），可在「消耗明细」中查看</div>'
     :'<div class="rf-deduct">退款到账后将扣回该订单未消耗积分（当前剩余可扣 <b>'+total.toLocaleString()+'</b> 积分'+(o.gift?'，含赠送 '+o.gift:'')+'）</div>';
   return '<div class="rf-head '+r.status+'">'+refundStatusText(r.status)+'</div>'+
     '<div class="rf-summary"><div class="rf-row"><span class="l">订单</span><span class="v">'+escHtml(o.pkg)+' · ¥'+o.amount+' · 单号 '+o.id.slice(-8)+'</span></div></div>'+
@@ -4579,7 +4852,7 @@ function renderOrderTabs(){
 }
 
 function renderOrders(body){
-  body=body||document.getElementById('creditsBody');
+  body=body||document.getElementById('ordersPageBody');
   if(!body)return;
   syncRefunds(); /* 渲染前按时间线推进退款状态（刷新后同样生效） */
   var all=getOrders();
@@ -5088,7 +5361,10 @@ function refreshClaimUI(){
   if(btn){
     btn.disabled=claimed;
     btn.classList.toggle('done',claimed);
-    txt.textContent=claimed?'今日已领':'一键领取';
+    txt.textContent=claimed?'今日已领':'立即打卡';
+    var st=document.getElementById('popStreak'),dots=document.getElementById('popStreakDots');
+    if(st){var n=checkinStreak();st.textContent='连续打卡 '+n+' 天';}
+    if(dots){dots.innerHTML=streakDotsHtml(checkinStreak());}
   }
   if(fab){
     fab.classList.toggle('clicked',claimed);
@@ -5159,7 +5435,6 @@ function renderExpireHint(){
   var el=document.getElementById('popExpire');
   if(!el){return;}
   var gs=lotGroups(),ex=expiredGroups(),now=Date.now();
-  var wide=document.getElementById('creditsPop').classList.contains('wide'),MAX=wide?1e9:4;
   var tg=document.getElementById('popLotsToggle'),wn=document.getElementById('popLotsWarn'),has=gs.length>0||ex.length>0;
   if(tg){tg.style.display=has?'':'none';tg.setAttribute('aria-expanded',LOTS_OPEN?'true':'false');}
   if(wn){
@@ -5167,16 +5442,13 @@ function renderExpireHint(){
     wn.textContent=soon>0?soon.toLocaleString()+' 积分即将到期':'';wn.style.display=soon>0?'':'none';
   }
   if(!has){el.className='credits-pop-exp';el.textContent='';return;}
-  /* 弹层与明细页共用：点「积分构成」展开，一类积分一行（等高横条，带使用进度），超过 4 类时其余进明细页看；过期积分压成一行 */
+  /* 点「积分构成」展开：一类积分一行（等高横条，带使用进度）；过期积分压成一行 */
   var h='<div class="cp-lots" style="margin-bottom:12px">';
-  gs.slice(0,MAX).forEach(function(g){h+=lotCardHtml(g,now);});
-  if(gs.length>MAX&&!document.getElementById('creditsPop').classList.contains('wide')){h+='<button type="button" class="cp-lots-more" id="cpLotsMore">还有 '+(gs.length-MAX)+' 类 · 查看全部 ›</button>';}
+  gs.forEach(function(g){h+=lotCardHtml(g,now);});
   if(ex.length){
-    h+='<div class="cp-exp-row">已过期 '+ex.slice(0,2).map(function(g){return '<span><b>'+g.name+' '+(+g.expired).toLocaleString()+'</b>（'+fmtExp(g.exp)+' 到期）</span>';}).join('')+(ex.length>2?' 等 '+ex.length+' 笔':'')+'</div>';
+    h+='<div class="cp-exp-row">已过期 '+ex.map(function(g){return '<span><b>'+g.name+' '+(+g.expired).toLocaleString()+'</b>（'+fmtExp(g.exp)+' 到期）</span>';}).join('')+'</div>';
   }
   el.className='credits-pop-exp'+(LOTS_OPEN?' show':'');el.innerHTML=h+'</div>';
-  var more=document.getElementById('cpLotsMore');
-  if(more){more.addEventListener('click',function(e){e.stopPropagation();openStmtPop();});}
 }
 /* 某笔消耗分别从哪些积分里扣了多少 */
 function lotSplitHtml(e){
@@ -5191,14 +5463,35 @@ function fmtTime(iso){
   var d=new Date(iso);var p=function(n){return ('0'+n).slice(-2);};
   return p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes());
 }
+function fmtFullTime(iso){
+  var d=new Date(iso),p=function(n){return ('0'+n).slice(-2);};
+  return d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate())+' '+p(d.getHours())+':'+p(d.getMinutes());
+}
+/* 积分明细弹窗：tab「积分构成」/ tab「积分消耗明细」；消耗明细沿用上一版按日期分组的正负分值与分类标记 */
+var STMT_TAB='stmt';
+function stmtFoot(txt){var ft=document.getElementById('stmtFoot');if(ft)ft.textContent=txt||'';}
+function renderLotsPanel(){
+  var body=document.getElementById('stmtBody');
+  if(!body)return;
+  var gs=lotGroups(),ex=expiredGroups(),now=Date.now(),h='';
+  h+='<div class="stmt-lots-note">购买积分长期有效，赠送积分限时有效；按到期时间排序，扣减时先到期的先扣。</div>';
+  if(!gs.length&&!ex.length){h+='<div class="stmt-empty">暂无积分构成记录</div>';}
+  else{
+    h+='<div class="cp-lots">';
+    gs.forEach(function(g){h+=lotCardHtml(g,now);});
+    ex.forEach(function(g){h+=expiredCardHtml(g);});
+    h+='</div>';
+  }
+  body.innerHTML=h;
+  stmtFoot('');
+}
 function renderCreditStmt(){
-  var body=document.getElementById('creditsBody');
+  var body=document.getElementById('stmtBody');
   if(!body)return;
   if(!creditLog.length){
     body.innerHTML='<div class="cs-empty">暂无积分变动记录</div>';
-    return;
+    stmtFoot('');return;
   }
-  // group by date
   var groups={};
   creditLog.forEach(function(e){
     var d=new Date(e.t);var key=d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2);
@@ -5219,9 +5512,38 @@ function renderCreditStmt(){
     });
   });
   body.innerHTML='<div class="credits-statement">'+html+'</div>';
+  stmtFoot('');
 }
+function setStmtTab(tab){
+  STMT_TAB=tab==='lots'?'lots':'stmt';
+  var ts=document.querySelectorAll('#stmtTabs .stmt-tab');
+  for(var i=0;i<ts.length;i++){ts[i].classList.toggle('on',ts[i].getAttribute('data-stab')===STMT_TAB);}
+  if(STMT_TAB==='lots'){renderLotsPanel();}else{renderCreditStmt();}
+}
+function openStmtPop(tab){
+  closeMenus();
+  closeCreditsPop();
+  var pop=document.getElementById('stmtPop');
+  if(!pop)return;
+  setStmtTab(tab||'stmt');
+  pop.classList.add('open');
+}
+function closeStmtPop(){
+  var pop=document.getElementById('stmtPop');
+  if(pop){pop.classList.remove('open');}
+}
+(function(){
+  var pop=document.getElementById('stmtPop');
+  if(!pop)return;
+  document.getElementById('stmtX').addEventListener('click',closeStmtPop);
+  pop.addEventListener('click',function(e){if(e.target===pop){closeStmtPop();}});
+  document.getElementById('stmtTabs').addEventListener('click',function(e){
+    var b=e.target.closest?e.target.closest('.stmt-tab'):null;
+    if(b){setStmtTab(b.getAttribute('data-stab'));}
+  });
+})();
 function renderCreditRule(body){
-  body=body||document.getElementById('creditsBody');
+  body=body||document.getElementById('rulesPageBody');
   if(!body)return;
   var ruleKeys=Object.keys(CREDITS_RULES);
   var P=ADM_CFG.image;   /* 图片单价走后台配置，规则页与计费保持一致 */
@@ -5261,7 +5583,7 @@ function renderCreditRule(body){
     '<h4 style="margin-top:12px">🔁 返还与领取</h4>'+
     '<table><tbody>'+
       '<tr><td>生成失败</td><td style="color:#2563eb">积分自动原路返还</td></tr>'+
-      '<tr><td>每日签到</td><td style="color:#10b981">可领取 +'+(+ADM_CFG.global.dailyClaim||0)+' 积分'+(validDaysText('signin')?' · 签到积分 '+validDaysText('signin'):'')+'</td></tr>'+
+      '<tr><td>每日签到</td><td style="color:#10b981">可领取 +'+(+ADM_CFG.global.dailyClaim||0)+' 积分 · 连续打卡每满 3 天额外 +'+(+ADM_CFG.global.streak3||0)+'，每满 7 天额外 +'+(+ADM_CFG.global.streak7||0)+(validDaysText('signin')?' · 签到积分 '+validDaysText('signin'):'')+'</td></tr>'+
       '<tr><td>积分有效期</td><td style="color:#b45309">'+validRuleText()+'</td></tr>'+
     '</tbody></table>'+
     '<h4 style="margin-top:14px">🖼 图片生成单价（按张计费）</h4>'+
@@ -5317,7 +5639,7 @@ function renderCreditRule(body){
     '</tbody></table>'+
     '</div>';
 }
-/* credits popover: 紧凑卡（默认）/ 积分明细 wide 弹窗 */
+/* credits popover: 紧凑积分卡；消耗明细 / 计费规则 / 充值经卡内入口进入 */
 function openCreditsPop(){
   closeMenus();
   closePay();
@@ -5325,19 +5647,6 @@ function openCreditsPop(){
   if(!pop)return;
   setBalance(getBalance());
   refreshClaimUI();
-  pop.classList.remove('wide');
-  pop.classList.add('open');
-  renderExpireHint();
-}
-function openStmtPop(){
-  closeMenus();
-  closePay();
-  var pop=document.getElementById('creditsPop');
-  if(!pop)return;
-  setBalance(getBalance());
-  refreshClaimUI();
-  renderCreditStmt();
-  pop.classList.add('wide');
   pop.classList.add('open');
   renderExpireHint();
 }
@@ -5364,16 +5673,18 @@ document.getElementById('claimFab').addEventListener('click',function(e){
   },200);
 });
 document.getElementById('popClaimBtn').addEventListener('click',function(){
-  if(todayClaimed())return;
-  if(claimDaily()){
-    refreshClaimUI();
-  }
+  doCheckin();
 });
 document.getElementById('creditPlusFab').addEventListener('click',function(e){
   e.stopPropagation();
   setMode('recharge');
 });
-// 紧凑卡 → 积分明细（wide 弹窗）
+// 紧凑卡签到行 → 签到打卡弹窗（连续打卡 / 累计积分 / 连签奖励 / 打卡日历）
+document.getElementById('popCheckinOpen').addEventListener('click',function(e){
+  e.stopPropagation();
+  openCheckinPop();
+});
+// 紧凑卡 → 积分消耗明细弹窗
 var popStmtLink=document.getElementById('popStmtLink');
 if(popStmtLink)popStmtLink.addEventListener('click',function(e){
   e.stopPropagation();
@@ -5810,17 +6121,26 @@ function dhResetAudio(){
   if(dhVoice.url){try{URL.revokeObjectURL(dhVoice.url);}catch(e){}dhVoice.url='';}
   dhVoice.dur=0;dhVoice.elapsed=0;
 }
+/* 采集方式：朗读录音（默认）/ 上传语音样本，两张卡并列，入口始终可见 */
+function dhSetMethod(m){
+  var ms=document.querySelectorAll('#dhVMethods .dh-vm');
+  for(var i=0;i<ms.length;i++){ms[i].classList.toggle('on',ms[i].getAttribute('data-vm')===m);}
+  var rd=document.getElementById('dhRead'),vp=document.getElementById('dhVoicePanel');
+  if(rd)rd.style.display=m==='record'?'':'none';
+  if(vp)vp.style.display=m==='upload'?'':'none';
+}
 function resetVoiceUI(){
   dhDraft.voiceReady=false;dhDraft.voiceSource='';
   dhResetAudio();
   dhVoice.ready=false;dhVoice.source='';
+  dhSetMethod('record');
   var btn=document.getElementById('dhRecBtn');
   if(btn){btn.style.display='';btn.disabled=false;btn.textContent='● 开始录音';}
-  var bar=document.getElementById('dhRecBar'),meter=document.getElementById('dhMeter'),player=document.getElementById('dhPlayer'),ops=document.getElementById('dhRecOps');
+  var up=document.getElementById('dhVoiceUpLink');if(up)up.textContent='选择文件';
+  var bar=document.getElementById('dhRecBar'),meter=document.getElementById('dhMeter'),player=document.getElementById('dhPlayer');
   if(bar)bar.style.display='none';
   if(meter)meter.style.display='none';
   if(player)player.style.display='none';
-  if(ops)ops.style.display='';
   var rd=document.getElementById('dhRead');if(rd)rd.classList.remove('is-rec');
   var tm=document.getElementById('dhRecTime');if(tm)tm.textContent='00:00';
   dhSetSt('未采集',false);
@@ -5832,24 +6152,29 @@ function resetVoiceUI(){
   document.getElementById('dhErr').textContent='';
 }
 function dhShowPlayer(dur){
-  var player=document.getElementById('dhPlayer'),ops=document.getElementById('dhRecOps'),bar=document.getElementById('dhRecBar'),meter=document.getElementById('dhMeter');
+  var player=document.getElementById('dhPlayer'),bar=document.getElementById('dhRecBar'),meter=document.getElementById('dhMeter');
   if(player)player.style.display='flex';
-  if(ops)ops.style.display='flex';
   if(bar)bar.style.display='none';
   if(meter)meter.style.display='none';
-  var btn=document.getElementById('dhRecBtn');if(btn)btn.style.display='none';
+  var btn=document.getElementById('dhRecBtn');
+  if(btn){btn.style.display='';btn.disabled=false;btn.textContent='重新录制';}
   var d=document.getElementById('dhPlayDur');if(d)d.textContent=dhFmt(dur);
 }
 function dhStartRec(){
   if(dhVoice.recording)return;
   dhResetAudio();
+  dhSetMethod('record');
   dhVoice.recording=true;dhVoice.source='record';dhVoice.ready=false;dhDraft.voiceReady=false;
-  var rd=document.getElementById('dhRead'),bar=document.getElementById('dhRecBar'),meter=document.getElementById('dhMeter'),ops=document.getElementById('dhRecOps'),player=document.getElementById('dhPlayer');
+  var rd=document.getElementById('dhRead'),bar=document.getElementById('dhRecBar'),meter=document.getElementById('dhMeter'),player=document.getElementById('dhPlayer');
   if(rd)rd.classList.add('is-rec');
   if(bar)bar.style.display='flex';
   if(meter)meter.style.display='flex';
-  if(ops)ops.style.display='none';
   if(player)player.style.display='none';
+  var rb=document.getElementById('dhRecBtn');if(rb){rb.disabled=true;rb.textContent='录音中…';}
+  var up=document.getElementById('dhVoiceUpLink');if(up)up.textContent='选择文件';
+  var vup=document.getElementById('dhUpVoice');if(vup)vup.classList.remove('done');
+  document.getElementById('dhVoiceName').textContent='上传语音样本';
+  document.getElementById('dhVoiceSt').textContent='去上传';
   document.getElementById('dhRecTime').textContent='00:00';
   /* 有麦克风权限则真录，无权限 / file:// 环境下自动降级为模拟录音 */
   if(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia){
@@ -5887,12 +6212,11 @@ function dhStopRec(){
   if(d<5){
     dhSetSt('录音过短，请至少朗读 5 秒',false);
     var btn=document.getElementById('dhRecBtn');
-    if(btn)btn.style.display='';
+    if(btn){btn.style.display='';btn.disabled=false;btn.textContent='● 开始录音';}
     dhVoice.ready=false;
     var bar=document.getElementById('dhRecBar'),meter=document.getElementById('dhMeter');
     if(bar)bar.style.display='none';
     if(meter)meter.style.display='none';
-    var ops=document.getElementById('dhRecOps');if(ops)ops.style.display='flex';
     return;
   }
   dhVoice.dur=d;dhVoice.ready=true;dhDraft.voiceReady=true;dhDraft.voiceSource='record';
@@ -5929,6 +6253,7 @@ function dhSimPlay(){
 }
 function dhMarkUpload(name,dur){
   dhResetAudio();
+  dhSetMethod('upload');
   dhVoice.source='upload';dhVoice.ready=true;dhVoice.dur=dur||0;
   dhDraft.voiceReady=true;dhDraft.voiceSource='upload';
   var vup=document.getElementById('dhUpVoice');
@@ -5938,6 +6263,8 @@ function dhMarkUpload(name,dur){
   var rd=document.getElementById('dhRead');
   if(rd)rd.classList.remove('is-rec');
   dhShowPlayer(dur||0);
+  var up=document.getElementById('dhVoiceUpLink');if(up)up.textContent='更换文件';
+  var rb=document.getElementById('dhRecBtn');if(rb){rb.disabled=false;rb.textContent='● 开始录音';}
   dhSetSt('已上传样本'+(dur?(' · '+dhFmt(dur)):'')+' · 待确认',true);
   document.getElementById('dhErr').textContent='';
 }
@@ -6085,22 +6412,27 @@ function bindDhPop(){
   var vup=document.getElementById('dhUpVoice');
   var vfile=document.getElementById('dhVoiceFile');
   vup.addEventListener('click',function(){vfile.click();});
-  document.getElementById('dhRecBtn').addEventListener('click',dhStartRec);
+  document.getElementById('dhRecBtn').addEventListener('click',function(e){e.stopPropagation();dhStartRec();});
   document.getElementById('dhRecStop').addEventListener('click',dhStopRec);
   document.getElementById('dhPlayBtn').addEventListener('click',dhPlayToggle);
   document.getElementById('dhRerecBtn').addEventListener('click',function(){
     dhResetAudio();dhVoice.ready=false;dhDraft.voiceReady=false;dhDraft.voiceSource='';
-    var player=document.getElementById('dhPlayer'),ops=document.getElementById('dhRecOps'),btn=document.getElementById('dhRecBtn');
+    var player=document.getElementById('dhPlayer'),btn=document.getElementById('dhRecBtn');
     if(player)player.style.display='none';
-    if(ops)ops.style.display='flex';
-    if(btn)btn.style.display='';
+    if(btn){btn.style.display='';btn.disabled=false;btn.textContent='● 开始录音';}
+    var up=document.getElementById('dhVoiceUpLink');if(up)up.textContent='选择文件';
     dhSetSt('未采集',false);
     var vup2=document.getElementById('dhUpVoice');
     if(vup2)vup2.classList.remove('done');
     document.getElementById('dhVoiceName').textContent='上传语音样本';
     document.getElementById('dhVoiceSt').textContent='去上传';
   });
-  document.getElementById('dhVoiceUpLink').addEventListener('click',function(){vup.style.display='flex';vfile.click();});
+  document.getElementById('dhVoiceUpLink').addEventListener('click',function(e){e.stopPropagation();dhSetMethod('upload');vfile.click();});
+  /* 点卡片任意位置即切换采集方式，两个入口始终并列可见 */
+  document.getElementById('dhVMethods').addEventListener('click',function(e){
+    var c=e.target.closest?e.target.closest('.dh-vm'):null;
+    if(c){dhSetMethod(c.getAttribute('data-vm'));}
+  });
   vfile.addEventListener('change',function(){
     var f=vfile.files[0];if(!f)return;
     var d=0;
@@ -6183,7 +6515,7 @@ function buildFail(key,cfg,reason,amt){
   return '<div class="vc-fail"><div class="vc-fail-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><line x1="9" y1="9" x2="15" y2="15"/><line x1="15" y1="9" x2="9" y2="15"/></svg></div>'+
     '<div class="vc-fail-t">生成失败</div>'+
     '<div class="vc-fail-reason">'+reason+'</div>'+
-    '<div class="vc-fail-refund">已自动返还 <b>'+amt+'</b> 积分，可前往积分明细查看</div>'+
+    '<div class="vc-fail-refund">已自动返还 <b>'+amt+'</b> 积分，已加回可用积分</div>'+
     '<div class="vc-fail-actions"><button class="vc-act">查看明细</button><button class="vc-act primary">重新生成</button></div></div>';
 }
 function buildResult(key,cfg){
@@ -6539,7 +6871,7 @@ function closeImgLib(){
   pop.addEventListener('click',function(e){if(e.target===pop)closeImgLib();});
   imgLibRender();
 })();
-/* 锚点上传菜单：本地上传 → cb(null,null)；选择商品图 → 图库弹层 → cb(src,name) */
+/* 锚点上传菜单：本地上传 → cb(null,null)；我的图库 → 图库弹层 → cb(src,name) */
 var upMenuEl=null,upMenuCb=null,upMenuAnchor=null;
 function openUploadMenu(anchor,cb){
   if(!upMenuEl){
@@ -6547,7 +6879,7 @@ function openUploadMenu(anchor,cb){
     upMenuEl.className='upmenu';
     upMenuEl.innerHTML=
       '<button class="upmenu-it" data-act="local" type="button"><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg></span>本地上传</button>'+
-      '<button class="upmenu-it" data-act="lib" type="button"><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="4" width="19" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M2.5 17l5-5 4 4 3.5-3.5 6.5 6"/></svg></span>选择商品图</button>';
+      '<button class="upmenu-it" data-act="lib" type="button"><span class="ic"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="2.5" y="4" width="19" height="16" rx="2"/><circle cx="9" cy="10" r="1.8"/><path d="M2.5 17l5-5 4 4 3.5-3.5 6.5 6"/></svg></span>我的图库</button>';
     document.body.appendChild(upMenuEl);
     upMenuEl.addEventListener('click',function(e){
       var b=e.target.closest('.upmenu-it');if(!b)return;
@@ -7939,6 +8271,15 @@ function stampUid(){
       localStorage.setItem('wb_seed_act_v1','1');
     }catch(e){}
   })();
+  /* 演示数据：日历补上已过期签到积分对应的打卡日，保证打卡日历与积分记录对得上 */
+  try{
+    if(!localStorage.getItem(CHECKIN_KEY)){
+      var days0=[];
+      if(creditLots.some(function(l){return l.src==='signin';})){days0.push(dateKey(addDay(new Date(),-17)));}
+      if(todayClaimed()){days0.push(dateKey(new Date()));}
+      saveCheckinDays(days0);
+    }
+  }catch(e){}
   window.addEventListener('storage',function(ev){
     if(ev.key===GRANT_KEY){
       var n=importGrants();
