@@ -2465,64 +2465,26 @@
               </div>
             </div>
           </div>
-          <!-- 标注方式：智能生成 / 手绘标尺 -->
+          <!-- 标注方式：自动识别 / 按描述 / 手动标记（三个 tab） -->
           <div class="bg-sec">
             <div class="bg-sec-head">
               <span class="bg-sec-name req">标注方式</span>
             </div>
             <div class="opt-chips single-group" id="rulerModeGroup">
-              <button class="opt-chip on" type="button" data-tip="AI 按所选标尺类型与数值自动标注尺寸">智能生成</button>
-              <button class="opt-chip" type="button" data-tip="在右侧画布拖拽绘制标尺线，手动标注尺寸">手绘标尺</button>
+              <button class="opt-chip on" type="button" data-tip="自动定位宽高标尺，按商品规格填写实物尺寸">自动识别</button>
+              <button class="opt-chip" type="button" data-tip="从文字提取尺寸并标到图上">按描述</button>
+              <button class="opt-chip" type="button" data-tip="在画布上拖拽绘制标尺线，手动标注尺寸">手动标记</button>
             </div>
-            <div class="bg-sec-sub hint-line" id="rulerModeHint">AI 按所选标尺类型与数值自动标注尺寸</div>
+            <div class="bg-sec-sub hint-line" id="rulerModeHint">自动定位宽高标尺，按商品规格填写实物尺寸</div>
           </div>
-          <div id="rulerAiCfg">
-          <div class="bg-sec">
+          <!-- 按描述 tab：尺寸描述输入 -->
+          <div class="bg-sec" id="rulerDescSec" style="display:none">
             <div class="bg-sec-head">
-              <span class="bg-sec-name req">标尺类型</span>
+              <span class="bg-sec-name req">尺寸描述</span>
             </div>
-            <div class="rt-line">
-              <textarea class="vp-ta" id="rulerText" rows="2" placeholder="如「收纳箱长 32cm、宽 18cm、高 24cm，含轮高 27cm」"></textarea>
-              <button class="rt-auto" id="rulerAutoBtn" type="button"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z"/><path d="M19 15l.9 2.1L22 18l-2.1.9L19 21l-.9-2.1L16 18l2.1-.9z"/></svg>自动识别</button>
-            </div>
-            <div class="opt-chips single-group" id="rulerTypes" style="margin-top:11px">
-              <button class="opt-chip on" type="button" data-tip="立体商品：标注长 × 宽 × 高">长 × 宽 × 高</button>
-              <button class="opt-chip" type="button" data-tip="平面商品：标注长 × 宽">长 × 宽</button>
-              <button class="opt-chip" type="button" data-tip="薄型商品：仅标注高度或厚度">高度 / 厚度</button>
-              <button class="opt-chip" type="button" data-tip="圆形商品：标注直径或周长">直径 / 周长</button>
-              <button class="opt-chip" type="button" data-tip="仅标注重量，不标注尺寸">重量</button>
-              <button class="opt-chip" type="button" data-tip="完整规格：尺寸与重量一并标注">长 × 宽 × 高 + 重量</button>
-            </div>
-            <div class="bg-sec-sub hint-line" id="rulerHint">立体商品：标注长 × 宽 × 高</div>
+            <textarea class="vp-ta" id="rulerDesc" rows="3" placeholder="长宽高 30 × 20 × 10 cm"></textarea>
+            <div class="bg-sec-sub">从文字提取尺寸并标到图上，如「长宽高 30 × 20 × 10 cm」。</div>
           </div>
-
-          <!-- 参数数值（随标尺类型变化） -->
-          <div class="bg-sec">
-            <div class="bg-sec-head">
-              <span class="bg-sec-name">参数数值<small style="color:var(--gray-400);font-weight:500">（选填）</small></span>
-            </div>
-            <div class="bg-sec-sub">留空则由 AI 按商品比例估算</div>
-            <div class="rn-row" id="rulerNums"></div>
-            <div class="rn-unit">
-              <span class="rn-unit-lb">尺寸单位</span>
-              <div class="opt-chips single-group" id="rulerUnit" style="margin-top:0">
-                <button class="opt-chip on" type="button">cm</button>
-                <button class="opt-chip" type="button">mm</button>
-                <button class="opt-chip" type="button">inch</button>
-              </div>
-            </div>
-            <div class="rn-unit" id="rulerWeightUnitRow" style="display:none">
-              <span class="rn-unit-lb">重量单位</span>
-              <div class="opt-chips single-group" id="rulerWUnit" style="margin-top:0">
-                <button class="opt-chip on" type="button">g</button>
-                <button class="opt-chip" type="button">kg</button>
-                <button class="opt-chip" type="button">lb</button>
-              </div>
-            </div>
-          </div>
-
-          <!-- 生成张数已移除：AI商品标尺图固定单次 1 张 -->
-          </div><!-- /rulerAiCfg -->
         </div>
         <div class="bg-foot">
           <div class="bg-foot-l">
@@ -2540,15 +2502,15 @@
         <div class="th-card t-slate" id="rulerAiCanvas">
           <span class="th-tag">AI商品标尺图</span>
           <div class="th-title">尺寸自动标注</div>
-          <div class="th-sub">标尺类型 · 实测尺寸</div>
+          <div class="th-sub">自动定位宽高</div>
           <div class="th-shot">
             <img src="images/web/t-ruler.png" alt="">
           </div>
         </div>
-        <!-- 手绘标尺：右侧画布（预览上传图 + 添加标尺线） -->
+        <!-- 手动标记：右侧画布（预览上传图 + 拖拽添加标尺线，免费下载） -->
         <div class="hand-inline" id="rulerHandCard" style="display:none">
           <div class="hand-head">
-            <span class="hand-title">手绘标尺 · 商品尺寸标注</span>
+            <span class="hand-title">手动标记 · 商品尺寸标注</span>
             <span class="hand-cnt" id="rulerHandCountTop">未绘制</span>
           </div>
           <div class="hand-body">
@@ -2559,7 +2521,7 @@
                   <image id="rulerHandImg" href="images/web/t-avocado.jpg" x="0" y="0" width="440" height="330" preserveAspectRatio="xMidYMid slice"></image>
                 </svg>
               </div>
-              <div class="hand-tip">拖拽绘制标尺线，松开后输入刻度文字（如「长 32 cm」），留空则不标注；已绘制的标尺线可在列表中删除。点击「保存」生成 1 张标尺图（6 积分），并同步至任务列表与历史记录。</div>
+              <div class="hand-tip">拖拽绘制标尺线，松开后输入刻度文字（如「长 32 cm」），留空则不标注；已绘制的标尺线可在列表中删除。添加标尺后即可免费下载。</div>
               <div class="hand-bar" id="rulerHandBar" style="display:none">
                 <input class="hand-inp" id="rulerHandInp" placeholder="输入刻度文字，如「长 32 cm」">
               </div>
@@ -2567,7 +2529,6 @@
               <div class="hand-bar">
                 <button class="hand-ghost" id="rulerHandClear" type="button">清除全部</button>
                 <span class="hand-cnt" id="rulerHandCount">0 条标尺线</span>
-                <button class="hand-done" id="rulerHandDone" type="button">保存</button>
               </div>
               <div class="hand-saved" id="rulerHandSaved"></div>
             </div>
@@ -5613,9 +5574,7 @@ function renderCreditRule(body){
       '<tr><td>突出细节（AI细节图）</td><td>材质纹理 / 工艺接缝 / 功能按键 / 品牌标识 / 包装细节 / 配件细节 / 内部结构 / 表面处理，选填，按所选细节类型生成；可选数量随展示形式联动（单细节 1-1 项 / 多细节拼接 1-4 项），不选则自动识别</td></tr>'+
       '<tr><td>展示形式（AI细节图）</td><td>单细节 / 多细节拼接，单选，必填，默认单细节</td></tr>'+
       '<tr><td>文案语种（AI卖点图）</td><td>中文 / 英语 / 阿拉伯语 / 泰语 / 印尼语 / 越南语 / 韩语 / 马来语 / 蒙古语，可多选，每个语种输出 1 张卖点图</td></tr>'+
-      '<tr><td>标尺类型（AI商品标尺图）</td><td>长 × 宽 × 高 / 长 × 宽 / 高度 / 厚度 / 直径 / 周长 / 重量 / 长 × 宽 × 高 + 重量，单选，不额外计费</td></tr>'+
-      '<tr><td>标尺数值 / 文本（AI商品标尺图）</td><td>按类型填数值（尺寸单位 cm / mm / inch，重量单位 g / kg / lb），或输入一段白话描述；留空由 AI 自动标注</td></tr>'+
-      '<tr><td>标注方式（AI商品标尺图）</td><td>智能生成 / 手绘标尺，单选，必填，默认智能生成；手绘标尺在右侧画布拖拽添加标尺线并逐条输入刻度文字，点击保存输出 1 张标尺图（按 6 积分 / 张计费），不额外加价</td></tr>'+
+      '<tr><td>标注方式（AI商品标尺图）</td><td>自动识别 / 按描述 / 手动标记，单选，默认自动识别；自动识别自动定位宽高标尺，按描述从文字提取尺寸，手动标记在画布上拖拽绘制标尺线并逐条输入刻度文字，不额外加价</td></tr>'+
       '<tr><td>目标花色（商品换色）</td><td>选择参考图 / 选择色卡 / 描述生成，三选一，必填。选择色卡可点选预设色卡，也可输入 RGB 或用色板取色自定义；描述生成需先生成参考花色并选中一种</td></tr>'+
       '<tr><td>生成参考花色（商品换色 · 描述生成）</td><td>每位用户前 '+(+ADM_CFG.global.swatchFree||0)+' 次免费，之后每次 '+(+ADM_CFG.image.swatchGen||0)+' 积分（点击生成即扣）；生成的参考花色按时间倒序排列，用于换色时不额外计费</td></tr>'+
       '<tr><td>模特参考（试穿试用）</td><td>AI 自动匹配 / 平台模板库（上身试用 / 下身试穿 / 全身试穿 / 头部试戴 / 手持商品 / 手臂试戴 / 耳部试戴 / 面部试戴）/ 上传我的模特图（第三个），单选，选填，不额外计费</td></tr>'+
@@ -7733,6 +7692,8 @@ function closeUploadMenu(){if(upMenuEl)upMenuEl.classList.remove('open');upMenuC
     if(start){
       start.addEventListener('click',function(){
         if(running){return;}
+        /* AI标尺图 · 手动标记：免费下载，拦截通用扣积分流程（ruler 块另行处理下载） */
+        if(key==='ruler'&&typeof window.__RULER_FREE__==='function'&&window.__RULER_FREE__()){return;}
         if(!ready()){
           if(drop){drop.classList.add('shake');setTimeout(function(){drop.classList.remove('shake');},430);}
           return;
@@ -7765,9 +7726,9 @@ function closeUploadMenu(){if(upMenuEl)upMenuEl.classList.remove('open');upMenuC
                     :(key==='tryon')?('试穿试用 · '+(tryonMode()==='上传我的模特图'?'我的模特图':tryonMode()==='平台模板库'?('模板库 · '+(modName||'未选')):'AI 自动匹配模特')+' · '+n+' 张 · '+amt+' 积分')
                     :(key==='detail')?detailLogTxt(n,amt)
                     :langGroup?('AI卖点图 '+getLangs()+' 个语种'+(getRatio()?' · '+getRatio():'')+' · '+amt+' 积分')
-                    :(rulerGroup?('AI商品标尺图 '+getRulerType()+' · '+(rulerSpec()||'按商品比例自动标注')+(handLines&&handLines.length?(' · 手绘 '+handLines.length+' 条'):'')+' · '+n+' 张 · '+amt+' 积分')
+                    :(key==='ruler')?('AI商品标尺图 · '+({auto:'自动识别',desc:'按描述',manual:'手动标记'}[window.__RULER_MODE__?window.__RULER_MODE__():'auto']||'自动识别')+' · 1 张 · '+amt+' 积分')
                     :(quick?('商品换色 · '+rcTargetText()+' · 1 张 · '+amt+' 积分')
-                    :('生成扣减 · '+amt+' 积分')));
+                    :('生成扣减 · '+amt+' 积分'));
           spendCredits(amt,IMG_NAMES[key],logTxt);
           if(GEN_RESULT[key]){
             genResult(n,amt);
@@ -7790,11 +7751,12 @@ function closeUploadMenu(){if(upMenuEl)upMenuEl.classList.remove('open');upMenuC
       });
     }
 
-    /* ---- AI标尺图：标注方式（智能生成 / 手绘标尺）+ 右侧手绘画布 ---- */
+    /* ---- AI标尺图：标注方式（自动识别 / 按描述 / 手动标记）+ 右侧画布 ---- */
     if(key==='ruler'){
       var modeGroup=document.getElementById('rulerModeGroup');
       var modeHint=document.getElementById('rulerModeHint');
-      var aiCfg=document.getElementById('rulerAiCfg');
+      var descSec=document.getElementById('rulerDescSec');
+      var descEl=document.getElementById('rulerDesc');
       var aiCanvas=document.getElementById('rulerAiCanvas');
       var handCard=document.getElementById('rulerHandCard');
       var handEmpty=document.getElementById('rulerHandEmpty');
@@ -7810,10 +7772,14 @@ function closeUploadMenu(){if(upMenuEl)upMenuEl.classList.remove('open');upMenuC
       var drawing=null;     /* 拖拽中的临时线 */
       var pendingIdx=-1;    /* 等待输入刻度文字的线下标 */
       function handEl(t,a){var e=document.createElementNS('http://www.w3.org/2000/svg',t);for(var k in a){e.setAttribute(k,a[k]);}return e;}
-      function isHandMode(){
+      function curMode(){
         var on=modeGroup&&modeGroup.querySelector('.opt-chip.on');
-        return !!(on&&on.textContent.trim()==='手绘标尺');
+        var t=on?on.textContent.trim():'自动识别';
+        if(t.indexOf('按描述')===0)return 'desc';
+        if(t.indexOf('手动')===0)return 'manual';
+        return 'auto';
       }
+      function isHandMode(){return curMode()==='manual';}
       function syncHandState(){
         if(!handCard)return;
         var has=uploaded;
@@ -7824,90 +7790,26 @@ function closeUploadMenu(){if(upMenuEl)upMenuEl.classList.remove('open');upMenuC
           if(im)im.setAttribute('href',pickSrc||THUMBS[key]);
         }
       }
-      /* 自动识别：解析标尺文本 → 带入标尺类型 / 参数数值 / 单位 */
-      var autoBtn=document.getElementById(key+'AutoBtn');
-      var rulerTextEl=document.getElementById(key+'Text');
-      function pickChip(group,label){
-        if(!group||!label)return false;
-        var chips=group.querySelectorAll('.opt-chip');
-        for(var i=0;i<chips.length;i++){
-          if(chips[i].textContent.trim()===label){
-            if(!chips[i].classList.contains('on')){chips[i].click();return true;}
-            return false;
-          }
-        }
-        return false;
-      }
-      function parseRulerText(t){
-        var res={vals:{},wt:null,unit:'',wunit:''};
-        var re=/(长度|宽度|高度|厚度|直径|周长|重量|长|宽|高|厚|重)\s*[^0-9．.]{0,4}(\d+(?:\.\d+)?)/g,m;
-        while((m=re.exec(t))){
-          var k=m[1],v=m[2];
-          if(k==='长度')k='长';else if(k==='宽度')k='宽';else if(k==='高度')k='高';else if(k==='厚度')k='厚';else if(k==='重')k='重量';
-          if(k==='重量'){if(res.wt==null)res.wt=v;}
-          else if(res.vals[k]==null){res.vals[k]=v;}
-        }
-        if(/毫米|mm/i.test(t))res.unit='mm';else if(/英寸|inch/i.test(t))res.unit='inch';else if(/厘米|公分|cm/i.test(t))res.unit='cm';
-        if(/千克|公斤|kg/i.test(t))res.wunit='kg';else if(/磅|lb/i.test(t))res.wunit='lb';else if(/克/.test(t))res.wunit='g';
-        return res;
-      }
-      function inferRulerType(v){
-        var hasW=v.wt!=null,L=v.vals['长']!=null,W=v.vals['宽']!=null,H=v.vals['高']!=null,T=v.vals['厚']!=null,D=(v.vals['直径']!=null||v.vals['周长']!=null);
-        if(hasW&&(L||W||H))return '长 × 宽 × 高 + 重量';
-        if(L&&W&&H)return '长 × 宽 × 高';
-        if(L&&W)return '长 × 宽';
-        if(D)return '直径 / 周长';
-        if(hasW)return '重量';
-        if(H||T)return '高度 / 厚度';
-        return '';
-      }
-      if(autoBtn&&rulerTextEl){
-        autoBtn.addEventListener('click',function(){
-          var t=rulerTextEl.value.trim();
-          if(!t){showToast('请先在标尺文本中输入一段描述');return;}
-          var old=autoBtn.innerHTML;
-          autoBtn.classList.add('busy');
-          autoBtn.textContent='识别中…';
-          setTimeout(function(){
-            autoBtn.classList.remove('busy');
-            autoBtn.innerHTML=old;
-            var v=parseRulerText(t);
-            var n=Object.keys(v.vals).length+(v.wt!=null?1:0);
-            if(!n){showToast('未能从描述中识别出尺寸，请补充如「长 32、宽 18、高 24」的数值');return;}
-            var tp=inferRulerType(v);
-            if(tp)pickChip(rulerGroup,tp);   /* 点击触发 renderRulerNums 重绘数值行 */
-            pickChip(rulerUnit,v.unit);
-            pickChip(rulerWUnit,v.wunit);
-            rulerNums.querySelectorAll('.rn-inp').forEach(function(inp){
-              var k=inp.getAttribute('data-k');
-              var val=(k==='重量')?v.wt:v.vals[k];
-              inp.value=(val!=null)?val:'';   /* 识别即覆盖：清掉上一轮带入的旧值 */
-            });
-            renderPts();
-            showToast('已识别 '+n+' 个数值并带入'+(tp?('（'+tp+'）'):''));
-          },700);
-        });
-      }
       function applyRulerMode(){
-        var hand=isHandMode();
-        genClear();   /* 切换标注方式时清除生成中 / 生成后状态卡 */
-        if(aiCfg)aiCfg.style.display=hand?'none':'';
-        if(aiCanvas)aiCanvas.style.display=hand?'none':'';
-        if(handCard)handCard.style.display=hand?'':'none';
+        var m=curMode();
+        genClear();   /* 切换方式时清除生成中 / 生成后状态卡 */
+        if(descSec)descSec.style.display=(m==='desc')?'':'none';
+        if(aiCanvas)aiCanvas.style.display=(m==='manual')?'none':'';
+        if(handCard)handCard.style.display=(m==='manual')?'':'none';
+        if(modeHint){var mc=modeGroup.querySelector('.opt-chip.on');var mt=(mc&&mc.getAttribute('data-tip'))||'';modeHint.innerHTML=(typeof HINT_ICON==='string'?HINT_ICON:'')+'<span>'+mt+'</span>';}
+        /* 底部按钮：手动标记=免费下载（无积分），其余=生成标尺图 6 积分 */
         var foot=page.querySelector('.bg-foot');
-        if(foot)foot.style.display=hand?'none':'flex';
-        if(modeHint){var mc=page.querySelector('#rulerModeGroup .opt-chip.on');var mt=(mc&&mc.getAttribute('data-tip'))||(hand?'在右侧画布拖拽绘制标尺线，手动标注尺寸':'AI 按所选标尺类型与数值自动标注尺寸');modeHint.innerHTML=(typeof HINT_ICON==='string'?HINT_ICON:'')+'<span>'+mt+'</span>';}
-        if(hand){syncHandState();handRender();}
-      }
-      function syncHandHistory(n,amt){
-        if(typeof historyData==='undefined'||typeof renderHistory!=='function')return;
-        var d=new Date();
-        var ds=d.getFullYear()+'年'+(d.getMonth()+1)+'月'+d.getDate()+'日';
-        var g=(historyData[0]&&historyData[0].date===ds)?historyData[0]:null;
-        if(!g){g={date:ds,items:[]};historyData.unshift(g);}
-        g.items.unshift({tag:'AI商品标尺图',name:'手绘标尺·商品尺寸标注',meta:'手绘 '+n+' 条标尺线',pts:String(amt),state:'ok'});
-        if(typeof histThumb!=='undefined'){histThumb['手绘标尺·商品尺寸标注']='hist-scenery.jpg';}
-        renderHistory();
+        var st=document.getElementById('rulerStartTxt');
+        var pts=document.getElementById('rulerPts');
+        if(foot)foot.style.display='flex';
+        if(m==='manual'){
+          if(st)st.textContent='免费下载';
+          if(pts)pts.style.display='none';
+          syncHandState();handRender();
+        }else{
+          if(st)st.textContent='生成标尺图';
+          if(pts)pts.style.display='';
+        }
       }
       function handRender(){
         [].slice.call(handSvg.querySelectorAll('.hline')).forEach(function(e){e.remove();});
@@ -7917,7 +7819,7 @@ function closeUploadMenu(){if(upMenuEl)upMenuEl.classList.remove('open');upMenuC
           var g=handEl('g',{'class':'hline'});
           g.appendChild(handEl('line',{x1:L.x1,y1:L.y1,x2:L.x2,y2:L.y2,stroke:col,'stroke-width':2.5,'stroke-linecap':'round'}));
           var dx=L.x2-L.x1,dy=L.y2-L.y1,len=Math.sqrt(dx*dx+dy*dy)||1;
-          var px=-dy/len*6,py=dx/len*6;   /* 两端垂直刻度短杠 */
+          var px=-dy/len*6,py=dx/len*6;
           [[L.x1,L.y1],[L.x2,L.y2]].forEach(function(p){
             g.appendChild(handEl('line',{x1:p[0]-px,y1:p[1]-py,x2:p[0]+px,y2:p[1]+py,stroke:col,'stroke-width':2.5,'stroke-linecap':'round'}));
           });
@@ -7948,7 +7850,7 @@ function closeUploadMenu(){if(upMenuEl)upMenuEl.classList.remove('open');upMenuC
         handRender();
       }
       handSvg.addEventListener('pointerdown',function(ev){
-        commitLabel();   /* 上一条未命名的先落定 */
+        commitLabel();
         if(handSaved)handSaved.classList.remove('show');
         var p=svgPt(ev);
         drawing={x1:p.x,y1:p.y,x2:p.x,y2:p.y,label:''};
@@ -7980,43 +7882,41 @@ function closeUploadMenu(){if(upMenuEl)upMenuEl.classList.remove('open');upMenuC
         if(pendingIdx===i){pendingIdx=-1;handBar.style.display='none';}
         handRender();
       });
-      /* 方式切换（通用单选组已处理选中态，这里联动显隐与画布状态） */
       modeGroup.querySelectorAll('.opt-chip').forEach(function(c){
         c.addEventListener('click',function(){setTimeout(applyRulerMode,0);});
       });
-      /* 上传 / 移除图片后同步手绘画布（renderDrop 切换 .filled 类） */
       if(drop){
         new MutationObserver(function(){if(isHandMode())syncHandState();}).observe(drop,{attributes:true,attributeFilter:['class']});
       }
-      /* 保存：扣 1 张积分 + 同步一条记录到任务列表 / 历史记录 */
-      document.getElementById('rulerHandDone').addEventListener('click',function(){
-        commitLabel();
-        if(!isHandMode())return;
-        if(!uploaded){showToast('请先上传商品图片');return;}
-        if(!handLines.length){showToast('请先在画布上绘制至少一条标尺线');return;}
-        var amt=IMG_PRICE.ruler;   /* 手绘标尺固定 1 张 */
-        var bal=getBalance();
-        if(bal<amt){
-          var ok=confirm('当前积分不足，保存标尺图需要 '+amt+' 积分，您当前余额 '+bal+' 积分，还差 '+(amt-bal)+' 积分。\n\n点击「确定」前往充值。');
-          if(ok){setTimeout(function(){setMode('recharge');},0);}
-          return;
-        }
-        spendCredits(amt,IMG_NAMES[key],'AI商品标尺图 · 手绘标尺 · 手绘 '+handLines.length+' 条标尺线 · 1 张 · '+amt+' 积分');
-        syncHandHistory(handLines.length,amt);
-        if(handSaved){
-          handSaved.textContent='✓ 已保存 1 张标尺图 · 已扣 '+amt+' 积分 · 已同步到任务列表 / 历史记录';
-          handSaved.classList.add('show');
-        }
-        showToast('已保存 · 1 张生成图已同步到历史记录');
-      });
+      /* 手动标记「免费下载」：底部按钮点击时不扣积分，仅下载 */
+      if(start){
+        start.addEventListener('click',function(){
+          if(curMode()!=='manual'){return;}   /* 其它模式走通用 start 处理 */
+          commitLabel();
+          if(!uploaded){if(drop){drop.classList.add('shake');setTimeout(function(){drop.classList.remove('shake');},430);}showToast('请先上传商品图片');return;}
+          if(!handLines.length){showToast('请先在画布上添加至少一条标尺');return;}
+          if(handSaved){
+            handSaved.textContent='✓ 已生成标尺图，可下载';
+            handSaved.classList.add('show');
+          }
+          showToast('标尺图已生成，可免费下载');
+        });
+      }
       document.getElementById('rulerHandClear').addEventListener('click',function(){
         handLines=[];drawing=null;pendingIdx=-1;handBar.style.display='none';
         if(handSaved)handSaved.classList.remove('show');
         handRender();
       });
+      /* 供通用扣费明细读取：手动标记免费，不写积分 */
+      window.__RULER_FREE__=function(){return curMode()==='manual';};
+      window.__RULER_MODE__=function(){return curMode();};
+      /* 自动识别 / 按描述走通用 start，按描述需先填尺寸描述 */
+      preCheck=function(){
+        if(curMode()==='desc'&&descEl&&!descEl.value.trim()){showToast('请先填写尺寸描述');return false;}
+        return true;
+      };
       applyRulerMode();
     }
-
     renderDrop(); setCount(); renderRulerNums(); applyDetailMode(); renderPts();
   }
 
