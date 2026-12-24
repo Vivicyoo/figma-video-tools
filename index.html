@@ -2471,29 +2471,29 @@
               <span class="bg-sec-name req">标注方式</span>
             </div>
             <div class="opt-chips single-group" id="rulerModeGroup">
-              <button class="opt-chip on" type="button" data-tip="自动定位宽高标尺，按商品规格填写实物尺寸">自动识别</button>
+              <button class="opt-chip on" type="button" data-tip="智能识别并标记估算尺寸">自动识别</button>
               <button class="opt-chip" type="button" data-tip="从文字提取尺寸并标到图上">按描述</button>
               <button class="opt-chip" type="button" data-tip="在画布上拖拽绘制标尺线，手动标注尺寸">手动标记</button>
             </div>
-            <div class="bg-sec-sub hint-line" id="rulerModeHint">自动定位宽高标尺，按商品规格填写实物尺寸</div>
+            <div class="bg-sec-sub hint-line" id="rulerModeHint">智能识别并标记估算尺寸</div>
           </div>
           <!-- 按描述 tab：尺寸描述输入 -->
           <div class="bg-sec" id="rulerDescSec" style="display:none">
             <div class="bg-sec-head">
               <span class="bg-sec-name req">尺寸描述</span>
             </div>
-            <textarea class="vp-ta" id="rulerDesc" rows="3" placeholder="长宽高 30 × 20 × 10 cm"></textarea>
-            <div class="bg-sec-sub">从文字提取尺寸并标到图上，如「长宽高 30 × 20 × 10 cm」。</div>
+            <textarea class="vp-ta" id="rulerDesc" rows="3" placeholder="例如：音箱宽约 24 cm，高 15 cm"></textarea>
+            <div class="bg-sec-sub">填写带单位的尺寸后即可生成。</div>
           </div>
         </div>
         <div class="bg-foot">
           <div class="bg-foot-l">
-            <div class="bg-foot-t">处理内容</div>
+            <div class="bg-foot-t" id="rulerFootHint">智能识别并标记估算尺寸</div>
             <div class="bg-foot-s"><span class="foot-pts" id="rulerCntHint">1 张 · 共 <b>6</b> 积分</span><span id="rulerDone"></span></div>
           </div>
           <button class="bg-start" id="rulerStart">
             <svg viewBox="0 0 24 24" fill="currentColor"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
-            <span id="rulerStartTxt">开始处理</span>
+            <span id="rulerStartTxt">生成标尺图</span>
             <span class="bg-start-pts" id="rulerPts"><svg viewBox="0 0 24 24" fill="currentColor"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg><i id="rulerPtsNum" style="font-style:normal">6</i></span>
           </button>
         </div>
@@ -7717,7 +7717,7 @@ function closeUploadMenu(){if(upMenuEl)upMenuEl.classList.remove('open');upMenuC
         setTimeout(function(){
           if(spin.parentNode){spin.parentNode.removeChild(spin);}
           start.classList.remove('busy');
-          if(startTxt){startTxt.textContent=(key==='erase'?'应用消除':'开始处理');}
+          if(startTxt){startTxt.textContent=(key==='erase'?'应用消除':(key==='ruler'?(typeof window.__RULER_MODE__==='function'&&window.__RULER_MODE__()==='desc'?'按描述生成':'生成标尺图'):'开始处理'));}
           running=false;
           var n=getCnt();
           var logTxt=(key==='suite')?('电商套图 '+getPlat()+' · '+getMods()+' 模块'+(detailOn()?' + 详情页 3 张':'')+' · '+(getRatio()||'1:1')+' · '+getLangs()+' 语种 · '+amt+' 积分')
@@ -7797,18 +7797,25 @@ function closeUploadMenu(){if(upMenuEl)upMenuEl.classList.remove('open');upMenuC
         if(aiCanvas)aiCanvas.style.display=(m==='manual')?'none':'';
         if(handCard)handCard.style.display=(m==='manual')?'':'none';
         if(modeHint){var mc=modeGroup.querySelector('.opt-chip.on');var mt=(mc&&mc.getAttribute('data-tip'))||'';modeHint.innerHTML=(typeof HINT_ICON==='string'?HINT_ICON:'')+'<span>'+mt+'</span>';}
-        /* 底部按钮：手动标记=免费下载（无积分），其余=生成标尺图 6 积分 */
+        /* 底部按钮与副标题：手动标记=免费下载；按描述=按描述生成；自动识别=生成标尺图 */
         var foot=page.querySelector('.bg-foot');
         var st=document.getElementById('rulerStartTxt');
         var pts=document.getElementById('rulerPts');
+        var fh=document.getElementById('rulerFootHint');
         if(foot)foot.style.display='flex';
         if(m==='manual'){
           if(st)st.textContent='免费下载';
           if(pts)pts.style.display='none';
+          if(fh)fh.textContent='在画布上添加标尺后即可下载';
           syncHandState();handRender();
+        }else if(m==='desc'){
+          if(st)st.textContent='按描述生成';
+          if(pts)pts.style.display='';
+          if(fh)fh.textContent='填写带单位的尺寸后即可生成';
         }else{
           if(st)st.textContent='生成标尺图';
           if(pts)pts.style.display='';
+          if(fh)fh.textContent='智能识别并标记估算尺寸';
         }
       }
       function handRender(){
