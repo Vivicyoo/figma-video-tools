@@ -584,6 +584,36 @@
   .hand-line-item{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--gray-600);background:var(--gray-100);border-radius:8px;padding:6px 10px;margin-top:6px;}
   .hand-line-item .del{margin-left:auto;border:none;background:transparent;color:var(--red);cursor:pointer;font-size:12px;padding:2px 6px;border-radius:6px;}
   .hand-line-item .del:hover{background:var(--red-100);}
+  /* ===== 标尺画布（三 tab 共用）与标尺清单 ===== */
+  .rl-mini{border:1px solid var(--gray-200);background:#fff;border-radius:999px;padding:4px 11px;font-size:11.5px;font-weight:600;color:var(--purple);cursor:pointer;font-family:inherit;flex:none;margin-left:auto;}
+  .rl-mini:hover{background:var(--purple-50);}
+  .rl-mini.on{background:var(--purple);color:#fff;border-color:var(--purple);}
+  .rl-pick{position:absolute;left:10px;right:10px;top:10px;display:flex;flex-direction:column;gap:3px;padding:10px 12px;border-radius:9px;background:rgba(249,246,255,.96);border:1px solid #e3d9fb;box-shadow:0 4px 14px rgba(76,58,168,.1);}
+  .rl-pick b{font-size:12.5px;color:#5b3fc4;}
+  .rl-pick span{font-size:11.5px;color:var(--gray-500);}
+  .rl-pick button{align-self:flex-start;border:none;background:none;padding:5px 0 0;color:var(--purple);font-size:11.5px;font-weight:600;cursor:pointer;font-family:inherit;}
+  .rl-list{margin-top:12px;padding-top:10px;border-top:1px dashed var(--gray-200);}
+  .rl-list-h{font-size:12.5px;font-weight:700;color:var(--ink);margin-bottom:9px;}
+  .rl-items{display:flex;flex-direction:column;gap:8px;}
+  .rl-item{display:flex;align-items:center;gap:8px;padding:8px 10px;border:1px solid var(--gray-200);border-radius:9px;background:#fff;}
+  .rl-item-name{font-size:12.5px;font-weight:700;color:var(--ink);flex:none;min-width:44px;}
+  .rl-item-inp{flex:1;min-width:0;height:29px;border:1px solid var(--gray-300);border-radius:7px;padding:0 8px;font-size:12.5px;outline:none;font-family:inherit;color:var(--ink);}
+  .rl-item-inp:focus{border-color:var(--purple);box-shadow:0 0 0 3px rgba(124,58,237,.12);}
+  .rl-item-unit{display:flex;gap:2px;flex:none;}
+  .rl-item-unit .u{height:25px;padding:0 7px;border:1px solid var(--gray-200);border-radius:6px;background:#fff;color:var(--gray-500);font-size:11px;font-weight:600;cursor:pointer;font-family:inherit;}
+  .rl-item-unit .u.on{background:var(--purple);border-color:var(--purple);color:#fff;}
+  .rl-item-del{flex:none;border:none;background:none;color:var(--red);cursor:pointer;font-size:14px;font-family:inherit;line-height:1;padding:2px;}
+  .rl-ico{width:29px;height:29px;flex:none;display:flex;align-items:center;justify-content:center;border:1px solid var(--gray-200);border-radius:7px;background:#fff;color:var(--gray-500);font-size:16px;line-height:1;cursor:pointer;font-family:inherit;padding:0;}
+  .rl-ico:hover{color:var(--red);background:#fff5f5;}
+  .rl-btn{height:32px;padding:0 12px;border:1px solid var(--purple);border-radius:8px;background:var(--purple);color:#fff;font-size:12.5px;font-weight:600;cursor:pointer;font-family:inherit;white-space:nowrap;}
+  .rl-btn:hover{background:var(--purple-hi);}
+  .rl-btn.ghost{background:#fff;color:var(--purple);}
+  .rl-btn.ghost:hover{background:var(--purple-50);}
+  .rl-btn:disabled{opacity:.5;cursor:not-allowed;}
+  .rl-btn.add{width:100%;margin-top:9px;border-style:dashed;background:var(--purple-50);color:var(--purple);}
+  .rl-btn.add:hover{background:#efeafd;}
+  .rl-cv-foot{display:flex;gap:8px;margin-top:12px;}
+  .rl-cv-foot .rl-btn:first-child{flex:1;}
   /* ===== 商品图上传菜单（本地上传 / 选择商品图） ===== */
   .upmenu{position:fixed;z-index:260;background:#fff;border:1px solid var(--gray-200);border-radius:12px;box-shadow:0 12px 34px rgba(15,23,42,.16);padding:6px;display:none;min-width:168px;}
   .upmenu.open{display:block;animation:popIn .16s ease;}
@@ -2499,44 +2529,44 @@
         </div>
       </div>
       <div class="tcanvas">
-        <div class="th-card t-slate" id="rulerAiCanvas">
-          <span class="th-tag">AI商品标尺图</span>
-          <div class="th-title">尺寸自动标注</div>
-          <div class="th-sub">自动定位宽高</div>
-          <div class="th-shot">
-            <img src="images/web/t-ruler.png" alt="">
-          </div>
-        </div>
-        <!-- 手动标记：右侧画布（预览上传图 + 拖拽添加标尺线，免费下载） -->
-        <div class="hand-inline" id="rulerHandCard" style="display:none">
+        <!-- 统一标尺画布：三个 tab 共用（商品图 + 标尺线 + 尺寸标签 + 标尺清单） -->
+        <div class="hand-inline" id="rulerCanvasCard" style="display:none">
           <div class="hand-head">
-            <span class="hand-title">手动标记 · 商品尺寸标注</span>
-            <span class="hand-cnt" id="rulerHandCountTop">未绘制</span>
+            <span class="hand-title" id="rulerCvTitle">标尺图</span>
+            <span class="hand-cnt" id="rulerCvFile">商品图片</span>
+            <button class="rl-mini" id="rulerOrigBtn" type="button">原图预览</button>
           </div>
           <div class="hand-body">
-            <div class="hand-empty" id="rulerHandEmpty">请先在左侧上传商品图片<br>上传后在此预览图片并绘制标尺</div>
-            <div id="rulerHandTools" style="display:none">
-              <div class="hand-canvas-wrap" id="rulerHandWrap">
-                <svg id="rulerHandSvg" viewBox="0 0 440 330" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
-                  <image id="rulerHandImg" href="images/web/t-avocado.jpg" x="0" y="0" width="440" height="330" preserveAspectRatio="xMidYMid slice"></image>
+            <div class="hand-empty" id="rulerCvEmpty">请先在左侧上传商品图片<br>上传后在此预览并标注尺寸</div>
+            <div id="rulerCvTools" style="display:none">
+              <div class="hand-canvas-wrap" id="rulerCvWrap">
+                <svg id="rulerCvSvg" viewBox="0 0 440 330" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+                  <image id="rulerCvImg" href="images/web/t-ruler.png" x="0" y="0" width="440" height="330" preserveAspectRatio="xMidYMid slice"></image>
+                  <g id="rulerCvLayer"></g>
                 </svg>
+                <div class="rl-pick" id="rulerTip" style="display:none">
+                  <b id="rulerTipTitle">手动标记 · 选择终点</b>
+                  <span id="rulerTipDesc">拖拽绘制标尺线，松开后输入刻度文字。</span>
+                  <button type="button" id="rulerTipCancel">取消</button>
+                </div>
               </div>
-              <div class="hand-tip">拖拽绘制标尺线，松开后输入刻度文字（如「长 32 cm」），留空则不标注；已绘制的标尺线可在列表中删除。添加标尺后即可免费下载。</div>
-              <div class="hand-bar" id="rulerHandBar" style="display:none">
-                <input class="hand-inp" id="rulerHandInp" placeholder="输入刻度文字，如「长 32 cm」">
+              <div class="hand-tip" id="rulerCvTip">拖拽绘制标尺线，松开后输入刻度文字；也可在下方标尺清单中直接编辑数值与单位。</div>
+              <!-- 标尺清单（生成后 / 拖拽后回显） -->
+              <div class="rl-list" id="rulerListSec" style="display:none">
+                <div class="rl-list-h" id="rulerListHead">标尺清单 (0)</div>
+                <div class="rl-items" id="rulerListBody"></div>
+                <button class="rl-btn ghost add" id="rulerAddLine" type="button">＋ 添加标尺</button>
               </div>
-              <div id="rulerHandList"></div>
-              <div class="hand-bar">
-                <button class="hand-ghost" id="rulerHandClear" type="button">清除全部</button>
-                <span class="hand-cnt" id="rulerHandCount">0 条标尺线</span>
+              <div class="rl-cv-foot">
+                <button class="rl-btn" type="button" id="rulerDownload">免费下载</button>
+                <button class="rl-btn ghost" type="button" id="rulerRecog">重新识别</button>
               </div>
-              <div class="hand-saved" id="rulerHandSaved"></div>
+              <div class="hand-saved" id="rulerSaved"></div>
             </div>
           </div>
         </div>
       </div>
     </section>
-
     <!-- ============================================================ -->
     <!-- ===== 一键生图 page ===== -->
     <!-- ============================================================ -->
@@ -6892,7 +6922,6 @@ function closeUploadMenu(){if(upMenuEl)upMenuEl.classList.remove('open');upMenuC
   var GEN_RESULT={
     tryon:{img:'images/web/t-tryon.png',res:'试穿效果图',hist:'hist-cutout.jpg'},
     recolor:{img:'images/web/t-recolor.png',res:'换色效果图',hist:'hist-productbg.jpg'},
-    ruler:{img:'images/web/t-ruler.png',res:'标尺图',hist:'hist-scenery.jpg'},
     itrans:{img:'images/upd-product.jpg',res:'翻译图',hist:'hist-repair.jpg'}
   };
   /* 生成完成后同步一条记录到任务列表 / 历史记录（与手绘标尺同一套数据结构） */
@@ -7717,7 +7746,7 @@ function closeUploadMenu(){if(upMenuEl)upMenuEl.classList.remove('open');upMenuC
         setTimeout(function(){
           if(spin.parentNode){spin.parentNode.removeChild(spin);}
           start.classList.remove('busy');
-          if(startTxt){startTxt.textContent=(key==='erase'?'应用消除':(key==='ruler'?(typeof window.__RULER_MODE__==='function'&&window.__RULER_MODE__()==='desc'?'按描述生成':'生成标尺图'):'开始处理'));}
+          if(startTxt){startTxt.textContent=(key==='erase'?'应用消除':(key==='ruler'?(window.__RULER_GEN_DONE__&&window.__RULER_GEN_DONE__()?'免费下载':(window.__RULER_MODE__&&window.__RULER_MODE__()==='desc'?'按描述生成':'生成标尺图')):'开始处理'));}
           running=false;
           var n=getCnt();
           var logTxt=(key==='suite')?('电商套图 '+getPlat()+' · '+getMods()+' 模块'+(detailOn()?' + 详情页 3 张':'')+' · '+(getRatio()||'1:1')+' · '+getLangs()+' 语种 · '+amt+' 积分')
@@ -7751,26 +7780,33 @@ function closeUploadMenu(){if(upMenuEl)upMenuEl.classList.remove('open');upMenuC
       });
     }
 
-    /* ---- AI标尺图：标注方式（自动识别 / 按描述 / 手动标记）+ 右侧画布 ---- */
+    /* ---- AI标尺图：三 tab（自动识别/按描述/手动标记）+ 统一标尺画布 ---- */
     if(key==='ruler'){
       var modeGroup=document.getElementById('rulerModeGroup');
       var modeHint=document.getElementById('rulerModeHint');
       var descSec=document.getElementById('rulerDescSec');
       var descEl=document.getElementById('rulerDesc');
-      var aiCanvas=document.getElementById('rulerAiCanvas');
-      var handCard=document.getElementById('rulerHandCard');
-      var handEmpty=document.getElementById('rulerHandEmpty');
-      var handTools=document.getElementById('rulerHandTools');
-      var handCountTop=document.getElementById('rulerHandCountTop');
-      var handSaved=document.getElementById('rulerHandSaved');
-      var handSvg=document.getElementById('rulerHandSvg');
-      var handBar=document.getElementById('rulerHandBar');
-      var handInp=document.getElementById('rulerHandInp');
-      var handList=document.getElementById('rulerHandList');
-      var handCount=document.getElementById('rulerHandCount');
-      var handLines=[];     /* {x1,y1,x2,y2,label} SVG 坐标 */
-      var drawing=null;     /* 拖拽中的临时线 */
-      var pendingIdx=-1;    /* 等待输入刻度文字的线下标 */
+      var cvCard=document.getElementById('rulerCanvasCard');
+      var cvTitle=document.getElementById('rulerCvTitle');
+      var cvFile=document.getElementById('rulerCvFile');
+      var cvEmpty=document.getElementById('rulerCvEmpty');
+      var cvTools=document.getElementById('rulerCvTools');
+      var cvSvg=document.getElementById('rulerCvSvg');
+      var cvImg=document.getElementById('rulerCvImg');
+      var cvLayer=document.getElementById('rulerCvLayer');
+      var tip=document.getElementById('rulerTip'),tipTitle=document.getElementById('rulerTipTitle'),tipCancel=document.getElementById('rulerTipCancel');
+      var listSec=document.getElementById('rulerListSec'),listHead=document.getElementById('rulerListHead'),listBody=document.getElementById('rulerListBody');
+      var addBtn=document.getElementById('rulerAddLine');
+      var dlBtn=document.getElementById('rulerDownload'),recogBtn=document.getElementById('rulerRecog'),origBtn=document.getElementById('rulerOrigBtn');
+      var savedEl=document.getElementById('rulerSaved');
+      var LEN_UNITS=['cm','mm','m','inch'],WT_UNITS=['kg','g','L','mL'];
+      var lines=[];         /* {name,val,unit,kind,x1,y1,x2,y2}  kind='len'|'wt' */
+      var drawing=null;     /* 拖拽临时线 */
+      var pendingIdx=-1;
+      var sel=-1;           /* 当前选中的标尺（清单高亮） */
+      var genDone=false;    /* 是否已生成过（决定底部是 生成 还是 下载+重新识别） */
+      var origOnly=false;   /* 原图预览模式 */
+      var seq=1;
       function handEl(t,a){var e=document.createElementNS('http://www.w3.org/2000/svg',t);for(var k in a){e.setAttribute(k,a[k]);}return e;}
       function curMode(){
         var on=modeGroup&&modeGroup.querySelector('.opt-chip.on');
@@ -7780,150 +7816,169 @@ function closeUploadMenu(){if(upMenuEl)upMenuEl.classList.remove('open');upMenuC
         return 'auto';
       }
       function isHandMode(){return curMode()==='manual';}
-      function syncHandState(){
-        if(!handCard)return;
-        var has=uploaded;
-        if(handEmpty)handEmpty.style.display=has?'none':'';
-        if(handTools)handTools.style.display=has?'':'none';
-        if(has&&handSvg){
-          var im=handSvg.querySelector('image');
-          if(im)im.setAttribute('href',pickSrc||THUMBS[key]);
+      function fmtVal(L){return L.val?(L.val+' '+L.unit):'';}
+      /* 解析描述 → 标尺线（位置用预设） */
+      var POS=[{x1:115,y1:250,x2:325,y2:250},{x1:145,y1:66,x2:295,y2:66},{x1:340,y1:92,x2:340,y2:232},{x1:96,y1:92,x2:96,y2:232}];
+      function descLines(t){
+        var out=[],re=/(长|宽|高|厚|直径|周长|长度|宽度|高度)\s*[^0-9]{0,4}(\d+(?:\.\d+)?)\s*(cm|mm|m|inch)?/g,m;
+        while((m=re.exec(t))){
+          var nm=m[1];if(nm==='长度')nm='长';else if(nm==='宽度')nm='宽';else if(nm==='高度')nm='高';
+          out.push({name:nm,val:m[2],unit:(m[3]||'cm'),kind:'len'});
+        }
+        return out;
+      }
+      function autoLines(){return [{name:'宽',val:'24',unit:'cm',kind:'len'},{name:'高',val:'15',unit:'cm',kind:'len'}];}
+      /* 生成标尺（自动/按描述） */
+      function genLines(){
+        var base=curMode()==='desc'?descLines(descEl?descEl.value:''):autoLines();
+        lines=base.slice(0,4).map(function(d,i){var p=POS[i]||{x1:100,y1:200,x2:300,y2:200};return {name:d.name,val:d.val,unit:d.unit,kind:d.kind,x1:p.x1,y1:p.y1,x2:p.x2,y2:p.y2};});
+        sel=-1;drawing=null;pendingIdx=-1;genDone=true;origOnly=false;
+        renderRuler();
+        if(typeof syncImgHistory==='function'){
+          syncImgHistory('AI商品标尺图','AI商品标尺图','标尺图 · '+lines.length+' 条尺寸线',IMG_PRICE.ruler,'hist-scenery.jpg');
         }
       }
-      function applyRulerMode(){
-        var m=curMode();
-        genClear();   /* 切换方式时清除生成中 / 生成后状态卡 */
-        if(descSec)descSec.style.display=(m==='desc')?'':'none';
-        if(aiCanvas)aiCanvas.style.display=(m==='manual')?'none':'';
-        if(handCard)handCard.style.display=(m==='manual')?'':'none';
-        if(modeHint){var mc=modeGroup.querySelector('.opt-chip.on');var mt=(mc&&mc.getAttribute('data-tip'))||'';modeHint.innerHTML=(typeof HINT_ICON==='string'?HINT_ICON:'')+'<span>'+mt+'</span>';}
-        /* 底部按钮与副标题：手动标记=免费下载；按描述=按描述生成；自动识别=生成标尺图 */
-        var foot=page.querySelector('.bg-foot');
-        var st=document.getElementById('rulerStartTxt');
-        var pts=document.getElementById('rulerPts');
-        var fh=document.getElementById('rulerFootHint');
-        if(foot)foot.style.display='flex';
-        if(m==='manual'){
-          if(st)st.textContent='免费下载';
-          if(pts)pts.style.display='none';
-          if(fh)fh.textContent='在画布上添加标尺后即可下载';
-          syncHandState();handRender();
-        }else if(m==='desc'){
-          if(st)st.textContent='按描述生成';
-          if(pts)pts.style.display='';
-          if(fh)fh.textContent='填写带单位的尺寸后即可生成';
-        }else{
-          if(st)st.textContent='生成标尺图';
-          if(pts)pts.style.display='';
-          if(fh)fh.textContent='智能识别并标记估算尺寸';
+      function syncCvState(){
+        var has=uploaded||genDone;
+        if(cvEmpty)cvEmpty.style.display=has?'none':'';
+        if(cvTools)cvTools.style.display=has?'':'none';
+        if(cvImg){
+          cvImg.setAttribute('href',(pickSrc||THUMBS[key]||'images/web/t-ruler.png'));
         }
+        if(cvFile)cvFile.textContent=(pickName||(curMode()==='manual'?'商品图片':'AI商品标尺图'));
+        if(cvTitle)cvTitle.textContent=curMode()==='manual'?'手动标记':'标尺图';
       }
-      function handRender(){
-        [].slice.call(handSvg.querySelectorAll('.hline')).forEach(function(e){e.remove();});
-        var all=handLines.concat(drawing?[drawing]:[]);
-        all.forEach(function(L,i){
-          var col=(i===pendingIdx)?'#f59e0b':'#0ea5e9';
-          var g=handEl('g',{'class':'hline'});
-          g.appendChild(handEl('line',{x1:L.x1,y1:L.y1,x2:L.x2,y2:L.y2,stroke:col,'stroke-width':2.5,'stroke-linecap':'round'}));
+      function renderRuler(){
+        /* 画布层：标尺线 + 尺寸标签（原图预览模式只显示原图） */
+        if(!cvLayer)return;
+        while(cvLayer.firstChild)cvLayer.removeChild(cvLayer.firstChild);
+        if(origOnly){syncCvState();return;}
+        lines.forEach(function(L,i){
+          var col=(i===sel)?'#5b21b6':'#7c3aed';
+          var g=handEl('g',{'class':'hline','data-i':i});
+          g.appendChild(handEl('line',{x1:L.x1,y1:L.y1,x2:L.x2,y2:L.y2,stroke:col,'stroke-width':2,'stroke-linecap':'round'}));
           var dx=L.x2-L.x1,dy=L.y2-L.y1,len=Math.sqrt(dx*dx+dy*dy)||1;
           var px=-dy/len*6,py=dx/len*6;
           [[L.x1,L.y1],[L.x2,L.y2]].forEach(function(p){
-            g.appendChild(handEl('line',{x1:p[0]-px,y1:p[1]-py,x2:p[0]+px,y2:p[1]+py,stroke:col,'stroke-width':2.5,'stroke-linecap':'round'}));
+            g.appendChild(handEl('line',{x1:p[0]-px,y1:p[1]-py,x2:p[0]+px,y2:p[1]+py,stroke:col,'stroke-width':2,'stroke-linecap':'round'}));
+            g.appendChild(handEl('circle',{cx:p[0],cy:p[1],r:4,fill:'#fff',stroke:col,'stroke-width':2}));
           });
-          g.appendChild(handEl('circle',{cx:L.x1,cy:L.y1,r:4,fill:col}));
-          g.appendChild(handEl('circle',{cx:L.x2,cy:L.y2,r:4,fill:col}));
-          if(L.label){
-            var t=handEl('text',{x:(L.x1+L.x2)/2,y:(L.y1+L.y2)/2-8,'text-anchor':'middle',fill:col,'font-size':13,'font-weight':700,stroke:'#fff','stroke-width':3,'paint-order':'stroke'});
-            t.textContent=L.label;
-            g.appendChild(t);
-          }
-          handSvg.appendChild(g);
+          var txt=fmtVal(L)||(L.name+' ?');
+          var w=Math.max(38,txt.length*7.2+14),h=19,mx=(L.x1+L.x2)/2,my=(L.y1+L.y2)/2;
+          var tg=handEl('g',{'class':'rl-tag'});tg.setAttribute('data-i',i);
+          tg.appendChild(handEl('rect',{x:mx-w/2,y:my-h/2,width:w,height:h,rx:5,fill:col}));
+          var t=handEl('text',{x:mx,y:my+4,'text-anchor':'middle',fill:'#fff','font-size':11,'font-weight':700});t.textContent=txt;
+          tg.appendChild(t);g.appendChild(tg);cvLayer.appendChild(g);
         });
-        handCount.textContent=handLines.length+' 条标尺线';
-        if(handCountTop)handCountTop.textContent=handLines.length?(handLines.length+' 条标尺线'):'未绘制';
-        handList.innerHTML=handLines.map(function(L,i){
-          return '<div class="hand-line-item">标尺 '+(i+1)+(L.label?(' · '+L.label):' · 未标文字')+'<button class="del" type="button" data-i="'+i+'">删除</button></div>';
+        if(drawing){
+          var col='#f59e0b';
+          cvLayer.appendChild(handEl('line',{x1:drawing.x1,y1:drawing.y1,x2:drawing.x2,y2:drawing.y2,stroke:col,'stroke-width':2.5,'stroke-dasharray':'5 4'}));
+        }
+        /* 清单 */
+        if(listHead)listHead.textContent='标尺清单 ('+lines.length+')';
+        if(listSec)listSec.style.display=lines.length?'':'none';
+        if(listBody)listBody.innerHTML=lines.map(function(L,i){
+          var us=(L.kind==='wt'?WT_UNITS:LEN_UNITS);
+          var unitHtml=us.map(function(u){return '<button class="u'+(L.unit===u?' on':'')+'" type="button" data-i="'+i+'" data-u="'+u+'">'+u+'</button>';}).join('');
+          return '<div class="rl-item'+(i===sel?' on':'')+'" data-i="'+i+'">'+
+            '<span class="rl-item-name">'+escHtml(L.name)+'</span>'+
+            '<input class="rl-item-inp" type="text" inputmode="decimal" value="'+escHtml(L.val||'')+'" data-i="'+i+'" placeholder="数值">'+
+            '<span class="rl-item-unit">'+unitHtml+'</span>'+
+            '<button class="rl-item-del" type="button" data-i="'+i+'" aria-label="删除">×</button>'+
+          '</div>';
         }).join('');
+        /* 底部按钮状态 */
+        var st=document.getElementById('rulerStartTxt'),pts=document.getElementById('rulerPts');
+        var fh=document.getElementById('rulerFootHint');
+        if(!genDone&&curMode()==='manual'){
+          if(st)st.textContent='免费下载'; if(pts)pts.style.display='none'; if(fh)fh.textContent='在画布上添加标尺后即可下载';
+        }else if(!genDone){
+          if(st)st.textContent=(curMode()==='desc'?'按描述生成':'生成标尺图'); if(pts)pts.style.display=''; if(fh)fh.textContent=(curMode()==='desc'?'填写带单位的尺寸后即可生成':'智能识别并标记估算尺寸');
+        }else{
+          if(st)st.textContent='免费下载'; if(pts)pts.style.display='none'; if(fh)fh.textContent='已生成 '+lines.length+' 条标尺，可免费下载';
+        }
+        if(dlBtn)dlBtn.disabled=!lines.length;
       }
-      function svgPt(ev){
-        var r=handSvg.getBoundingClientRect();
-        return {x:(ev.clientX-r.left)/r.width*440,y:(ev.clientY-r.top)/r.height*330};
+      function selectLine(i){sel=(i===sel?-1:i);renderRuler();}
+      function addLine(){
+        var i=lines.length;
+        lines.push({name:'标尺 '+(seq++),val:'',unit:'cm',kind:'len',x1:80,y1:220+ (i%3)*10,x2:320,y2:220+(i%3)*10});
+        sel=i;genDone=true;
+        renderRuler();
       }
-      function commitLabel(){
-        if(pendingIdx<0||!handLines[pendingIdx]){return;}
-        var v=handInp.value.trim();
-        if(v){handLines[pendingIdx].label=v;}
-        pendingIdx=-1;handBar.style.display='none';handInp.value='';
-        handRender();
-      }
-      handSvg.addEventListener('pointerdown',function(ev){
-        commitLabel();
-        if(handSaved)handSaved.classList.remove('show');
+      function delLine(i){lines.splice(i,1);if(sel===i)sel=-1;else if(sel>i)sel--;renderRuler();}
+      /* 画布拖拽（手动标记）：拖拽画线 */
+      function svgPt(ev){var r=cvSvg.getBoundingClientRect();return {x:Math.max(0,Math.min(440,(ev.clientX-r.left)/r.width*440)),y:Math.max(0,Math.min(330,(ev.clientY-r.top)/r.height*330))};}
+      cvSvg.addEventListener('pointerdown',function(ev){
+        if(origOnly)return;
+        var tag=ev.target.closest?ev.target.closest('.rl-tag'):null;
+        if(tag){selectLine(+tag.getAttribute('data-i'));return;}
+        if(curMode()!=='manual'){selectLine(-1);return;}
         var p=svgPt(ev);
-        drawing={x1:p.x,y1:p.y,x2:p.x,y2:p.y,label:''};
-        try{handSvg.setPointerCapture(ev.pointerId);}catch(e){}
-        handRender();
+        drawing={x1:p.x,y1:p.y,x2:p.x,y2:p.y};
+        try{cvSvg.setPointerCapture(ev.pointerId);}catch(e){}
+        renderRuler();
       });
-      handSvg.addEventListener('pointermove',function(ev){
-        if(!drawing){return;}
-        var p=svgPt(ev);drawing.x2=p.x;drawing.y2=p.y;handRender();
-      });
-      handSvg.addEventListener('pointerup',function(){
-        if(!drawing){return;}
+      cvSvg.addEventListener('pointermove',function(ev){if(!drawing)return;var p=svgPt(ev);drawing.x2=p.x;drawing.y2=p.y;renderRuler();});
+      cvSvg.addEventListener('pointerup',function(){
+        if(!drawing)return;
         var dx=drawing.x2-drawing.x1,dy=drawing.y2-drawing.y1;
-        if(dx*dx+dy*dy<100){drawing=null;handRender();return;}   /* 过短视为误触 */
-        handLines.push(drawing);drawing=null;
-        pendingIdx=handLines.length-1;
-        handBar.style.display='flex';
-        handInp.placeholder='为标尺 '+handLines.length+' 输入刻度文字，如「长 32 cm」';
-        handInp.value='';
-        handRender();
-        setTimeout(function(){handInp.focus();},30);
+        if(dx*dx+dy*dy<100){drawing=null;renderRuler();return;}
+        var i=lines.length;
+        lines.push({name:'标尺 '+(seq++),val:'',unit:'cm',kind:'len',x1:drawing.x1,y1:drawing.y1,x2:drawing.x2,y2:drawing.y2});
+        drawing=null;sel=i;genDone=true;
+        renderRuler();
       });
-      handInp.addEventListener('keydown',function(e){if(e.key==='Enter'){commitLabel();}});
-      handInp.addEventListener('blur',function(){commitLabel();});
-      handList.addEventListener('click',function(e){
-        var b=e.target.closest('.del');if(!b){return;}
-        var i=+b.getAttribute('data-i');
-        handLines.splice(i,1);
-        if(pendingIdx===i){pendingIdx=-1;handBar.style.display='none';}
-        handRender();
+      /* 清单交互：数值输入/单位切换/删除/添加 */
+      if(listBody)listBody.addEventListener('input',function(e){
+        var inp=e.target.closest('.rl-item-inp');if(!inp)return;
+        var i=+inp.getAttribute('data-i');var L=lines[i];if(!L)return;
+        L.val=inp.value.trim();renderRuler();
       });
-      modeGroup.querySelectorAll('.opt-chip').forEach(function(c){
-        c.addEventListener('click',function(){setTimeout(applyRulerMode,0);});
+      if(listBody)listBody.addEventListener('click',function(e){
+        var u=e.target.closest('.rl-item-unit .u');if(u){var i=+u.getAttribute('data-i');var L=lines[i];if(L){L.unit=u.getAttribute('data-u');renderRuler();}return;}
+        var d=e.target.closest('.rl-item-del');if(d){delLine(+d.getAttribute('data-i'));return;}
+        var item=e.target.closest('.rl-item');if(item&&!e.target.closest('.rl-item-inp')){selectLine(+item.getAttribute('data-i'));}
       });
-      if(drop){
-        new MutationObserver(function(){if(isHandMode())syncHandState();}).observe(drop,{attributes:true,attributeFilter:['class']});
+      if(addBtn)addBtn.addEventListener('click',addLine);
+      if(origBtn)origBtn.addEventListener('click',function(){origOnly=!origOnly;origBtn.textContent=origOnly?'返回标注':'原图预览';origBtn.classList.toggle('on',origOnly);renderRuler();});
+      if(dlBtn)dlBtn.addEventListener('click',function(){if(dlBtn.disabled)return;showToast('标尺图已下载到本地（PNG）');});
+      if(recogBtn)recogBtn.addEventListener('click',function(){genLines();showToast('已重新识别并生成标注');});
+      if(tipCancel)tipCancel.addEventListener('click',function(){drawing=null;tip.style.display='none';renderRuler();});
+      function applyRulerMode(){
+        var m=curMode();
+        genClear();
+        if(descSec)descSec.style.display=(m==='desc')?'':'none';
+        if(cvCard)cvCard.style.display='';
+        if(modeHint){var mc=modeGroup.querySelector('.opt-chip.on');var mt=(mc&&mc.getAttribute('data-tip'))||'';modeHint.innerHTML=(typeof HINT_ICON==='string'?HINT_ICON:'')+'<span>'+mt+'</span>';}
+        /* 切换方式时清空旧结果，回到生成前状态 */
+        lines=[];drawing=null;pendingIdx=-1;sel=-1;genDone=false;origOnly=false;
+        var foot=page.querySelector('.bg-foot');if(foot)foot.style.display='flex';
+        syncCvState();renderRuler();
       }
-      /* 手动标记「免费下载」：底部按钮点击时不扣积分，仅下载 */
-      if(start){
-        start.addEventListener('click',function(){
-          if(curMode()!=='manual'){return;}   /* 其它模式走通用 start 处理 */
-          commitLabel();
-          if(!uploaded){if(drop){drop.classList.add('shake');setTimeout(function(){drop.classList.remove('shake');},430);}showToast('请先上传商品图片');return;}
-          if(!handLines.length){showToast('请先在画布上添加至少一条标尺');return;}
-          if(handSaved){
-            handSaved.textContent='✓ 已生成标尺图，可下载';
-            handSaved.classList.add('show');
-          }
-          showToast('标尺图已生成，可免费下载');
-        });
-      }
-      document.getElementById('rulerHandClear').addEventListener('click',function(){
-        handLines=[];drawing=null;pendingIdx=-1;handBar.style.display='none';
-        if(handSaved)handSaved.classList.remove('show');
-        handRender();
-      });
-      /* 供通用扣费明细读取：手动标记免费，不写积分 */
-      window.__RULER_FREE__=function(){return curMode()==='manual';};
+      modeGroup.querySelectorAll('.opt-chip').forEach(function(c){c.addEventListener('click',function(){setTimeout(applyRulerMode,0);});});
+      if(drop){new MutationObserver(function(){syncCvState();}).observe(drop,{attributes:true,childList:true,subtree:true});}
+      /* 手动标记免费；自动/按描述需生成（通用 start 处理扣积分 + genShow） */
+      window.__RULER_FREE__=function(){return curMode()==='manual'||genDone;};
       window.__RULER_MODE__=function(){return curMode();};
-      /* 自动识别 / 按描述走通用 start，按描述需先填尺寸描述 */
+      window.__RULER_GEN_DONE__=function(){return genDone;};
+      /* 通用 start：自动/按描述点「生成」后 → 生成标尺线 + 底部变下载 */
       preCheck=function(){
+        if(!uploaded){showToast('请先上传商品图片');return false;}
         if(curMode()==='desc'&&descEl&&!descEl.value.trim()){showToast('请先填写尺寸描述');return false;}
         return true;
       };
+      if(start){
+        start.addEventListener('click',function(){
+          if(curMode()==='manual'&&!genDone)return;  /* 手动标记首次点 = 免费下载（无需生成） */
+          if(genDone){showToast('标尺图已生成，可直接免费下载');return;}
+          /* 自动/按描述：点生成后，生成标尺线（通用 start 会扣积分+genShow），这里同步回显 */
+          setTimeout(function(){if(curMode()!=='manual'){genLines();}},0);
+        });
+      }
       applyRulerMode();
     }
+
     renderDrop(); setCount(); renderRulerNums(); applyDetailMode(); renderPts();
   }
 
@@ -8070,11 +8125,6 @@ bindInviteCopy(document.getElementById('invCopyUrl'),function(){var el=document.
 
 /* 图例说明：带 data-tip 的按钮悬停 / 键盘聚焦时弹出说明；按钮组下方的说明行跟随当前选中项 */
 var HINT_ICON='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><line x1="12" y1="11" x2="12" y2="16"/><line x1="12" y1="8" x2="12.01" y2="8"/></svg>';
-function updateRulerHint(){
-  var g=document.getElementById('rulerTypes'),el=document.getElementById('rulerHint');
-  var on=g?g.querySelector('.opt-chip.on'):null;
-  if(el&&on&&on.getAttribute('data-tip')){el.innerHTML=HINT_ICON+'<span>'+on.getAttribute('data-tip')+'</span>';}
-}
 /* 说明小字过长时的提示按钮：原文放进 data-tip，由全局 #wbTip 悬停显示 */
 function wbTipIcon(text){
   var s=document.createElement('span');
@@ -8112,7 +8162,6 @@ function foldLongHints(min){
 (function(){
   var mh=document.getElementById('rulerModeHint');
   if(mh&&mh.textContent){mh.innerHTML=HINT_ICON+'<span>'+mh.textContent+'</span>';}
-  updateRulerHint();
   foldLongHints(28);
   var tip=document.createElement('div');tip.id='wbTip';document.body.appendChild(tip);
   var cur=null;
