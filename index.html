@@ -2558,7 +2558,6 @@
                 <button class="rl-btn ghost add" id="rulerAddLine" type="button">＋ 添加标尺</button>
               </div>
               <div class="rl-cv-foot">
-                <button class="rl-btn" type="button" id="rulerDownload">免费下载</button>
                 <button class="rl-btn ghost" type="button" id="rulerRecog">重新识别</button>
               </div>
               <div class="hand-saved" id="rulerSaved"></div>
@@ -7797,7 +7796,7 @@ function closeUploadMenu(){if(upMenuEl)upMenuEl.classList.remove('open');upMenuC
       var tip=document.getElementById('rulerTip'),tipTitle=document.getElementById('rulerTipTitle'),tipCancel=document.getElementById('rulerTipCancel');
       var listSec=document.getElementById('rulerListSec'),listHead=document.getElementById('rulerListHead'),listBody=document.getElementById('rulerListBody');
       var addBtn=document.getElementById('rulerAddLine');
-      var dlBtn=document.getElementById('rulerDownload'),recogBtn=document.getElementById('rulerRecog'),origBtn=document.getElementById('rulerOrigBtn');
+      var recogBtn=document.getElementById('rulerRecog'),origBtn=document.getElementById('rulerOrigBtn');
       var savedEl=document.getElementById('rulerSaved');
       var LEN_UNITS=['cm','mm','m','inch'],WT_UNITS=['kg','g','L','mL'];
       var lines=[];         /* {name,val,unit,kind,x1,y1,x2,y2}  kind='len'|'wt' */
@@ -7897,7 +7896,7 @@ function closeUploadMenu(){if(upMenuEl)upMenuEl.classList.remove('open');upMenuC
         }else{
           if(st)st.textContent='免费下载'; if(pts)pts.style.display='none'; if(fh)fh.textContent='已生成 '+lines.length+' 条标尺，可免费下载';
         }
-        if(dlBtn)dlBtn.disabled=!lines.length;
+        if(recogBtn)recogBtn.style.display=(genDone&&curMode()!=='manual')?'':'none';
       }
       function selectLine(i){sel=(i===sel?-1:i);renderRuler();}
       function addLine(){
@@ -7942,7 +7941,6 @@ function closeUploadMenu(){if(upMenuEl)upMenuEl.classList.remove('open');upMenuC
       });
       if(addBtn)addBtn.addEventListener('click',addLine);
       if(origBtn)origBtn.addEventListener('click',function(){origOnly=!origOnly;origBtn.textContent=origOnly?'返回标注':'原图预览';origBtn.classList.toggle('on',origOnly);renderRuler();});
-      if(dlBtn)dlBtn.addEventListener('click',function(){if(dlBtn.disabled)return;showToast('标尺图已下载到本地（PNG）');});
       if(recogBtn)recogBtn.addEventListener('click',function(){genLines();showToast('已重新识别并生成标注');});
       if(tipCancel)tipCancel.addEventListener('click',function(){drawing=null;tip.style.display='none';renderRuler();});
       function applyRulerMode(){
@@ -7970,9 +7968,9 @@ function closeUploadMenu(){if(upMenuEl)upMenuEl.classList.remove('open');upMenuC
       };
       if(start){
         start.addEventListener('click',function(){
-          if(curMode()==='manual'&&!genDone)return;  /* 手动标记首次点 = 免费下载（无需生成） */
-          if(genDone){showToast('标尺图已生成，可直接免费下载');return;}
-          /* 自动/按描述：点生成后，生成标尺线（通用 start 会扣积分+genShow），这里同步回显 */
+          if(curMode()==='manual'&&!genDone){showToast('请先在画布上拖拽添加标尺');return;}
+          if(genDone){showToast('标尺图已下载到本地（PNG）');return;}
+          /* 自动/按描述：点生成后，生成标尺线（通用 start 会扣积分），这里同步回显 */
           setTimeout(function(){if(curMode()!=='manual'){genLines();}},0);
         });
       }
