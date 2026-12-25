@@ -2529,6 +2529,15 @@
         </div>
       </div>
       <div class="tcanvas">
+        <!-- 功能介绍卡：未上传图片时显示 -->
+        <div class="th-card t-slate" id="rulerIntroCard">
+          <span class="th-tag">AI商品标尺图</span>
+          <div class="th-title">自动标注商品尺寸</div>
+          <div class="th-sub">自动识别 · 按描述 · 手动标记</div>
+          <div class="th-shot">
+            <img src="images/web/t-ruler.png" alt="">
+          </div>
+        </div>
         <!-- 统一标尺画布：三个 tab 共用（商品图 + 标尺线 + 尺寸标签 + 标尺清单） -->
         <div class="hand-inline" id="rulerCanvasCard" style="display:none">
           <div class="hand-head">
@@ -7797,7 +7806,7 @@ function closeUploadMenu(){if(upMenuEl)upMenuEl.classList.remove('open');upMenuC
       var listSec=document.getElementById('rulerListSec'),listHead=document.getElementById('rulerListHead'),listBody=document.getElementById('rulerListBody');
       var addBtn=document.getElementById('rulerAddLine');
       var recogBtn=document.getElementById('rulerRecog'),origBtn=document.getElementById('rulerOrigBtn');
-      var savedEl=document.getElementById('rulerSaved');
+      var savEl=document.getElementById('rulerSaved');
       var LEN_UNITS=['cm','mm','m','inch'],WT_UNITS=['kg','g','L','mL'];
       var lines=[];         /* {name,val,unit,kind,x1,y1,x2,y2}  kind='len'|'wt' */
       var drawing=null;     /* 拖拽临时线 */
@@ -7815,18 +7824,19 @@ function closeUploadMenu(){if(upMenuEl)upMenuEl.classList.remove('open');upMenuC
         return 'auto';
       }
       function isHandMode(){return curMode()==='manual';}
-      function fmtVal(L){return L.val?(L.val+' '+L.unit):'';}
-      /* 解析描述 → 标尺线（位置用预设） */
+      function fmtVal(L){return L.val?L.val:'';}
+      /* 解析描述 → 标尺线（位置用预设）；val 存自由文本「数值 单位」 */
       var POS=[{x1:115,y1:250,x2:325,y2:250},{x1:145,y1:66,x2:295,y2:66},{x1:340,y1:92,x2:340,y2:232},{x1:96,y1:92,x2:96,y2:232}];
       function descLines(t){
-        var out=[],re=/(长|宽|高|厚|直径|周长|长度|宽度|高度)\s*[^0-9]{0,4}(\d+(?:\.\d+)?)\s*(cm|mm|m|inch)?/g,m;
+        var out=[],re=/(长|宽|高|厚|直径|周长|长度|宽度|高度|体积|重量)\s*[^0-9]{0,4}(\d+(?:\.\d+)?)\s*(cm|mm|m|inch|kg|g|L|mL|cm³|m³)?/g,m;
         while((m=re.exec(t))){
           var nm=m[1];if(nm==='长度')nm='长';else if(nm==='宽度')nm='宽';else if(nm==='高度')nm='高';
-          out.push({name:nm,val:m[2],unit:(m[3]||'cm'),kind:'len'});
+          var unit=m[3]||'cm';
+          out.push({name:nm,val:m[2]+' '+unit,unit:unit,kind:(/kg|g|L|mL/.test(unit)?'wt':'len')});
         }
         return out;
       }
-      function autoLines(){return [{name:'宽',val:'24',unit:'cm',kind:'len'},{name:'高',val:'15',unit:'cm',kind:'len'}];}
+      function autoLines(){return [{name:'宽',val:'24 cm',unit:'cm',kind:'len'},{name:'高',val:'15 cm',unit:'cm',kind:'len'}];}
       /* 生成标尺（自动/按描述） */
       function genLines(){
         var base=curMode()==='desc'?descLines(descEl?descEl.value:''):autoLines();
@@ -7839,6 +7849,10 @@ function closeUploadMenu(){if(upMenuEl)upMenuEl.classList.remove('open');upMenuC
       }
       function syncCvState(){
         var has=uploaded||genDone;
+        /* 两态：未上传 → 功能介绍卡；上传后 → 标尺画布卡 */
+        var intro=document.getElementById('rulerIntroCard');
+        if(intro)intro.style.display=has?'none':'';
+        if(cvCard)cvCard.style.display=has?'':'none';
         if(cvEmpty)cvEmpty.style.display=has?'none':'';
         if(cvTools)cvTools.style.display=has?'':'none';
         if(cvImg){
@@ -7878,10 +7892,10 @@ function closeUploadMenu(){if(upMenuEl)upMenuEl.classList.remove('open');upMenuC
         if(listSec)listSec.style.display=lines.length?'':'none';
         if(listBody)listBody.innerHTML=lines.map(function(L,i){
           var us=(L.kind==='wt'?WT_UNITS:LEN_UNITS);
-          var unitHtml=us.map(function(u){return '<button class="u'+(L.unit===u?' on':'')+'" type="button" data-i="'+i+'" data-u="'+u+'">'+u+'</button>';}).join('');
+          var unitHtml=us.map(function(u){return '<button class="u" type="button" data-i="'+i+'" data-u="'+u+'">'+u+'</button>';}).join('');
           return '<div class="rl-item'+(i===sel?' on':'')+'" data-i="'+i+'">'+
             '<span class="rl-item-name">'+escHtml(L.name)+'</span>'+
-            '<input class="rl-item-inp" type="text" inputmode="decimal" value="'+escHtml(L.val||'')+'" data-i="'+i+'" placeholder="数值">'+
+            '<input class="rl-item-inp" type="text" value="'+escHtml(L.val||'')+'" data-i="'+i+'" placeholder="如 24 cm / 长 1.2 m / 体积 300 cm³">'+
             '<span class="rl-item-unit">'+unitHtml+'</span>'+
             '<button class="rl-item-del" type="button" data-i="'+i+'" aria-label="删除">×</button>'+
           '</div>';
@@ -7898,7 +7912,25 @@ function closeUploadMenu(){if(upMenuEl)upMenuEl.classList.remove('open');upMenuC
         }
         if(recogBtn)recogBtn.style.display=(genDone&&curMode()!=='manual')?'':'none';
       }
-      function selectLine(i){sel=(i===sel?-1:i);renderRuler();}
+      function selectLine(i){
+        sel=(i===sel?-1:i);
+        renderRuler();
+        if(sel>=0){scrollToLine(i);}
+      }
+      /* 只更新第 i 条标尺的画布标签文字（不重建清单输入框，避免失焦） */
+      function updateLineTag(i){
+        var L=lines[i];if(!L)return;
+        var txt=fmtVal(L)||(L.name+' ?');
+        var tag=cvLayer.querySelector('.rl-tag[data-i="'+i+'"] text');
+        if(tag){tag.textContent=txt;/* 同步调整标签宽度 */var rect=cvLayer.querySelector('.rl-tag[data-i="'+i+'"] rect');if(rect){var w=Math.max(38,txt.length*7.2+14);var mx=(L.x1+L.x2)/2,my=(L.y1+L.y2)/2;rect.setAttribute('x',mx-w/2);rect.setAttribute('width',w);}}
+      }
+      /* 选中线后，下方聚焦到对应编辑行 */
+      function scrollToLine(i){
+        var row=listBody&&listBody.querySelector('.rl-item[data-i="'+i+'"]');
+        if(!row)return;
+        row.scrollIntoView({block:'nearest',behavior:'smooth'});
+        setTimeout(function(){var inp=row.querySelector('.rl-item-inp');if(inp)inp.focus();},50);
+      }
       function addLine(){
         var i=lines.length;
         lines.push({name:'标尺 '+(seq++),val:'',unit:'cm',kind:'len',x1:80,y1:220+ (i%3)*10,x2:320,y2:220+(i%3)*10});
@@ -7928,14 +7960,25 @@ function closeUploadMenu(){if(upMenuEl)upMenuEl.classList.remove('open');upMenuC
         drawing=null;sel=i;genDone=true;
         renderRuler();
       });
-      /* 清单交互：数值输入/单位切换/删除/添加 */
+      /* 清单交互：输入框自由文本 / 单位快捷填入 / 删除 / 添加 */
       if(listBody)listBody.addEventListener('input',function(e){
         var inp=e.target.closest('.rl-item-inp');if(!inp)return;
         var i=+inp.getAttribute('data-i');var L=lines[i];if(!L)return;
-        L.val=inp.value.trim();renderRuler();
+        L.val=inp.value;   /* 自由文本，不做限制 */
+        /* 仅同步画布标签（不重建输入框，避免失焦） */
+        updateLineTag(i);
       });
       if(listBody)listBody.addEventListener('click',function(e){
-        var u=e.target.closest('.rl-item-unit .u');if(u){var i=+u.getAttribute('data-i');var L=lines[i];if(L){L.unit=u.getAttribute('data-u');renderRuler();}return;}
+        var u=e.target.closest('.rl-item-unit .u');
+        if(u){/* 单位快捷填入：把单位追加到该行输入框末尾 */
+          var i=+u.getAttribute('data-i');var L=lines[i];if(!L)return;
+          var inp=listBody.querySelector('.rl-item[data-i="'+i+'"] .rl-item-inp');
+          var unit=u.getAttribute('data-u');
+          var cur=inp?inp.value.trim():'';
+          if(!cur){inp.value=unit;}else if(new RegExp(unit+'$').test(cur)){/* 已以该单位结尾，不加 */}else{inp.value=cur+' '+unit;}
+          L.val=inp.value;updateLineTag(i);inp.focus();
+          return;
+        }
         var d=e.target.closest('.rl-item-del');if(d){delLine(+d.getAttribute('data-i'));return;}
         var item=e.target.closest('.rl-item');if(item&&!e.target.closest('.rl-item-inp')){selectLine(+item.getAttribute('data-i'));}
       });
@@ -7947,7 +7990,6 @@ function closeUploadMenu(){if(upMenuEl)upMenuEl.classList.remove('open');upMenuC
         var m=curMode();
         genClear();
         if(descSec)descSec.style.display=(m==='desc')?'':'none';
-        if(cvCard)cvCard.style.display='';
         if(modeHint){var mc=modeGroup.querySelector('.opt-chip.on');var mt=(mc&&mc.getAttribute('data-tip'))||'';modeHint.innerHTML=(typeof HINT_ICON==='string'?HINT_ICON:'')+'<span>'+mt+'</span>';}
         /* 切换方式时清空旧结果，回到生成前状态 */
         lines=[];drawing=null;pendingIdx=-1;sel=-1;genDone=false;origOnly=false;
